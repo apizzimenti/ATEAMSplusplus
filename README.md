@@ -206,7 +206,7 @@ expected rank is 2.988 :: took 8.842 seconds :: ATEAMS++ v1.0.0
 This takes ~8 seconds on my 2022 MacBook Air with an Apple M2 processor.
 
 > [!TIP]
-> If you plan to run large-scale simulations on an external machine, the [`magnetizationplusplus` workflow](https://github.com/apizzimenti/magnetizationplusplus) may be of use to you.
+> If you plan to run large-scale simulations on an external machine, the [`workflowplusplus` workflow](https://github.com/Random-Geometry-Lab/workflowplusplus) may be of use to you.
 </details>
 
 
