@@ -1,51 +1,40 @@
 
-#include <ATEAMS++/models/Bernoulli.h>
-#include <ATEAMS++/complexes/Cubical.h>
-#include <ATEAMS++/statistics/Chain.h>
-
-#include <chrono>
+#include <ATEAMS++/ATEAMS++.h>
+#include "tests.h"
 
 using namespace ATEAMS;
 using namespace std;
 
-int main() {
-	// Construct a cubical complex.
-	vector<int> corners = {6,6,6,6};
-	complexes::Cubical C(corners, true);
+using Model = models::Bernoulli;
+using Parameters = models::ModelParameters;
 
-	// Parametrize the model.
-	models::BernoulliParameters params;
-	params.dimension = 2;
+using Structure = complexes::Cubical<Model::RingType>;
+using State = models::Bernoulli::State;
+using Chain = statistics::Chain<models::Bernoulli>;
 
-	// Construct the model, then the chain.
-	models::Bernoulli percolation(&C, params);
+int main(int argc, char *argv[]) {
+	int FIELD = stoi(argv[1]);
+	int RESULT = PASS;
 
-	int iterations = 1000;
+	for (int dimension : DIMENSIONS) {
+		vector<int> corners(dimension, 3);
+		Structure COMPLEX(corners);
 
-	using Chain = statistics::Chain<models::Bernoulli>;
-	Chain M(&percolation, iterations);
+		Parameters PARAMETERS;
+		PARAMETERS.p = 0.5;
+		PARAMETERS.dimension = dimension/2;
+		PARAMETERS.DEBUG = true;
 
-	// Iterate over the chain, storing the rank of the 2nd homology group as we
-	// go.
-	vector<int> ranks;
+		Model MODEL(&COMPLEX, PARAMETERS);
+		Chain CHAIN(&MODEL, ITERATIONS);
 
-	auto start = chrono::high_resolution_clock::now();
+		vector<int> RANKS;
+		int low = 0, high = COMPLEX.Cells[PARAMETERS.dimension];
 
-	for (models::BernoulliState* state : M.simulate<models::BernoulliState>()) {
-		ranks.push_back(state->rank);
+		for (State STATE : CHAIN.simulate()) {
+		}
 	}
 
-	auto end = chrono::high_resolution_clock::now();
-	auto duration = chrono::duration_cast<chrono::milliseconds>(end-start);
-	std::cerr << (double)duration.count()/(double)1000 << endl;
-
-	// Compute the expected rank of the 2nd homology group.
-	int T = std::accumulate(ranks.begin(), ranks.end(), 0);
-	double e = (double)T/(double)iterations;
-
-	std::cerr << "expected rank is " << std::format("{:.2f}", e) << std::endl;
-	
-	return 0;
+	return RESULT;
 }
-
 

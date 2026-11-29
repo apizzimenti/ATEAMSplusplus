@@ -34,6 +34,10 @@ list(APPEND MODELS.TESTING
 	"Glauber"
 )
 
+list(APPEND STATISTICS.TESTING
+	"Chain"
+)
+
 list(APPEND TYPES
 	# "Q"
 	"Zp"
@@ -111,6 +115,15 @@ if (TEST)
 					add_test(NAME topology::persistence::${FUNCTION}.${TYPE}.2 COMMAND tests.persistence.${FUNCTION}.${TYPE} 2)
 					add_test(NAME topology::persistence::${FUNCTION}.${TYPE}.3 COMMAND tests.persistence.${FUNCTION}.${TYPE} 3)
 				endif()
+			endforeach()
+		endif()
+
+		if(TEST_STATISTICS)
+			foreach(STATISTIC IN LISTS STATISTICS.TESTING)
+				add_executable(tests.statistics.${STATISTIC} tests/statistics/${STATISTIC}.cpp)
+				target_include_directories(tests.statistics.${STATISTIC} PUBLIC tests)
+				target_link_libraries(tests.statistics.${STATISTIC} PUBLIC ATEAMS++)
+				target_compile_options(tests.statistics.${STATISTIC} PUBLIC ${TESTING_COMPILE_OPTIONS})
 			endforeach()
 		endif()
 	endforeach()
