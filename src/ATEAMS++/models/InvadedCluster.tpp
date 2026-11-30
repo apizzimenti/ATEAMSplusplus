@@ -32,7 +32,7 @@ namespace ATEAMS {
 				N = this->complex->Cells[d];
 
 			// These are the cells on which the cochain does not vanish.
-			vector<int> exclude = arithmetic::nonzeroIndices<RingLike>(
+			vector<int> exclude = arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
 				state.cochain,
 				this->coefficients
@@ -106,7 +106,7 @@ namespace ATEAMS {
 			for (int i=stopat; i < stop; i++) leaveout.push_back(this->filtration[i]-start);
 			for (int i=start; i < stopat; i++) included[i-start] = this->filtration[i]-start;
 
-			SparseVector<RingLike> sample = arithmetic::submatrixKernelSample<RingLike>(
+			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
 				this->coefficients,							// field
 				leaveout,								// rows to exclude

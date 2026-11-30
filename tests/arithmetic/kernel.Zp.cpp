@@ -30,7 +30,7 @@ int main(int argc, char *argv[]) {
 	// Include all the rows and perform the computation.
 	std::vector<int> exclude;
 
-	SparseVector<Zp> sample = arithmetic::submatrixKernelSample<Zp>(
+	SparseVector<Zp> sample = arithmetic::SubmatrixKernelSample<Zp>(
 		C.Coboundary.Matrices[2],
 		&ZZ,
 		exclude,

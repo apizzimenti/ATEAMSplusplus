@@ -59,7 +59,7 @@ namespace ATEAMS {
 			// Passing `resources` as a fourth argument performs the underlying
 			// matrix multiplication in parallel.
 
-			vector<int> exclude = arithmetic::nonzeroIndices<RingLike>(
+			vector<int> exclude = arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
 				state.cochain,
 				this->coefficients,
@@ -96,7 +96,7 @@ namespace ATEAMS {
 			exclude.erase(std::unique(exclude.begin(), exclude.end()), exclude.end());
 
 			// Sample from the kernel.
-			SparseVector<RingLike> sample = arithmetic::submatrixKernelSample<RingLike>(
+			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
 				this->coefficients,						// ring
 				exclude,								// rows to exclude

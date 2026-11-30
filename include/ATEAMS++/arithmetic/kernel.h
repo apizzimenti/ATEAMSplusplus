@@ -25,11 +25,12 @@ namespace ATEAMS::arithmetic {
 	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
-	inline SparseVector<RingLike> randomLinearCombination(
+	inline SparseVector<RingLike> RandomLinearCombination(
 		SparseMatrix<RingLike> K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
-		std::mt19937& RNG
+		std::mt19937& RNG,
+		ComputeResources<RingLike>& resources
 	);
 	
 	/**
@@ -52,7 +53,7 @@ namespace ATEAMS::arithmetic {
 	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
-	inline SparseVector<RingLike> submatrixKernelSample(
+	inline SparseVector<RingLike> SubmatrixKernelSample(
 		SparseMatrix<RingLike> coboundary,
 		Ring* R,
 		std::vector<int> exclude,
@@ -77,7 +78,7 @@ namespace ATEAMS::arithmetic {
 	 * 	entries.
 	 */
 	template <typename RingLike>
-	inline std::vector<int> nonzeroIndices(
+	inline std::vector<int> NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
 		Ring* R
@@ -102,7 +103,7 @@ namespace ATEAMS::arithmetic {
 	 * 	entries.
 	 */
 	template <typename RingLike>
-	inline std::vector<int> nonzeroIndices(
+	inline std::vector<int> NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
 		Ring* R,
