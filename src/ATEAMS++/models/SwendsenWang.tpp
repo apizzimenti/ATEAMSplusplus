@@ -138,6 +138,16 @@ namespace ATEAMS {
 			);
 
 			// state.cochain = sample;
+
+			//  Reassign the cochain.
+			state.cochain.zero();
+
+			for (int t=0; t < sample.size(); t++) {
+				state.cochain.push_back(sample(t), sample[t]);
+				// state.cochain(t) = sample(t);
+				// state.cochain[t] = sample[t];
+			}
+
 			// state.includes = included;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
