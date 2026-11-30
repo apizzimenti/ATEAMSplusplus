@@ -139,17 +139,32 @@ namespace ATEAMS::arithmetic {
 			 * @brief Quickly fills the given vector with samples from the provided
 			 * 	distribution.
 			 * @tparam E Seeded random number generator, e.g. `std::mt19937`.
-			 * @tparam D Distribution (e.g. `std::uniform_real_distribution`).
+			 * @tparam D Distribution (e.g. `std::uniform_real_distribution<double>`).
+			 * @tparam V Container type (e.g. `std::vector<double>`).
 			 * 
 			 * @param engine (Reference to) an RNG.
 			 * @param distribution (Reference to) a distribution.
 			 * @param samples (Reference to) preallocated vector of samples.
 			 */
-			template <typename E, typename D>
-			inline void fill(E& engine, D& distribution, std::vector<double>& samples) {
+			template <typename E, typename D, typename V>
+			inline void fill(E& engine, D& distribution, V& samples) {
 				std::generate(samples.begin(), samples.end(), [&]() {
 					return distribution(engine);
 				});
+			}
+
+			template <typename E, typename D, typename RingLike>
+			inline void fill(E& engine, D& distribution, SparseVector<RingLike>& V) {
+				#pragma omp parallel for default(shared) schedule(static)
+				for (int t=0; t < V._nnz; t++) {
+					int r = distribution(engine);
+					if (r > 0) {
+						V(t) = t;
+						V[t] = r;
+					}
+				}
+
+				V.compress();
 			}
 	};
 

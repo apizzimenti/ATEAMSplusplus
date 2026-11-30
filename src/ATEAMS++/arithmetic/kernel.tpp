@@ -10,6 +10,7 @@
 #include "ATEAMS++/common.h"
 #include "ATEAMS++/arithmetic/kernel.h"
 
+#include <random>
 #include <SparseRREF/sparse_mat.h>
 #include <SparseRREF/sparse_vec.h>
 
@@ -18,17 +19,22 @@ using namespace std;
 namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	inline SparseVector<RingLike> randomLinearCombination(
-		SparseMatrix<RingLike> K,
+		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
-		std::mt19937& RNG
+		std::mt19937& RNG,
+		ComputeResources<RingLike>& resources
 	) {
 		// Create a vector of random coefficients, multiply the kernel on the right, done.
 		SparseVector<RingLike> rcoeffs;
-		for (int i=0; i < K.ncol; i++) rcoeffs.push_back((INDEX)i, (typename RingLike::dtype)intuniform(RNG));
-		rcoeffs.compress();
+		rcoeffs.reserve(K.ncol, false);
+		rcoeffs.resize(K.ncol);
 
-		return SparseRightMultiplication<RingLike>(K, rcoeffs, R);
+		resources.random->template fill<std::mt19937,std::uniform_int_distribution<int>,RingLike>(
+			RNG, intuniform, rcoeffs
+		);
+
+		return SparseRightMultiplication<RingLike>(K, rcoeffs, R, resources);
 	}
 
 
@@ -62,7 +68,7 @@ namespace ATEAMS::arithmetic {
 		}
 
 		// Return a random linear combination of the columns.
-		return randomLinearCombination<RingLike>(kernel, R, intuniform, RNG);
+		return randomLinearCombination<RingLike>(kernel, R, intuniform, RNG, resources);
 	}
 
 	template <typename RingLike>

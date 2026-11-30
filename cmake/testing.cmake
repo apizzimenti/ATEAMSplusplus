@@ -27,7 +27,7 @@ list(APPEND TOPOLOGY.TESTING
 )
 
 list(APPEND MODELS.TESTING
-	# "Bernoulli"
+	"Bernoulli"
 	# "InvadedCluster"
 	# "Invasion"
 	# "Glauber"
