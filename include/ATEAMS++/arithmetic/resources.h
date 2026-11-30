@@ -106,7 +106,7 @@ namespace ATEAMS::arithmetic {
 			 * 	rows in a matrix).
 			 */
 			void defaultPreferredBlocks(int N) {
-				this->blocks = (N < this->threads*this->scaleFactor) ? this->threads + 1 : 3*this->threads+1;
+				this->blocks = (N < this->threads*this->scaleFactor) ? this->threads+1 : 3*this->threads+1;
 				// if (N < this->threads*this->scaleFactor) this->blocks = this->threads;
 				// else this->blocks = std::max(this->squaredThreads/2, N/(this->scaleFactor/2));
 			}
@@ -122,7 +122,7 @@ namespace ATEAMS::arithmetic {
 			 * @brief Clears vectors in `parts`.
 			 */
 			inline void flush() {
-				for (int t=0; t<this->parts.size(); t++) {
+				for (int t=0; t<this->blocks; t++) {
 					if (this->parts[t].size() > 0) this->parts[t].zero();
 				}
 			};
@@ -356,6 +356,7 @@ namespace ATEAMS::arithmetic {
 				Flint::set_memory_functions();
 				this->opt->pool.reset();
 				this->opt->method = 1;
+				this->opt->progress_out = nullptr;
 
 				this->typed->threading(this->opt->pool.get_thread_count());
 

@@ -92,7 +92,6 @@ namespace ATEAMS::arithmetic {
 		Ring* R,
 		ComputeResources<RingLike>& resources
 	) {
-		std::vector<int> exclude;
 
 		SparseVector<RingLike> coefficients = arithmetic::SparseRightMultiplication<RingLike>(
 			A, x, R, resources
@@ -100,7 +99,8 @@ namespace ATEAMS::arithmetic {
 
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
-		for (int i=0; i < coefficients.size(); i++) exclude.push_back((int)coefficients(i));
+		std::vector<int> exclude(coefficients.size());
+		for (int i=0; i < coefficients.size(); i++) exclude[i] = coefficients(i);
 
 		return exclude;
 	}

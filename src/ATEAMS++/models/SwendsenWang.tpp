@@ -90,7 +90,7 @@ namespace ATEAMS {
 			}
 
 			// Delete duplicates.
-			if (N > 1e6) std::sort(std::execution::par, exclude.begin(), exclude.end());
+			if (N > 1e4) std::sort(std::execution::par, exclude.begin(), exclude.end());
 			else std::sort(exclude.begin(), exclude.end());
 			
 			exclude.erase(std::unique(exclude.begin(), exclude.end()), exclude.end());
@@ -137,8 +137,8 @@ namespace ATEAMS {
 				inserter(included, included.begin())
 			);
 
-			state.cochain = sample;
-			state.includes = included;
+			// state.cochain = sample;
+			// state.includes = included;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
 			state.energy = -exclude.size();				// TODO energy of the previous cochain

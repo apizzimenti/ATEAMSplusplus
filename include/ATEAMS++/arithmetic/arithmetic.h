@@ -168,6 +168,17 @@ namespace ATEAMS {
 			);
 		};
 
+
+		template<typename RingLike>
+		inline SparseVector<RingLike> SparseRightMultiplication(
+			SparseMatrix<RingLike>& A,
+			SparseVector<RingLike>& x,
+			Ring* R,
+			ComputeResources<RingLike>& resources
+		) {
+			return OpenMPSparseRightMultiplication(A, x, R, resources);
+		}
+
 		/**
 		 * @brief Sparse (right) matrix multiplication \f$ A \vec x \f$, performed
 		 * 	by computing dot products \f$A_i \cdot \vec x\f$ in parallel. Uses
@@ -191,29 +202,35 @@ namespace ATEAMS {
 			// If parallelism isn't enabled, kick to the other version.
 			if (!resources.parallel->enabled) return SparseRightMultiplication<RingLike>(A, x, R);
 
-			std::vector<SparseVector<RingLike>> chunks(omp_get_max_threads(), SparseVector<RingLike>());
+			// If we haven't yet decided on a preferred number of blocks, let's
+			// compute that now.
+			if (resources.typed->blocks < 0) {
+				resources.typed->defaultPreferredBlocks(A.rows.size());
+				resources.typed->build();
+			}
 
 			// Compute the dot products in parallel.
-			#pragma omp parallel for default(shared) schedule(static) if (A.rows.size() > 1e5)
+			#pragma omp parallel for default(shared) schedule(static, resources.typed->blocks)
 			for (int i=0; i < A.rows.size(); i++) {
-				int tid = omp_get_thread_num();
+				auto tid = omp_get_thread_num();
 				typename RingLike::dtype r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
 
-				if (r > 0) chunks[tid].push_back((INDEX)i, r);
+				if (r > 0) resources.typed->parts[tid].push_back((INDEX)i, r);
 			}
 
 			// Reconstitute the vector.
 			SparseVector<RingLike> r;
 
-			for (int j=0; j < chunks.size(); j++) {
+			for (int j=0; j < resources.typed->threads; j++) {
 				// Skip this row if there's nothing in it.
-				if (chunks[j].size() < 1) continue;
+				if (resources.typed->parts[j].size() < 1) continue;
 
-				for (int k=0; k < chunks[j].size(); k++) {
-					r.push_back(chunks[j](k), chunks[j][k]);
+				for (int k=0; k < resources.typed->parts[j].size(); k++) {
+					r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
 				}
 			}
 			r.sort_indices();
+			resources.typed->flush();
 
 			return r;
 		}
@@ -233,7 +250,7 @@ namespace ATEAMS {
 		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
-		inline SparseVector<RingLike> SparseRightMultiplication(
+		inline SparseVector<RingLike> PoolSparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			Ring* R,
