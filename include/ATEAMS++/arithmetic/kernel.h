@@ -26,7 +26,7 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> RandomLinearCombination(
-		SparseMatrix<RingLike> K,
+		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,

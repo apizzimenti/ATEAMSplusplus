@@ -129,13 +129,13 @@ namespace ATEAMS {
 			}
 
 			// Figure out which indices we're *in*cluding. (Is this necessary?)
-			std::vector<int> included;
+			// std::vector<int> included;
 			
-			set_difference(
-				this->include.begin(), this->include.end(),
-				exclude.begin(), exclude.end(),
-				inserter(included, included.begin())
-			);
+			// set_difference(
+			// 	this->include.begin(), this->include.end(),
+			// 	exclude.begin(), exclude.end(),
+			// 	inserter(included, included.begin())
+			// );
 
 			// state.cochain = sample;
 

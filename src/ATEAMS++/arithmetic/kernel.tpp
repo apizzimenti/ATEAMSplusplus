@@ -18,17 +18,25 @@ using namespace std;
 namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	inline SparseVector<RingLike> RandomLinearCombination(
-		SparseMatrix<RingLike> K,
+		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
 		ComputeResources<RingLike>& resources
 	) {
-		// Create a vector of random coefficients, multiply the kernel on the right, done.
+		// Pre-size a vector of random coefficients to the size of the kernel.
 		SparseVector<RingLike> rcoeffs;
-		for (int i=0; i < K.ncol; i++) rcoeffs.push_back((INDEX)i, (typename RingLike::dtype)intuniform(RNG));
-		rcoeffs.compress();
+		rcoeffs.reserve(K.ncol, false);
+		rcoeffs.resize(K.ncol);
 
+		// For each element of the kernel, sample a uniform random element of
+		// the coefficient ring.
+		for (int i=0; i < K.ncol; i++) {
+			rcoeffs(i) = i;
+			rcoeffs[i] = intuniform(RNG);
+		}
+
+		// Perform the multiplication.
 		return SparseRightMultiplication<RingLike>(K, rcoeffs, R, resources);
 	}
 
