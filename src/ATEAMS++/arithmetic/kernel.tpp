@@ -43,31 +43,38 @@ namespace ATEAMS::arithmetic {
 
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
-		SparseMatrix<RingLike> coboundary,
+		SparseMatrix<RingLike> A,
 		Ring* R,
-		vector<int> exclude,
+		vector<int>& exclude,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
 		ComputeResources<RingLike>& resources,
 		bool DEBUG
 	) {
+		// Instantiate a new matrix.
+		// SparseMatrix<RingLike> S(A.nrow, A.ncol);
+
+		// In parallel, copy over the appropriate rows.
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled)
+		for (auto& i : exclude) A[i].zero();
+
 		// Shrink the coboundary matrix to the appropriate size.
-		for (auto i : exclude) coboundary[i].zero();
-		coboundary.clear_zero_row(); // TODO check the performance of this!
-		coboundary.compress();
+		// for (auto i : exclude) A[i].zero();
+		// A.clear_zero_row(); // TODO check the performance of this!
+		// A.compress();
 
 		SparseMatrix<RingLike> kernel;
 
 		if (DEBUG) {
 			// RREF (i.e. find the pivots for) the subcoboundary matrix.
-			cerr << std::format("RREFing {}x{} coboundary matrix", coboundary.nrow, coboundary.ncol) << endl;
-			SparsePivots pivots = SparseMatrixRREF<RingLike>(coboundary, R, resources);
+			cerr << std::format("RREFing {}x{} coboundary matrix", A.nrow, A.ncol) << endl;
+			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
 
 			// Find a kernel for the subcoboundary matrix.
-			cerr << std::format("computing kernel of {}x{} coboundary matrix", coboundary.nrow, coboundary.ncol) << endl;
-			kernel = SparseMatrixRREFKernel<RingLike>(coboundary, R, pivots, resources);
+			cerr << std::format("computing kernel of {}x{} coboundary matrix", A.nrow, A.ncol) << endl;
+			kernel = SparseMatrixRREFKernel<RingLike>(A, R, pivots, resources);
 		} else {
-			kernel = SparseMatrixKernel<RingLike>(coboundary, R, resources);
+			kernel = SparseMatrixKernel<RingLike>(A, R, resources);
 		}
 
 		// Return a random linear combination of the columns.
@@ -75,29 +82,29 @@ namespace ATEAMS::arithmetic {
 	}
 
 	template <typename RingLike>
-	inline std::vector<int> NonzeroIndices(
+	inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
+		std::vector<int>& nonzero,
 		Ring* R
 	) {
-		std::vector<int> exclude;
-
 		SparseVector<RingLike> coefficients = arithmetic::SparseRightMultiplication<RingLike>(
 			A, x, R
 		);
 
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
-		for (int i=0; i < coefficients.size(); i++) exclude.push_back((int)coefficients(i));
+		nonzero.clear();
+		for (int i=0; i < coefficients.size(); i++) nonzero.push_back(coefficients(i));
 
-		return exclude;
 	}
 
 
 	template <typename RingLike>
-	inline std::vector<int> NonzeroIndices(
+	inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
+		std::vector<int>& nonzero,
 		Ring* R,
 		ComputeResources<RingLike>& resources
 	) {
@@ -108,10 +115,8 @@ namespace ATEAMS::arithmetic {
 
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
-		std::vector<int> exclude(coefficients.size());
-		for (int i=0; i < coefficients.size(); i++) exclude[i] = coefficients(i);
-
-		return exclude;
+		nonzero.clear();
+		for (int i=0; i < coefficients.size(); i++) nonzero.push_back(coefficients(i));
 	}
 }
 

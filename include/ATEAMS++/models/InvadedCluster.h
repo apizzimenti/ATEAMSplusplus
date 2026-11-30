@@ -147,6 +147,7 @@ namespace ATEAMS::models {
 			std::uniform_int_distribution<int> intuniform;
 			std::vector<int> filtration;
 			std::vector<int> include;
+			std::vector<int> exclude;
 	};
 }
 

@@ -54,9 +54,9 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
-		SparseMatrix<RingLike> coboundary,
+		SparseMatrix<RingLike> A,
 		Ring* R,
-		std::vector<int> exclude,
+		std::vector<int>& exclude,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
 		ComputeResources<RingLike>& resources,
@@ -78,9 +78,10 @@ namespace ATEAMS::arithmetic {
 	 * 	entries.
 	 */
 	template <typename RingLike>
-	inline std::vector<int> NonzeroIndices(
+	inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
+		std::vector<int>& nonzero,
 		Ring* R
 	);
 
@@ -103,9 +104,10 @@ namespace ATEAMS::arithmetic {
 	 * 	entries.
 	 */
 	template <typename RingLike>
-	inline std::vector<int> NonzeroIndices(
+	inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
+		std::vector<int>& nonzero,
 		Ring* R,
 		ComputeResources<RingLike>& resources
 	);

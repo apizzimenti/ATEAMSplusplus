@@ -59,9 +59,12 @@ namespace ATEAMS {
 			// Passing `resources` as a fourth argument performs the underlying
 			// matrix multiplication in parallel.
 
-			vector<int> exclude = arithmetic::NonzeroIndices<RingLike>(
+			vector<int>& exclude = this->exclude;
+
+			arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
 				state.cochain,
+				exclude,
 				this->coefficients,
 				resources
 			);
@@ -231,6 +234,8 @@ namespace ATEAMS {
 			std::vector<int> include(this->complex->Cells[this->dimension]);
 			std::iota(include.begin(), include.end(), 0);
 			this->include = include;
+
+			this->exclude = std::vector<int>();
 
 			// Initialize a random number generator.
 			std::random_device rd;

@@ -32,10 +32,14 @@ namespace ATEAMS {
 				N = this->complex->Cells[d];
 
 			// These are the cells on which the cochain does not vanish.
-			vector<int> exclude = arithmetic::NonzeroIndices<RingLike>(
+			vector<int>& exclude = this->exclude;
+			
+			arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
 				state.cochain,
-				this->coefficients
+				exclude,
+				this->coefficients,
+				resources
 			);
 
 			// If we're debugging, verify that the cells corresponding to indices
@@ -235,6 +239,8 @@ namespace ATEAMS {
 			std::vector<int> include(this->complex->Cells[this->dimension]);
 			std::iota(include.begin(), include.end(), 0);
 			this->include = include;
+
+			this->exclude = std::vector<int>();
 
 			// Initialize a random number generator.
 			std::random_device rd;
