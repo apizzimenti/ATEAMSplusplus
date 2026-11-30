@@ -86,7 +86,7 @@ namespace ATEAMS::arithmetic {
 			int blocks = -1;
 			int threads;
 			int squaredThreads;
-			int scaleFactor = 64;
+			int scaleFactor;
 
 			/**
 			 * @brief Setter for `threads` and `squaredThreads`.
@@ -96,6 +96,7 @@ namespace ATEAMS::arithmetic {
 			void threading(int threads) {
 				this->threads = threads;
 				this->squaredThreads = threads*threads;
+				this->scaleFactor = threads/2;
 			}
 
 			/**
@@ -105,8 +106,9 @@ namespace ATEAMS::arithmetic {
 			 * 	rows in a matrix).
 			 */
 			void defaultPreferredBlocks(int N) {
-				if (N < this->threads*this->scaleFactor) this->blocks = this->threads;
-				else this->blocks = std::max(this->squaredThreads/2, N/(this->scaleFactor/2));
+				this->blocks = (N < this->threads*this->scaleFactor) ? this->threads + 1 : 3*this->threads+1;
+				// if (N < this->threads*this->scaleFactor) this->blocks = this->threads;
+				// else this->blocks = std::max(this->squaredThreads/2, N/(this->scaleFactor/2));
 			}
 
 			/**
@@ -353,7 +355,7 @@ namespace ATEAMS::arithmetic {
 			std::thread spinUp() {
 				Flint::set_memory_functions();
 				this->opt->pool.reset();
-				this->opt->method = 0;
+				this->opt->method = 1;
 
 				this->typed->threading(this->opt->pool.get_thread_count());
 

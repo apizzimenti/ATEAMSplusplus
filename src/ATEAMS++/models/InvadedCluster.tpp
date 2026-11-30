@@ -99,6 +99,7 @@ namespace ATEAMS {
 			// corresponding to cells included *after* percolating.
 			int stopat = essential[this->stoppingFunction(t)];
 			
+			// TODO `leaveout` can be pre-sized (or even reused).
 			std::vector<int> leaveout;
 			std::vector<int> included(stopat-start, 0);
 
