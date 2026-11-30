@@ -98,6 +98,7 @@ namespace ATEAMS {
 			// Sample from the kernel.
 			SparseVector<RingLike> sample = arithmetic::submatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
+				this->kernelCoefficients,
 				this->coefficients,						// ring
 				exclude,								// rows to exclude
 				this->intuniform,						// uniform random over field
@@ -241,6 +242,10 @@ namespace ATEAMS {
 				0,
 				this->coefficients->characteristic > 0 ? this->coefficients->characteristic-1 : 1
 			);
+
+			this->kernelCoefficients = SparseVector<RingLike>();
+			this->kernelCoefficients.reserve(this->complex->Cells[this->dimension-1]);
+			this->kernelCoefficients.resize(this->complex->Cells[this->dimension-1]);
 		};
 	}
 }

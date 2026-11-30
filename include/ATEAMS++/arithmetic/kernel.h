@@ -26,7 +26,8 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> randomLinearCombination(
-		SparseMatrix<RingLike> K,
+		SparseMatrix<RingLike>& K,
+		SparseVector<RingLike>& z,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG
@@ -54,6 +55,7 @@ namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	inline SparseVector<RingLike> submatrixKernelSample(
 		SparseMatrix<RingLike> coboundary,
+		SparseVector<RingLike>& kernelCoefficients,
 		Ring* R,
 		std::vector<int> exclude,
 		std::uniform_int_distribution<int>& intuniform,

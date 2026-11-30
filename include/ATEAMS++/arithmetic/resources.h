@@ -155,16 +155,19 @@ namespace ATEAMS::arithmetic {
 
 			template <typename E, typename D, typename RingLike>
 			inline void fill(E& engine, D& distribution, SparseVector<RingLike>& V) {
-				#pragma omp parallel for default(shared) schedule(static)
+				// #pragma omp parallel for default(shared) schedule(static)
+				int r, nonzero = 0;
+				
 				for (int t=0; t < V._nnz; t++) {
 					int r = distribution(engine);
 					if (r > 0) {
-						V(t) = t;
-						V[t] = r;
+						V(nonzero) = nonzero;
+						V[nonzero] = r;
+						nonzero += 1;
 					}
 				}
 
-				V.compress();
+				V.resize(nonzero);
 			}
 	};
 

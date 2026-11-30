@@ -164,6 +164,8 @@ namespace ATEAMS::models {
 			std::uniform_real_distribution<double> unituniform;
 			std::uniform_int_distribution<int> intuniform;
 			std::vector<int> include;
+
+			SparseVector<RingLike> kernelCoefficients;
 	};
 }
 
