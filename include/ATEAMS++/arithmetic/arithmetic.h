@@ -207,7 +207,7 @@ namespace ATEAMS {
 			// compute that now.
 			if (resources.typed->blocks < 0) {
 				resources.typed->defaultPreferredBlocks(A.rows.size());
-				resources.typed->build();
+				// resources.typed->build();
 			}
 
 			SparseVector<RingLike> r;
@@ -215,7 +215,7 @@ namespace ATEAMS {
 			r.resize(A.rows.size());
 
 			// Compute the dot products in parallel.
-			#pragma omp parallel for default(shared) schedule(static, resources.typed->blocks)
+			#pragma omp parallel for default(shared)
 			for (int i=0; i < A.rows.size(); i++) {
 				r(i) = i;
 				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
