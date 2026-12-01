@@ -98,11 +98,36 @@ namespace ATEAMS {
 			
 			exclude.erase(std::unique(exclude.begin(), exclude.end()), exclude.end());
 
+			// Get d-cells to *in*clude.
+			std::vector<int> included;
+
+			set_difference(
+				std::execution::par,
+				this->include.begin(), this->include.end(),
+				exclude.begin(), exclude.end(),
+				inserter(included, included.begin())
+			);
+			
+			// if (N > 1e4) {
+			// 	set_difference(
+			// 		std::execution::par,
+			// 		this->include.begin(), this->include.end(),
+			// 		exclude.begin(), exclude.end(),
+			// 		inserter(included, included.begin())
+			// 	);
+			// } else {
+			// 	set_difference(
+			// 		this->include.begin(), this->include.end(),
+			// 		exclude.begin(), exclude.end(),
+			// 		inserter(included, included.begin())
+			// 	);
+			// }
+
 			// Sample from the kernel.
 			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
 				this->coefficients,						// ring
-				exclude,								// rows to exclude
+				included,								// rows to exclude
 				this->intuniform,						// uniform random over field
 				this->RNG,								// RNG
 				resources,								// compute resources

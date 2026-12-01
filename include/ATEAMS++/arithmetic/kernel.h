@@ -54,7 +54,7 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
-		SparseMatrix<RingLike> A,
+		SparseMatrix<RingLike>& A,
 		Ring* R,
 		std::vector<int>& exclude,
 		std::uniform_int_distribution<int>& intuniform,

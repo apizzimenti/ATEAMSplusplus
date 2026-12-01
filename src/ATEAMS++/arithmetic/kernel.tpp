@@ -43,20 +43,23 @@ namespace ATEAMS::arithmetic {
 
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
-		SparseMatrix<RingLike> A,
+		SparseMatrix<RingLike>& A,
 		Ring* R,
-		vector<int>& exclude,
+		vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
 		ComputeResources<RingLike>& resources,
 		bool DEBUG
 	) {
 		// Instantiate a new matrix.
-		// SparseMatrix<RingLike> S(A.nrow, A.ncol);
+		SparseMatrix<RingLike> S(A.nrow, A.ncol);
+
+		#pragma omp parallel for default(shared) if (resources.parallel->enabled)
+		for (auto& i : include) S[i] = A[i];
 
 		// In parallel, copy over the appropriate rows.
-		#pragma omp parallel for default(shared) if(resources.parallel->enabled)
-		for (auto& i : exclude) A[i].zero();
+		// #pragma omp parallel for default(shared) if(resources.parallel->enabled)
+		// for (auto& i : exclude) A[i].zero();
 
 		// Shrink the coboundary matrix to the appropriate size.
 		// for (auto i : exclude) A[i].zero();
@@ -94,8 +97,8 @@ namespace ATEAMS::arithmetic {
 
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
-		nonzero.clear();
-		for (int i=0; i < coefficients.size(); i++) nonzero.push_back(coefficients(i));
+		nonzero.resize(coefficients.size());
+		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 
 
@@ -114,8 +117,8 @@ namespace ATEAMS::arithmetic {
 
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
-		nonzero.clear();
-		for (int i=0; i < coefficients.size(); i++) nonzero.push_back(coefficients(i));
+		nonzero.resize(coefficients.size());
+		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }
 
