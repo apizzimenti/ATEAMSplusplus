@@ -63,7 +63,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Modified state.
 			 */
-			virtual State sample(int t, State& state, ATEAMS::arithmetic::ComputeResources<RingLike>& resources) = 0;
+			virtual void sample(int t, State& state, ATEAMS::arithmetic::ComputeResources<RingLike>& resources) = 0;
 
 			/**
 			 * @brief Initializes the state as determined by the model.
@@ -72,7 +72,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Modified state.
 			 */
-			virtual State initialize(State& state) = 0;
+			virtual void initialize(State& state) = 0;
 
 			/**
 			 * @brief Initializes the state as determined by the user.
@@ -82,7 +82,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Modified state.
 			 */
-			virtual State initialize(VectorLike<RingLike> c, State& state) = 0;
+			virtual void initialize(VectorLike<RingLike> c, State& state) = 0;
 	};
 }
 

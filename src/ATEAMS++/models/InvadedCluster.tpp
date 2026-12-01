@@ -23,7 +23,7 @@ namespace ATEAMS {
 	namespace models {
 
 		template <typename RingLike>
-		InvadedCluster<RingLike>::State InvadedCluster<RingLike>::sample(
+		void InvadedCluster<RingLike>::sample(
 			int t,
 			InvadedCluster<RingLike>::State& state,
 			arithmetic::ComputeResources<RingLike>& resources
@@ -111,8 +111,9 @@ namespace ATEAMS {
 			includedRows.insert(includedRows.begin(), include.begin(), include.begin()+cycleAppearsAt);
 			includedRows.resize(std::min((int)include.size(), cycleAppearsAt));
 
-			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
+			arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
+				state.cochain,
 				this->coefficients,						// field
 				includedRows,							// rows to include
 				this->intuniform,						// uniform random over field
@@ -134,7 +135,7 @@ namespace ATEAMS {
 				// there shouldn't be (i.e. it should have size 0).
 				SparseVector<RingLike> outcome = arithmetic::SparseRightMultiplication<RingLike>(
 					subcbd,
-					sample,
+					state.cochain,
 					this->coefficients
 				);
 				assert(outcome.size() < 1);
@@ -145,20 +146,18 @@ namespace ATEAMS {
 			std::erase_if(essential, [&includedRows](int &k) { return k > includedRows.size(); });
 
 			// Assign remaining variables.
-			state.cochain = sample;
+			// state.cochain = sample;
 			state.essential = essential;
 			state.rank = essential.size();
 			state.satisfied = include.size();	// TODO satisfied of the previous cochain
 			state.occupied = includedRows.size();
 			state.energy = -exclude.size();		// TODO energy of the previous cochain
 			state.t = t;
-
-			return state;
 		}
 
 
 		template <typename RingLike>
-		InvadedCluster<RingLike>::State InvadedCluster<RingLike>::initialize(
+		void InvadedCluster<RingLike>::initialize(
 			InvadedCluster<RingLike>::State& state
 		) {
 			size_t dimension = this->dimension-1;
@@ -171,17 +170,15 @@ namespace ATEAMS {
 
 			cochain.compress();
 			state.cochain = cochain;
-			return state;
 		}
 
 
 		template <typename RingLike>
-		InvadedCluster<RingLike>::State InvadedCluster<RingLike>::initialize(
+		void InvadedCluster<RingLike>::initialize(
 			SparseVector<RingLike> c,
 			InvadedCluster<RingLike>::State& state
 		) {
 			state.cochain = c;
-			return state;
 		}
 
 

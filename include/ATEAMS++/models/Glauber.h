@@ -124,7 +124,7 @@ namespace ATEAMS::models {
 			 * @return State with modified @ref ModelState::cochain,
 			 * @ref ModelState::energy, and @ref ModelState::t.
 			 */
-			State sample(
+			void sample(
 				int t,
 				State& state,
 				arithmetic::ComputeResources<RingLike>& resources
@@ -138,7 +138,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Model state.
 			 */
-			State initialize(State& state) override;
+			void initialize(State& state) override;
 
 			/**
 			 * @brief Initializes \f$f_0 = c\f$.
@@ -149,7 +149,7 @@ namespace ATEAMS::models {
 			 * @returns @ref ModelState with @ref ModelState::cochain, @ref ModelState::energy,
 			 * and @ref ModelState::t updated.
 			 */
-			State initialize(SparseVector<RingLike> c, State& state) override;
+			void initialize(SparseVector<RingLike> c, State& state) override;
 
 		private:
 			std::mt19937 RNG;

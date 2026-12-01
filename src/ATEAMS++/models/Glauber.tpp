@@ -37,7 +37,7 @@ namespace ATEAMS::models {
 	}
 		
 	template <typename RingLike>
-	Glauber<RingLike>::State Glauber<RingLike>::sample(
+	void Glauber<RingLike>::sample(
 		int t,
 		Glauber<RingLike>::State& state,
 		arithmetic::ComputeResources<RingLike>& resources
@@ -93,13 +93,11 @@ namespace ATEAMS::models {
 		}
 
 		state.t = t;
-		
-		return state;
 	}
 
 
 	template <typename RingLike>
-	Glauber<RingLike>::State Glauber<RingLike>::initialize(Glauber<RingLike>::State& state) {
+	void Glauber<RingLike>::initialize(Glauber<RingLike>::State& state) {
 		size_t dimension = this->dimension-1;
 		int N = this->complex->Cells[dimension];
 
@@ -111,19 +109,16 @@ namespace ATEAMS::models {
 		cochain.compress();
 		state.cochain = cochain;
 		state.energy = statistics::energy(this->complex, state.cochain, this->coefficients, this->dimension);
-
-		return state;
 	}
 
 
 	template <typename RingLike>
-	Glauber<RingLike>::State Glauber<RingLike>::initialize(
+	void Glauber<RingLike>::initialize(
 		SparseVector<RingLike> c,
 		Glauber<RingLike>::State& state
 	) {
 		state.cochain = c;
 		state.energy = statistics::energy(this->complex, state.cochain, this->coefficients, this->dimension);
-		return state;
 	};
 
 	template <typename RingLike>

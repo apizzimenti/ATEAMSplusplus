@@ -102,17 +102,17 @@ namespace ATEAMS::models {
 			 * @returns @ref ModelState with @ref ModelState::essential,
 			 * @ref ModelState::includes, and @ref ModelState::t modified.
 			 */
-			State sample(
+			void sample(
 				int t, 
 				State& state,
 				arithmetic::ComputeResources<RingType>& resources
 			) override;
 
 			/** @brief Initialization; superfluous. */
-			State initialize(State& state) override { return state; };
+			void initialize(State& state) override { };
 
 			/** @brief Initialization; superfluous. */
-			State initialize(std::vector<RingType> c, State& state) override { return state; };
+			void initialize(std::vector<RingType> c, State& state) override { };
 
 		private:
 			std::mt19937 RNG;

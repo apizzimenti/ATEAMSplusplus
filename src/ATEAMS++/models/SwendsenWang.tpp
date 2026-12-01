@@ -23,7 +23,7 @@ namespace ATEAMS {
 	namespace models {
 
 		template <typename RingLike>
-		SwendsenWang<RingLike>::State SwendsenWang<RingLike>::sample(
+		void SwendsenWang<RingLike>::sample(
 			int t,
 			SwendsenWang<RingLike>::State& state,
 			arithmetic::ComputeResources<RingLike>& resources
@@ -138,11 +138,10 @@ namespace ATEAMS {
 			state.energy = -exclude.size();				// TODO energy of the previous cochain
 			state.t = t;
 
-			return state;
 		}
 
 		template <typename RingLike>
-		SwendsenWang<RingLike>::State SwendsenWang<RingLike>::initialize(
+		void SwendsenWang<RingLike>::initialize(
 			SwendsenWang<RingLike>::State& state
 		) {
 			size_t dimension = this->dimension-1;
@@ -155,17 +154,15 @@ namespace ATEAMS {
 
 			cochain.compress();
 			state.cochain = cochain;
-			return state;
 		}
 
 
 		template <typename RingLike>
-		SwendsenWang<RingLike>::State SwendsenWang<RingLike>::initialize(
+		void SwendsenWang<RingLike>::initialize(
 			SparseVector<RingLike> c,
 			SwendsenWang<RingLike>::State& state
 		) {
 			state.cochain = c;
-			return state;
 		}
 
 

@@ -13,7 +13,7 @@
 #include <cassert>
 
 namespace ATEAMS::models {
-	Bernoulli::State Bernoulli::sample(
+	void Bernoulli::sample(
 		int t,
 		Bernoulli::State& state,
 		arithmetic::ComputeResources<RingType>& resources
@@ -99,8 +99,6 @@ namespace ATEAMS::models {
 		state.essential = essential;
 		state.rank = essential.size();
 		state.t = t;
-
-		return state;
 	}
 
 	Bernoulli::Bernoulli(

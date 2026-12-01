@@ -113,7 +113,7 @@ namespace ATEAMS::models {
 			 * @return Model state with @ref ModelState::cochain, @ref ModelState::includes,
 			 * @ref ModelState::essential, and @ref ModelState::t updated.
 			 */
-			State sample(
+			void sample(
 				int t,
 				State& state,
 				ATEAMS::arithmetic::ComputeResources<RingLike>& resources
@@ -127,7 +127,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Model state.
 			 */
-			State initialize(State& state) override;
+			void initialize(State& state) override;
 
 			/**
 			 * @brief Initializes \f$f_0 = c\f$.
@@ -137,7 +137,7 @@ namespace ATEAMS::models {
 			 * 
 			 * @returns Model state.
 			 */
-			State initialize(
+			void initialize(
 				SparseVector<RingLike> c,
 				State& state
 			) override;

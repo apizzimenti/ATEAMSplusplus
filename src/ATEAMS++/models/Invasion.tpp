@@ -22,7 +22,7 @@ using namespace std;
 
 namespace ATEAMS::models {
 	template <typename RingLike>
-	Invasion<RingLike>::State Invasion<RingLike>::sample(
+	void Invasion<RingLike>::sample(
 		int t,
 		Invasion<RingLike>::State& state,
 		arithmetic::ComputeResources<RingLike>& resources
@@ -64,8 +64,6 @@ namespace ATEAMS::models {
 		state.includes = included;
 		state.essential = essential;
 		state.t = t;
-
-		return state;
 	}
 
 
