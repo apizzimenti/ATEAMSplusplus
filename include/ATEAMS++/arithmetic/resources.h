@@ -154,7 +154,7 @@ namespace ATEAMS::arithmetic {
 
 			template <typename E, typename D, typename T>
 			inline void fill(std::vector<E>& engines, D& distribution, std::vector<T>& samples) {
-				#pragma omp parallel for
+				#pragma omp parallel for firstprivate(distribution)
 				for (int t=0; t<samples.size(); t++) {
 					samples[t] = distribution(engines[omp_get_thread_num()]);
 				}
@@ -369,7 +369,6 @@ namespace ATEAMS::arithmetic {
 			std::thread spinUp() {
 				Flint::set_memory_functions();
 				this->opt->pool.reset();
-				this->opt->pool.reset(this->opt->pool.get_thread_count()/4);
 				this->opt->method = 1;
 				this->opt->progress_out = nullptr;
 

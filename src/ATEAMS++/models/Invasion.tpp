@@ -40,7 +40,7 @@ namespace ATEAMS::models {
 		// TODO a small optimization: we only have to do the persistence algorithm
 		// through the (d+1)-dimensional cells to capture the d-dimensional events.
 		// This will probably save a boatload of time!
-		#pragma omp parallel for default(shared) if(resources.parallel->enabled && indices.size() > resources.parallel->threshold)
+		#pragma omp parallel for schedule(static) if(resources.parallel->enabled && indices.size() > resources.parallel->threshold)
 		for (int j=0; j < this->indices.size(); j++) this->filtration[j+start] = this->indices[j]+start;
 
 		// Persist.

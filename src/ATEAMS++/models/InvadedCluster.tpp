@@ -64,20 +64,21 @@ namespace ATEAMS {
 			// Construct the filtration.
 			std::vector<int>& subfiltration = this->subfiltration;
 
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && N > resources.parallel->threshold)
+			int stop = this->complex->Breaks[d][1],
+				start = this->complex->Breaks[d][0];
+
+			// TODO reduce this to a single parallel block
+			#pragma omp parallel for schedule(static) if(resources.parallel->enabled && N > resources.parallel->threshold)
 			for (int i=0; i < N; i++) {
 				if (i < include.size()) subfiltration[i] = include[i];
 				else subfiltration[i] = exclude[i-include.size()];
 			}
-
-			int stop = this->complex->Breaks[d][1],
-				start = this->complex->Breaks[d][0];
 			
 			// Fill in all the indices for cells of dimension not equal to d.
 			// TODO a small optimization: we only have to do the persistence algorithm
 			// through the (d+1)-dimensional cells to capture the d-dimensional events.
 			// This will probably save a boatload of time!
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && N > resources.parallel->threshold)
+			#pragma omp parallel for schedule(static) if(resources.parallel->enabled && N > resources.parallel->threshold)
 			for (int j=0; j < N; j++) this->filtration[j+start] = subfiltration[j]+start;
 
 			// Persist.
