@@ -161,12 +161,15 @@ namespace ATEAMS::models {
 
 		private:
 			std::mt19937 RNG;
+			std::vector<std::mt19937> RNGs;
 			std::uniform_real_distribution<double> unituniform;
 			std::uniform_int_distribution<int> intuniform;
 
 			std::vector<int> referenceIndices;
 			std::vector<int> include;
 			std::vector<int> exclude;
+
+			std::vector<double> probabilities;
 	};
 }
 

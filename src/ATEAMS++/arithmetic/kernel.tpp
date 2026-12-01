@@ -42,6 +42,32 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
+	inline SparseVector<RingLike> RandomLinearCombination(
+		SparseMatrix<RingLike>& K,
+		Ring* R,
+		std::uniform_int_distribution<int>& intuniform,
+		std::vector<std::mt19937>& RNGs,
+		ComputeResources<RingLike>& resources
+	) {
+		// Pre-size a vector of random coefficients to the size of the kernel.
+		SparseVector<RingLike> rcoeffs;
+		rcoeffs.reserve(K.ncol, false);
+		rcoeffs.resize(K.ncol);
+
+		// For each element of the kernel, sample a uniform random element of
+		// the coefficient ring.
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled && K.ncol > resources.parallel->threshold)
+		for (int i=0; i < K.ncol; i++) {
+			rcoeffs(i) = i;
+			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);
+		}
+
+		// Perform the multiplication.
+		return SparseRightMultiplication<RingLike>(K, rcoeffs, R, resources);
+	}
+
+
+	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		Ring* R,
@@ -54,7 +80,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for default(shared) if (resources.parallel->enabled)
+		#pragma omp parallel for default(shared) if (resources.parallel->enabled && include.size() > resources.parallel->threshold)
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		if (DEBUG) {
@@ -72,6 +98,40 @@ namespace ATEAMS::arithmetic {
 		// Return a random linear combination of the columns.
 		return RandomLinearCombination<RingLike>(kernel, R, intuniform, RNG, resources);
 	}
+
+
+	template <typename RingLike>
+	inline SparseVector<RingLike> SubmatrixKernelSample(
+		SparseMatrix<RingLike>& A,
+		Ring* R,
+		vector<int>& include,
+		std::uniform_int_distribution<int>& intuniform,
+		std::vector<std::mt19937>& RNGs,
+		ComputeResources<RingLike>& resources,
+		bool DEBUG
+	) {
+		// Instantiate a new matrix, copy in the rows to be included.
+		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
+
+		#pragma omp parallel for default(shared) if (resources.parallel->enabled && include.size() > resources.parallel->threshold)
+		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
+
+		if (DEBUG) {
+			// RREF (i.e. find the pivots for) the subcoboundary matrix.
+			cerr << std::format("RREFing {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
+			SparsePivots pivots = SparseMatrixRREF<RingLike>(S, R, resources);
+
+			// Find a kernel for the subcoboundary matrix.
+			cerr << std::format("computing kernel of {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
+			kernel = SparseMatrixRREFKernel<RingLike>(S, R, pivots, resources);
+		} else {
+			kernel = SparseMatrixKernel<RingLike>(S, R, resources);
+		}
+
+		// Return a random linear combination of the columns.
+		return RandomLinearCombination<RingLike>(kernel, R, intuniform, RNGs, resources);
+	}
+
 
 	template <typename RingLike>
 	inline void NonzeroIndices(

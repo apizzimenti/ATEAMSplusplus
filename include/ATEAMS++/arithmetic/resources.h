@@ -145,12 +145,20 @@ namespace ATEAMS::arithmetic {
 			 * @param distribution (Reference to) a distribution.
 			 * @param samples (Reference to) preallocated vector of samples.
 			 */
-			template <typename E, typename D>
-			inline void fill(E& engine, D& distribution, std::vector<double>& samples) {
+			template <typename E, typename D, typename T>
+			inline void fill(E& engine, D& distribution, std::vector<T>& samples) {
 				std::generate(samples.begin(), samples.end(), [&]() {
 					return distribution(engine);
 				});
-			}
+			};
+
+			template <typename E, typename D, typename T>
+			inline void fill(std::vector<E>& engines, D& distribution, std::vector<T>& samples) {
+				#pragma omp parallel for
+				for (int t=0; t<samples.size(); t++) {
+					samples[t] = distribution(engines[omp_get_thread_num()]);
+				}
+			};
 	};
 
 	/**

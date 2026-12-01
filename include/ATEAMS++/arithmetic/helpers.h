@@ -37,9 +37,9 @@ namespace ATEAMS::arithmetic::helpers {
 	 */
 	template <typename T>
 	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int threshold=1e4) {
-		if (A.size() > threshold) {
-			r.resize(A.size());
+		r.resize(A.size());
 
+		if (A.size() > threshold) {
 			auto end = std::set_difference(
 				std::execution::par,
 				A.begin(), A.end(),

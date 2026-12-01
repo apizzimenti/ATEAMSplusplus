@@ -31,7 +31,7 @@ namespace ATEAMS::models {
 		// Flip a density-p coin for each cell.
 		vector<double>& probabilities = this->probabilities;
 
-		resources.random->fill<std::mt19937,std::uniform_real_distribution<double>>(
+		resources.random->fill<std::mt19937,std::uniform_real_distribution<double>,double>(
 			this->RNG, this->unituniform, probabilities
 		);
 

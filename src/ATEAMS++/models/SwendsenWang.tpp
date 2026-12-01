@@ -89,8 +89,18 @@ namespace ATEAMS {
 			// a coin that shows "heads" with probability p) and exclude each cell
 			// for which the coin shows "tails." (For any cell already excluded,
 			// this does nothing; for any cell not yet excluded, this excludes it.)
+			vector<double>& probabilities = this->probabilities;
+
+			// resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>>(
+			// 	this->RNG, this->unituniform, this->probabilities
+			// );
+
+			resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>,double>(
+				this->RNG, this->unituniform, this->probabilities
+			);
+
 			for (int i=0; i<N; i++) {
-				if (this->unituniform(this->RNG) > p) exclude.push_back(i);
+				if (this->probabilities[i] > p) exclude.push_back(i);
 			}
 
 			// Delete duplicates and get cells to include.
@@ -103,7 +113,7 @@ namespace ATEAMS {
 				this->coefficients,						// ring
 				include,								// rows to include
 				this->intuniform,						// uniform random over field
-				this->RNG,								// RNG
+				this->RNGs,								// RNG
 				resources,								// compute resources
 				this->DEBUG								// debugging
 			);
@@ -128,18 +138,19 @@ namespace ATEAMS {
 			}
 
 			//  Reassign the cochain.
-			state.cochain.reserve(sample.size(), false);
-			state.cochain.resize(sample.size());
-			// state.cochain.zero();
+			// state.cochain.reserve(sample.size(), false);
+			// state.cochain.resize(sample.size());
+			// // state.cochain.zero();
 
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > resources.parallel->threshold)
-			for (int i=0; i<sample.size(); i++) {
-				// state.cochain.push_back(sample(i), sample[i]);
-				state.cochain(i) = sample(i);
-				state.cochain[i] = sample[i];
-			}
+			// #pragma omp parallel for default(shared) if(resources.parallel->enabled)
+			// for (int i=0; i<sample.size(); i++) {
+			// 	// state.cochain.push_back(sample(i), sample[i]);
+			// 	state.cochain(i) = sample(i);
+			// 	state.cochain[i] = sample[i];
+			// }
 
 			// state.includes = included;
+			state.cochain = sample;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
 			state.energy = -exclude.size();				// TODO energy of the previous cochain
@@ -229,12 +240,26 @@ namespace ATEAMS {
 			// Initialize a random number generator.
 			std::random_device rd;
 			this->RNG = std::mt19937(rd());
-			this->unituniform = std::uniform_real_distribution<double>(0,1);
 
+			// Initialize uniform distributions over the reals [0,1] and the
+			// integers [0,...,q-1], where q is the characteristic of the
+			// coefficient ring.
+			this->unituniform = std::uniform_real_distribution<double>(0,1);
 			this->intuniform = std::uniform_int_distribution<int>(
 				0,
 				this->coefficients->characteristic > 0 ? this->coefficients->characteristic-1 : 1
 			);
+
+			// Initialize one RNG per thread so (if necessary) we can sample
+			// in parallel.
+			this->RNGs = std::vector<std::mt19937>(omp_get_max_threads());
+			for (int i=0; i<omp_get_max_threads(); i++) {
+				std::random_device rrd;
+				this->RNGs[i] = std::mt19937(rrd()+i);
+			}
+
+			// Empty vector for additional exclusion probabilities.
+			this->probabilities = std::vector<double>(this->complex->Cells[this->dimension]);
 		};
 	}
 }
