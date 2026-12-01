@@ -174,6 +174,10 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @var ParallelContainers::phat
 	 * 	Reusable containers for PHAT.
+	 * 
+	 * @var ParallelContainers::threshold
+	 * 	Global container size threshold; determines whether parallelism is
+	 *  used or not.
 	 */
 	struct ParallelContainers {
 		public:
@@ -181,6 +185,7 @@ namespace ATEAMS::arithmetic {
 			std::vector<int> lookup;
 			std::vector<bool> zeroed;
 			std::vector<int> remapping;
+			int threshold = 1e4;
 
 			/**
 			 * @struct PHATContainers
@@ -200,6 +205,7 @@ namespace ATEAMS::arithmetic {
 			 * 
 			 * @var PHATContainers::all
 			 * 	Set for in/excluding birth/death times.
+			 * 
 			 */
 			struct PHATContainers {
 				PHATBoundaryMatrix boundary;

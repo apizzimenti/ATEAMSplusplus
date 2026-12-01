@@ -29,7 +29,7 @@ namespace ATEAMS {
 			arithmetic::ComputeResources<RingLike>& resources
 		) {
 			// Compute the temperature and probability of including particular (d-1)-cells.
-			double temp = this->temperatureFunction(t),
+			double temp = this->temperatureFunction(state.t),
 				p = 1-exp(temp);
 
 			// If we're debugging, check that the inclusion probability is actually within
@@ -136,17 +136,17 @@ namespace ATEAMS {
 			// state.cochain.zero();
 
 			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > 1e4)
-			for (int t=0; t < sample.size(); t++) {
+			for (int i=0; i<sample.size(); i++) {
 				// state.cochain.push_back(sample(t), sample[t]);
-				state.cochain(t) = sample(t);
-				state.cochain[t] = sample[t];
+				state.cochain(i) = sample(i);
+				state.cochain[i] = sample[i];
 			}
 
 			// state.includes = included;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
 			state.energy = -exclude.size();				// TODO energy of the previous cochain
-			state.t = t;
+			state.t += 1;
 
 			return state;
 		}

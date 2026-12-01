@@ -31,8 +31,9 @@ namespace ATEAMS {
 			int d = this->dimension,
 				N = this->complex->Cells[d];
 
-			// These are the cells on which the cochain does not vanish.
-			vector<int>& exclude = this->exclude,
+			// Find the d-cells on which the cochain does *not* vanish; these
+			// are the cells to (by default) exclude.
+			std::vector<int>& exclude = this->exclude,
 				include = this->include;
 			
 			arithmetic::NonzeroIndices<RingLike>(
@@ -42,6 +43,10 @@ namespace ATEAMS {
 				this->coefficients,
 				resources
 			);
+
+			// Find the d-cells to *in*clude, and shuffle them.
+			arithmetic::helpers::diff(this->referenceIndices, exclude, include);
+			std::shuffle(include.begin(), include.end(), this->RNG);
 
 			// If we're debugging, verify that the cells corresponding to indices
 			// reported here are actually not sent to 0.
@@ -57,21 +62,23 @@ namespace ATEAMS {
 			}
 
 			// Construct the filtration.
-			std::vector<size_t> inside(include.begin(), include.end());
-			inside.insert(inside.end(), exclude.begin(), exclude.end());
+			std::vector<int>& subfiltration = this->subfiltration;
+
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && N > resources.parallel->threshold)
+			for (int i=0; i < N; i++) {
+				if (i < include.size()) subfiltration[i] = include[i];
+				else subfiltration[i] = exclude[i-include.size()];
+			}
 
 			int stop = this->complex->Breaks[d][1],
-				start = this->complex->Breaks[d][0],
-				offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
+				start = this->complex->Breaks[d][0];
 			
 			// Fill in all the indices for cells of dimension not equal to d.
 			// TODO a small optimization: we only have to do the persistence algorithm
 			// through the (d+1)-dimensional cells to capture the d-dimensional events.
 			// This will probably save a boatload of time!
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && inside.size() > 1e4)
-			for (int j=0; j < inside.size(); j++) this->filtration[j+start] = inside[j]+start;
-
-			printvector<int>(this->filtration);
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && N > resources.parallel->threshold)
+			for (int j=0; j < N; j++) this->filtration[j+start] = subfiltration[j]+start;
 
 			// Persist.
 			std::vector<int> essential = topology::persistence::persistence<RingLike>(
@@ -92,76 +99,66 @@ namespace ATEAMS {
 				cerr << endl;
 			}
 
-			// Now, sample from the kernel, excluding unoccupied columns *or* columns
-			// corresponding to cells included *after* percolating.
-			int stopat = essential[this->stoppingFunction(t)];
-			
-			// TODO `leaveout` can be pre-sized (or even reused).
-			std::vector<int> leaveout;
-			std::vector<int> included(stopat-start, 0);
+			// Now, sample from the kernel of the coboundary matrix corresponding
+			// to the included cells at or before the stopping point.
+			int cycleAppearsAt = essential[this->stoppingFunction(state.t)]-start;
 
-			for (int i=stopat; i < stop; i++) leaveout.push_back(this->filtration[i]-start);
-			for (int i=start; i < stopat; i++) included[i-start] = this->filtration[i]-start;\
-
-			// Get d-cells to *in*clude.			
-			if (N > 1e4) {
-				set_difference(
-					std::execution::par,
-					this->referenceIndices.begin(), this->referenceIndices.end(),
-					leaveout.begin(), leaveout.end(),
-					inserter(include, include.begin())
-				);
-			} else {
-				set_difference(
-					this->referenceIndices.begin(), this->referenceIndices.end(),
-					leaveout.begin(), leaveout.end(),
-					inserter(include, include.begin())
-				);
-			}
+			// If the desired giant cycle appears *after* all the satisfied cells
+			// are included --- that is, the topological stopping condition is
+			// not satisfied ---- then sample a new cochain that is a cocycle
+			// on the included cells.
+			std::vector<int>& includedRows = this->includedRows;
+			includedRows.insert(includedRows.begin(), include.begin(), include.begin()+cycleAppearsAt);
+			includedRows.resize(std::min((int)include.size(), cycleAppearsAt));
 
 			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
-				this->coefficients,							// field
-				leaveout,								// rows to exclude
+				this->coefficients,						// field
+				includedRows,							// rows to include
 				this->intuniform,						// uniform random over field
 				this->RNG,								// RNG
 				resources,								// compute resources
-				this->DEBUG					// debugging
+				this->DEBUG								// debugging
 			);
 
 			// If we're debugging, check whether we actually sampled from the kernel.
 			if (this->DEBUG) {
 				// Copy and pare down the coboundary matrix.
-				SparseMatrix<RingLike> cbd = this->complex->Coboundary.Matrices[d];
-				for (auto i : leaveout) cbd[i].zero();
-				cbd.clear_zero_row();
-				cbd.compress();
+				int m = this->complex->Coboundary.Matrices[d].nrow,
+					n = this->complex->Coboundary.Matrices[d].ncol;
+
+				SparseMatrix<RingLike> subcbd(m,n);
+				for (int& i : includedRows) subcbd[i] = this->complex->Coboundary.Matrices[d][i];
 
 				// Multiply, and check whether there's anything in the resulting std::vector;
 				// there shouldn't be (i.e. it should have size 0).
 				SparseVector<RingLike> outcome = arithmetic::SparseRightMultiplication<RingLike>(
-					cbd,
+					subcbd,
 					sample,
 					this->coefficients
 				);
 				assert(outcome.size() < 1);
 			}
 
-			// Variable names are confusing; sorry.
-			// Knock off the offset value (so the kth entry in `essential` is the index
-			// of each d-cell with respect to the filtration on the d-skeleton, not the
-			// entire filtration), then erase the homological percolation times that
-			// are greater than the number of cells included.
-			int includes = included.size();
+			// Adjust indices for essential cycles.
 			std::for_each(essential.begin(), essential.end(), [start](int &k) { k -= start; });
-			std::erase_if(essential, [includes](int &t) { return t > includes; });
+			std::erase_if(essential, [&includedRows](int &t) { return t > includedRows.size(); });
 
-			state.cochain = sample;
-			state.includes = included;
+			// Reassign the cochain.
+			state.cochain.reserve(sample.size(), false);
+			state.cochain.resize(sample.size());
+
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > 1e4)
+			for (int i=0; i<sample.size(); i++) {
+				state.cochain(i) = sample(i);
+				state.cochain[i] = sample[i];
+			}
+
+			// Assign remaining variables.
 			state.essential = essential;
 			state.rank = essential.size();
 			state.satisfied = include.size();	// TODO satisfied of the previous cochain
-			state.occupied = included.size();
+			state.occupied = includedRows.size();
 			state.energy = -exclude.size();		// TODO energy of the previous cochain
 			state.t = t;
 
@@ -244,6 +241,8 @@ namespace ATEAMS {
 			std::iota(filtration.begin(), filtration.end(), 0);
 			this->filtration = filtration;
 
+			this->subfiltration = std::vector<int>(this->complex->Cells[this->dimension]);
+
 			// Default set of indices to compare against.
 			std::vector<int> reference(this->complex->Cells[this->dimension]);
 			std::iota(reference.begin(), reference.end(), 0);
@@ -251,6 +250,7 @@ namespace ATEAMS {
 
 			this->include = std::vector<int>();
 			this->exclude = std::vector<int>();
+			this->includedRows = std::vector<int>();
 
 			// Initialize a random number generator.
 			std::random_device rd;

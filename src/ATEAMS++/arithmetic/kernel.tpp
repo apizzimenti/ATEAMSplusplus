@@ -54,7 +54,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(A.nrow, A.ncol);
 
-		#pragma omp parallel for default(shared) if (resources.parallel->enabled)
+		#pragma omp parallel for default(shared) if (resources.parallel->enabled && include.size() > resources.parallel->threshold)
 		for (auto& i : include) S[i] = A[i];
 
 		// In parallel, copy over the appropriate rows.
@@ -63,21 +63,21 @@ namespace ATEAMS::arithmetic {
 
 		// Shrink the coboundary matrix to the appropriate size.
 		// for (auto i : exclude) A[i].zero();
-		// A.clear_zero_row(); // TODO check the performance of this!
+		S.clear_zero_row(); // TODO check the performance of this!
 		// A.compress();
 
 		SparseMatrix<RingLike> kernel;
 
 		if (DEBUG) {
 			// RREF (i.e. find the pivots for) the subcoboundary matrix.
-			cerr << std::format("RREFing {}x{} coboundary matrix", A.nrow, A.ncol) << endl;
-			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
+			cerr << std::format("RREFing {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
+			SparsePivots pivots = SparseMatrixRREF<RingLike>(S, R, resources);
 
 			// Find a kernel for the subcoboundary matrix.
-			cerr << std::format("computing kernel of {}x{} coboundary matrix", A.nrow, A.ncol) << endl;
-			kernel = SparseMatrixRREFKernel<RingLike>(A, R, pivots, resources);
+			cerr << std::format("computing kernel of {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
+			kernel = SparseMatrixRREFKernel<RingLike>(S, R, pivots, resources);
 		} else {
-			kernel = SparseMatrixKernel<RingLike>(A, R, resources);
+			kernel = SparseMatrixKernel<RingLike>(S, R, resources);
 		}
 
 		// Return a random linear combination of the columns.
@@ -110,7 +110,6 @@ namespace ATEAMS::arithmetic {
 		Ring* R,
 		ComputeResources<RingLike>& resources
 	) {
-
 		SparseVector<RingLike> coefficients = arithmetic::SparseRightMultiplication<RingLike>(
 			A, x, R, resources
 		);
@@ -118,6 +117,8 @@ namespace ATEAMS::arithmetic {
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
+
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled && coefficients.size() > resources.parallel->threshold)
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }

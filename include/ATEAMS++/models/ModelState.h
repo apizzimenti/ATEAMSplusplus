@@ -62,7 +62,7 @@ namespace ATEAMS::models {
 		int energy;
 
 		// Used by: everyone
-		int t;
+		int t = 0;
 	};
 }
 

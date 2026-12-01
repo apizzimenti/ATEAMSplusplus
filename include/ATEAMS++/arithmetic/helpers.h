@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <execution>
 
+#include "ATEAMS++/arithmetic/resources.h"
+
 namespace ATEAMS::arithmetic::helpers {
 	/**
 	 * @brief Removes duplicates from a vector.
