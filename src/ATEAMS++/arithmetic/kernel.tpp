@@ -87,7 +87,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for default(shared) if (resources.parallel->enabled && include.size() > resources.parallel->threshold)
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled && include.size() > resources.parallel->threshold)
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		if (DEBUG) {

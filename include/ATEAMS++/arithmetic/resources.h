@@ -369,6 +369,7 @@ namespace ATEAMS::arithmetic {
 			std::thread spinUp() {
 				Flint::set_memory_functions();
 				this->opt->pool.reset();
+				this->opt->pool.reset(this->opt->pool.get_thread_count()/4);
 				this->opt->method = 1;
 				this->opt->progress_out = nullptr;
 
