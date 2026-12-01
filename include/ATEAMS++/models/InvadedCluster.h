@@ -144,6 +144,7 @@ namespace ATEAMS::models {
 
 		private:
 			std::mt19937 RNG;
+			std::vector<std::mt19937> RNGs;
 			std::uniform_int_distribution<int> intuniform;
 
 			std::vector<int> subfiltration;

@@ -89,12 +89,6 @@ namespace ATEAMS {
 			// a coin that shows "heads" with probability p) and exclude each cell
 			// for which the coin shows "tails." (For any cell already excluded,
 			// this does nothing; for any cell not yet excluded, this excludes it.)
-			vector<double>& probabilities = this->probabilities;
-
-			// resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>>(
-			// 	this->RNG, this->unituniform, this->probabilities
-			// );
-
 			resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>,double>(
 				this->RNG, this->unituniform, this->probabilities
 			);
@@ -137,19 +131,6 @@ namespace ATEAMS {
 				assert(outcome.size() < 1);
 			}
 
-			//  Reassign the cochain.
-			// state.cochain.reserve(sample.size(), false);
-			// state.cochain.resize(sample.size());
-			// // state.cochain.zero();
-
-			// #pragma omp parallel for default(shared) if(resources.parallel->enabled)
-			// for (int i=0; i<sample.size(); i++) {
-			// 	// state.cochain.push_back(sample(i), sample[i]);
-			// 	state.cochain(i) = sample(i);
-			// 	state.cochain[i] = sample[i];
-			// }
-
-			// state.includes = included;
 			state.cochain = sample;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();

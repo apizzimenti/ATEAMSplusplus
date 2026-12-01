@@ -116,7 +116,7 @@ namespace ATEAMS {
 				this->coefficients,						// field
 				includedRows,							// rows to include
 				this->intuniform,						// uniform random over field
-				this->RNG,								// RNG
+				this->RNGs,								// RNG
 				resources,								// compute resources
 				this->DEBUG								// debugging
 			);
@@ -144,17 +144,8 @@ namespace ATEAMS {
 			std::for_each(essential.begin(), essential.end(), [start](int &k) { k -= start; });
 			std::erase_if(essential, [&includedRows](int &k) { return k > includedRows.size(); });
 
-			// Reassign the cochain.
-			state.cochain.reserve(sample.size(), false);
-			state.cochain.resize(sample.size());
-
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > 1e4)
-			for (int i=0; i<sample.size(); i++) {
-				state.cochain(i) = sample(i);
-				state.cochain[i] = sample[i];
-			}
-
 			// Assign remaining variables.
+			state.cochain = sample;
 			state.essential = essential;
 			state.rank = essential.size();
 			state.satisfied = include.size();	// TODO satisfied of the previous cochain
@@ -255,6 +246,14 @@ namespace ATEAMS {
 			// Initialize a random number generator.
 			std::random_device rd;
 			this->RNG = std::mt19937(rd());
+
+			// Initialize one RNG per thread so (if necessary) we can sample
+			// in parallel.
+			this->RNGs = std::vector<std::mt19937>(omp_get_max_threads());
+			for (int i=0; i<omp_get_max_threads(); i++) {
+				std::random_device rrd;
+				this->RNGs[i] = std::mt19937(rrd()+i);
+			}
 		};
 	}
 }
