@@ -217,26 +217,11 @@ namespace ATEAMS {
 			// Compute the dot products in parallel.
 			#pragma omp parallel for default(shared) schedule(static, resources.typed->blocks)
 			for (int i=0; i < A.rows.size(); i++) {
-				// auto tid = omp_get_thread_num();
-				// typename RingLike::dtype r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
-
 				r(i) = i;
 				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
 			}
 
-			// // Reconstitute the vector.
-			// SparseVector<RingLike> r;
-
-			// for (int j=0; j < resources.typed->threads; j++) {
-			// 	// Skip this row if there's nothing in it.
-			// 	if (resources.typed->parts[j].size() < 1) continue;
-
-			// 	for (int k=0; k < resources.typed->parts[j].size(); k++) {
-			// 		r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
-			// 	}
-			// }
 			r.compress();
-			// resources.typed->flush();
 
 			return r;
 		}
@@ -272,39 +257,47 @@ namespace ATEAMS {
 				resources.typed->build();
 			}
 
+			SparseVector<RingLike> r;
+			r.reserve(A.rows.size());
+			r.resize(A.rows.size());
+
 			// Compute the dot products in parallel.
-			resources.opt->pool.detach_blocks(
-				0, A.rows.size(),
-				[&](const size_t start, const size_t end) {
-					if (resources.opt->abort) return;
-
-					// Get the thread ID
-					auto tid = SparseRREF::thread_id();
-					typename RingLike::dtype r;
-
-					// Loop over each block.
-					for (size_t i=start; i < end; i++) {
-						r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
-						if (r > 0) resources.typed->parts[tid].push_back((INDEX)i, r);
-					}
-				},
-				resources.typed->blocks
+			resources.opt->pool.detach_loop(
+				0, A.rows.size(), [&](const int i) {
+					r(i) = i;
+					r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+				}
 			);
+			// resources.opt->pool.detach_blocks(
+			// 	0, A.rows.size(),
+			// 	[&](const size_t start, const size_t end) {
+			// 		if (resources.opt->abort) return;
+
+			// 		// Loop over each block.
+			// 		for (int i=start; i < end; i++) {
+			// 			r(i) = i;
+			// 			r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+			// 			// r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+			// 			// if (r > 0) resources.typed->parts[tid].push_back((INDEX)i, r);
+			// 		}
+			// 	},
+			// 	resources.typed->blocks
+			// );
 			resources.opt->pool.wait();
 
 			// Reconstitute the vector.
-			SparseVector<RingLike> r;
+			// SparseVector<RingLike> r;
 
-			for (int j=0; j < resources.typed->parts.size(); j++) {
-				// Skip this row if there's nothing in it.
-				if (resources.typed->parts[j].size() < 1) continue;
+			// for (int j=0; j < resources.typed->parts.size(); j++) {
+			// 	// Skip this row if there's nothing in it.
+			// 	if (resources.typed->parts[j].size() < 1) continue;
 
-				for (int k=0; k < resources.typed->parts[j].size(); k++) {
-					r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
-				}
-			}
+			// 	for (int k=0; k < resources.typed->parts[j].size(); k++) {
+			// 		r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
+			// 	}
+			// }
 			r.sort_indices();
-			resources.typed->flush();
+			// resources.typed->flush();
 
 			return r;
 		}

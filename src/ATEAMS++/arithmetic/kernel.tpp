@@ -52,21 +52,10 @@ namespace ATEAMS::arithmetic {
 		bool DEBUG
 	) {
 		// Instantiate a new matrix, copy in the rows to be included.
-		SparseMatrix<RingLike> S(A.nrow, A.ncol);
+		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for default(shared) if (resources.parallel->enabled && include.size() > resources.parallel->threshold)
-		for (auto& i : include) S[i] = A[i];
-
-		// In parallel, copy over the appropriate rows.
-		// #pragma omp parallel for default(shared) if(resources.parallel->enabled)
-		// for (auto& i : exclude) A[i].zero();
-
-		// Shrink the coboundary matrix to the appropriate size.
-		// for (auto i : exclude) A[i].zero();
-		S.clear_zero_row(); // TODO check the performance of this!
-		// A.compress();
-
-		SparseMatrix<RingLike> kernel;
+		#pragma omp parallel for default(shared) if (resources.parallel->enabled)
+		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		if (DEBUG) {
 			// RREF (i.e. find the pivots for) the subcoboundary matrix.
@@ -118,7 +107,7 @@ namespace ATEAMS::arithmetic {
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
 
-		#pragma omp parallel for default(shared) if(resources.parallel->enabled && coefficients.size() > resources.parallel->threshold)
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled)
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }

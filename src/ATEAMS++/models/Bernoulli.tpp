@@ -43,12 +43,12 @@ namespace ATEAMS::models {
 		vector<int>& include = this->include;
 		vector<int>& exclude = this->exclude;
 
-		for (size_t t=0; t < this->complex->Cells[d]; t++) {
-			if (probabilities[t] < p) {
-				include[included] = t;
+		for (size_t i=0; i < this->complex->Cells[d]; i++) {
+			if (probabilities[i] < p) {
+				include[included] = i;
 				included++;
 			} else {
-				exclude[excluded] = t;
+				exclude[excluded] = i;
 				excluded++;
 			}
 		}
@@ -86,7 +86,7 @@ namespace ATEAMS::models {
 		// entire filtration), then erase the homological percolation times that
 		// are greater than the number of cells included.
 		std::for_each(essential.begin(), essential.end(), [offset](int &k) { k -= offset; });
-		std::erase_if(essential, [included](int &t) { return t > included; });
+		std::erase_if(essential, [included](int &k) { return k > included; });
 
 		// Fill another vector; this might be slow.
 		state.includes = std::vector<int>(include.begin(), include.begin()+included);

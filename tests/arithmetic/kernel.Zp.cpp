@@ -28,12 +28,13 @@ int main(int argc, char *argv[]) {
 	std::thread listener = resources.spinUp();
 
 	// Include all the rows and perform the computation.
-	std::vector<int> exclude;
+	std::vector<int> include(C.Coboundary.Matrices[2].nrow);
+	std::iota(include.begin(), include.end(), 0);
 
 	SparseVector<Zp> sample = arithmetic::SubmatrixKernelSample<Zp>(
 		C.Coboundary.Matrices[2],
 		&ZZ,
-		exclude,
+		include,
 		intuniform,
 		RNG,
 		resources,

@@ -43,7 +43,7 @@ namespace ATEAMS::models {
 		arithmetic::ComputeResources<RingLike>& resources
 	) {
 		// Compute the temperature and probability of including particular (d-1)-cells.
-		double temp = this->temperatureFunction(t);
+		double temp = this->temperatureFunction(state.t);
 		
 		// Sample a (d-1)-cell at uniform random and change its spin.
 		INDEX flippedIndex = this->indexuniform(this->RNG);

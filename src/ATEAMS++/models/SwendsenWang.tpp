@@ -101,7 +101,7 @@ namespace ATEAMS {
 			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
 				this->coefficients,						// ring
-				include,								// rows to exclude
+				include,								// rows to include
 				this->intuniform,						// uniform random over field
 				this->RNG,								// RNG
 				resources,								// compute resources
@@ -111,22 +111,19 @@ namespace ATEAMS {
 			// If we're debugging, check whether we actually sampled from the kernel.
 			if (this->DEBUG) {
 				// Copy and pare down the coboundary matrix.
-				SparseMatrix<RingLike> cbd = this->complex->Coboundary.Matrices[d];
-				for (auto i : exclude) cbd[i].zero();
-				cbd.clear_zero_row();
-				cbd.compress();
+				int m = this->complex->Coboundary.Matrices[d].nrow,
+					n = this->complex->Coboundary.Matrices[d].ncol;
 
-				// Multiply, and check whether there's anything in the resulting vector;
-				// there shouldn't be (i.e. it should have size 0). Adding a fourth
-				// argument (passing `resources`) performs this multiplication in
-				// parallel.
+				SparseMatrix<RingLike> subcbd(m,n);
+				for (int& i : include) subcbd[i] = this->complex->Coboundary.Matrices[d][i];
+
+				// Multiply, and check whether there's anything in the resulting std::vector;
+				// there shouldn't be (i.e. it should have size 0).
 				SparseVector<RingLike> outcome = arithmetic::SparseRightMultiplication<RingLike>(
-					cbd,
+					subcbd,
 					sample,
-					this->coefficients,
-					resources
+					this->coefficients
 				);
-
 				assert(outcome.size() < 1);
 			}
 
@@ -135,9 +132,9 @@ namespace ATEAMS {
 			state.cochain.resize(sample.size());
 			// state.cochain.zero();
 
-			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > 1e4)
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > resources.parallel->threshold)
 			for (int i=0; i<sample.size(); i++) {
-				// state.cochain.push_back(sample(t), sample[t]);
+				// state.cochain.push_back(sample(i), sample[i]);
 				state.cochain(i) = sample(i);
 				state.cochain[i] = sample[i];
 			}
@@ -146,7 +143,7 @@ namespace ATEAMS {
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
 			state.energy = -exclude.size();				// TODO energy of the previous cochain
-			state.t += 1;
+			state.t = t;
 
 			return state;
 		}

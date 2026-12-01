@@ -40,6 +40,7 @@ namespace ATEAMS::models {
 		// TODO a small optimization: we only have to do the persistence algorithm
 		// through the (d+1)-dimensional cells to capture the d-dimensional events.
 		// This will probably save a boatload of time!
+		#pragma omp parallel for default(shared) if(resources.parallel->enabled && indices.size() > resources.parallel->threshold)
 		for (int j=0; j < this->indices.size(); j++) this->filtration[j+start] = this->indices[j]+start;
 
 		// Persist.
@@ -51,14 +52,14 @@ namespace ATEAMS::models {
 			resources
 		);
 
-		int stopAtTime = essential[this->stoppingFunction(t)]-offset;
+		int stopAtTime = essential[this->stoppingFunction(state.t)]-offset;
 		std::vector<int> included(this->indices.begin(), this->indices.begin()+stopAtTime);
 
 		// Now, determine at what time we hit the desired number of giant cycles
 		// and return the indices of the d-cells included at or before that time.
 		int includes = included.size();
 		std::for_each(essential.begin(), essential.end(), [offset](int &k) { k -= offset; });
-		std::erase_if(essential, [includes](int &t) { return t > includes; });
+		std::erase_if(essential, [includes](int &k) { return k > includes; });
 
 		state.includes = included;
 		state.essential = essential;

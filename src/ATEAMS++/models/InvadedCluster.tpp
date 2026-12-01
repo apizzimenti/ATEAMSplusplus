@@ -142,7 +142,7 @@ namespace ATEAMS {
 
 			// Adjust indices for essential cycles.
 			std::for_each(essential.begin(), essential.end(), [start](int &k) { k -= start; });
-			std::erase_if(essential, [&includedRows](int &t) { return t > includedRows.size(); });
+			std::erase_if(essential, [&includedRows](int &k) { return k > includedRows.size(); });
 
 			// Reassign the cochain.
 			state.cochain.reserve(sample.size(), false);
