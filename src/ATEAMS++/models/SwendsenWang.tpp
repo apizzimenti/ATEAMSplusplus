@@ -59,7 +59,8 @@ namespace ATEAMS {
 			// Passing `resources` as a fourth argument performs the underlying
 			// matrix multiplication in parallel.
 
-			vector<int>& exclude = this->exclude;
+			vector<int>& exclude = this->exclude,
+				include = this->include;
 
 			arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
@@ -92,42 +93,15 @@ namespace ATEAMS {
 				if (this->unituniform(this->RNG) > p) exclude.push_back(i);
 			}
 
-			// Delete duplicates.
-			if (N > 1e4) std::sort(std::execution::par, exclude.begin(), exclude.end());
-			else std::sort(exclude.begin(), exclude.end());
-			
-			exclude.erase(std::unique(exclude.begin(), exclude.end()), exclude.end());
-
-			// Get d-cells to *in*clude.
-			std::vector<int> included;
-
-			set_difference(
-				std::execution::par,
-				this->include.begin(), this->include.end(),
-				exclude.begin(), exclude.end(),
-				inserter(included, included.begin())
-			);
-			
-			// if (N > 1e4) {
-			// 	set_difference(
-			// 		std::execution::par,
-			// 		this->include.begin(), this->include.end(),
-			// 		exclude.begin(), exclude.end(),
-			// 		inserter(included, included.begin())
-			// 	);
-			// } else {
-			// 	set_difference(
-			// 		this->include.begin(), this->include.end(),
-			// 		exclude.begin(), exclude.end(),
-			// 		inserter(included, included.begin())
-			// 	);
-			// }
+			// Delete duplicates and get cells to include.
+			arithmetic::helpers::deduplicate(exclude);
+			arithmetic::helpers::diff(this->referenceIndices, exclude, include);
 
 			// Sample from the kernel.
 			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
 				this->coefficients,						// ring
-				included,								// rows to exclude
+				include,								// rows to exclude
 				this->intuniform,						// uniform random over field
 				this->RNG,								// RNG
 				resources,								// compute resources
@@ -156,24 +130,16 @@ namespace ATEAMS {
 				assert(outcome.size() < 1);
 			}
 
-			// Figure out which indices we're *in*cluding. (Is this necessary?)
-			// std::vector<int> included;
-			
-			// set_difference(
-			// 	this->include.begin(), this->include.end(),
-			// 	exclude.begin(), exclude.end(),
-			// 	inserter(included, included.begin())
-			// );
-
-			// state.cochain = sample;
-
 			//  Reassign the cochain.
-			state.cochain.zero();
+			state.cochain.reserve(sample.size(), false);
+			state.cochain.resize(sample.size());
+			// state.cochain.zero();
 
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && sample.size() > 1e4)
 			for (int t=0; t < sample.size(); t++) {
-				state.cochain.push_back(sample(t), sample[t]);
-				// state.cochain(t) = sample(t);
-				// state.cochain[t] = sample[t];
+				// state.cochain.push_back(sample(t), sample[t]);
+				state.cochain(t) = sample(t);
+				state.cochain[t] = sample[t];
 			}
 
 			// state.includes = included;
@@ -256,10 +222,11 @@ namespace ATEAMS {
 			this->complex->constructBoundaryMatrices(this->coefficients);
 
 			// Default set of indices to compare against.
-			std::vector<int> include(this->complex->Cells[this->dimension]);
-			std::iota(include.begin(), include.end(), 0);
-			this->include = include;
+			std::vector<int> reference(this->complex->Cells[this->dimension]);
+			std::iota(reference.begin(), reference.end(), 0);
+			this->referenceIndices = reference;
 
+			this->include = std::vector<int>();
 			this->exclude = std::vector<int>();
 
 			// Initialize a random number generator.

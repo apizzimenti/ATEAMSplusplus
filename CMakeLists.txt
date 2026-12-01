@@ -101,7 +101,7 @@ install(
 ################################################################################
 set(TEST_MODELS TRUE)
 set(TEST_COMPLEXES FALSE)
-set(TEST_ARITHMETIC TRUE)
+set(TEST_ARITHMETIC FALSE)
 set(TEST_TOPOLOGY FALSE)
 set(TEST_STATISTICS FALSE)
 

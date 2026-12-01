@@ -9,6 +9,7 @@ list(APPEND SOURCE_HEADERS
 	${PROJECT_SOURCE_DIR}/include/ATEAMS++/util.h
 
 	${PROJECT_SOURCE_DIR}/include/ATEAMS++/arithmetic/arithmetic.h
+	${PROJECT_SOURCE_DIR}/include/ATEAMS++/arithmetic/helpers.h
 	${PROJECT_SOURCE_DIR}/include/ATEAMS++/arithmetic/kernel.h
 	${PROJECT_SOURCE_DIR}/include/ATEAMS++/arithmetic/resources.h
 

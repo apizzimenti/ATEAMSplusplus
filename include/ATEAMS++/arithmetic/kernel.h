@@ -36,7 +36,7 @@ namespace ATEAMS::arithmetic {
 	/**
 	 * @brief Draws a cochain \f$f\f$ at uniform random from \f$\delta^{d-1}\f$
 	 * such that \f$f\f$ is a cocycle on the \f$d\f$-cells corresponding to
-	 * the rows not in `exclude`. See the implementations of
+	 * the rows with indices in `include`. See the implementations of
 	 * @ref ATEAMS::models::SwendsenWang or @ref ATEAMS::models::InvadedCluster
 	 * for usage.
 	 * 
@@ -44,7 +44,7 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @param coboundary Coboundary matrix \f$\delta^{d-1}\f$. See @ref ATEAMS::complexes::BoundaryData.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
-	 * @param exclude Row indices to exclude.
+	 * @param include Row indices to include.
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNG Mersenne twister PRNG.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
@@ -56,7 +56,7 @@ namespace ATEAMS::arithmetic {
 	inline SparseVector<RingLike> SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		Ring* R,
-		std::vector<int>& exclude,
+		std::vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
 		ComputeResources<RingLike>& resources,

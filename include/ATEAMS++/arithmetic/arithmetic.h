@@ -7,6 +7,7 @@
 #include <SparseRREF/scalar.h>
 
 #include "ATEAMS++/arithmetic/resources.h"
+#include "ATEAMS++/arithmetic/helpers.h"
 
 namespace ATEAMS {
 	/**

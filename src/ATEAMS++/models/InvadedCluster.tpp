@@ -32,7 +32,8 @@ namespace ATEAMS {
 				N = this->complex->Cells[d];
 
 			// These are the cells on which the cochain does not vanish.
-			vector<int>& exclude = this->exclude;
+			vector<int>& exclude = this->exclude,
+				include = this->include;
 			
 			arithmetic::NonzeroIndices<RingLike>(
 				this->complex->Coboundary.Matrices[d],
@@ -55,30 +56,22 @@ namespace ATEAMS {
 				}
 			}
 
-			// The cells to include are the ones not excluded.
-			vector<int> include;
-
-			set_difference(
-				this->include.begin(), this->include.end(),
-				exclude.begin(), exclude.end(),
-				inserter(include, include.begin())
-			);
-
-			std::shuffle(include.begin(), include.end(), this->RNG);
-
 			// Construct the filtration.
 			std::vector<size_t> inside(include.begin(), include.end());
 			inside.insert(inside.end(), exclude.begin(), exclude.end());
 
-			int stop = this->complex->Breaks[d][1];
-			int start = this->complex->Breaks[d][0];
-			int offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
+			int stop = this->complex->Breaks[d][1],
+				start = this->complex->Breaks[d][0],
+				offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
 			
 			// Fill in all the indices for cells of dimension not equal to d.
 			// TODO a small optimization: we only have to do the persistence algorithm
 			// through the (d+1)-dimensional cells to capture the d-dimensional events.
 			// This will probably save a boatload of time!
+			#pragma omp parallel for default(shared) if(resources.parallel->enabled && inside.size() > 1e4)
 			for (int j=0; j < inside.size(); j++) this->filtration[j+start] = inside[j]+start;
+
+			printvector<int>(this->filtration);
 
 			// Persist.
 			std::vector<int> essential = topology::persistence::persistence<RingLike>(
@@ -108,7 +101,23 @@ namespace ATEAMS {
 			std::vector<int> included(stopat-start, 0);
 
 			for (int i=stopat; i < stop; i++) leaveout.push_back(this->filtration[i]-start);
-			for (int i=start; i < stopat; i++) included[i-start] = this->filtration[i]-start;
+			for (int i=start; i < stopat; i++) included[i-start] = this->filtration[i]-start;\
+
+			// Get d-cells to *in*clude.			
+			if (N > 1e4) {
+				set_difference(
+					std::execution::par,
+					this->referenceIndices.begin(), this->referenceIndices.end(),
+					leaveout.begin(), leaveout.end(),
+					inserter(include, include.begin())
+				);
+			} else {
+				set_difference(
+					this->referenceIndices.begin(), this->referenceIndices.end(),
+					leaveout.begin(), leaveout.end(),
+					inserter(include, include.begin())
+				);
+			}
 
 			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
@@ -236,10 +245,11 @@ namespace ATEAMS {
 			this->filtration = filtration;
 
 			// Default set of indices to compare against.
-			std::vector<int> include(this->complex->Cells[this->dimension]);
-			std::iota(include.begin(), include.end(), 0);
-			this->include = include;
+			std::vector<int> reference(this->complex->Cells[this->dimension]);
+			std::iota(reference.begin(), reference.end(), 0);
+			this->referenceIndices = reference;
 
+			this->include = std::vector<int>();
 			this->exclude = std::vector<int>();
 
 			// Initialize a random number generator.

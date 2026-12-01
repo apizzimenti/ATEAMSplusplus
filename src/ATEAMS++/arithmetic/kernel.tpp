@@ -51,7 +51,7 @@ namespace ATEAMS::arithmetic {
 		ComputeResources<RingLike>& resources,
 		bool DEBUG
 	) {
-		// Instantiate a new matrix.
+		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(A.nrow, A.ncol);
 
 		#pragma omp parallel for default(shared) if (resources.parallel->enabled)
