@@ -296,7 +296,7 @@ namespace ATEAMS {
 			// 		r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
 			// 	}
 			// }
-			r.sort_indices();
+			r.compress();
 			// resources.typed->flush();
 
 			return r;

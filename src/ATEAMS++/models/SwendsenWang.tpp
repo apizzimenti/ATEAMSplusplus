@@ -102,8 +102,9 @@ namespace ATEAMS {
 			arithmetic::helpers::diff(this->referenceIndices, exclude, include);
 
 			// Sample from the kernel.
-			SparseVector<RingLike> sample = arithmetic::SubmatrixKernelSample<RingLike>(
+			arithmetic::SubmatrixKernelSample<RingLike>(
 				this->complex->Coboundary.Matrices[d],	// complete dth coboundary matrix
+				state.cochain,
 				this->coefficients,						// ring
 				include,								// rows to include
 				this->intuniform,						// uniform random over field
@@ -125,13 +126,13 @@ namespace ATEAMS {
 				// there shouldn't be (i.e. it should have size 0).
 				SparseVector<RingLike> outcome = arithmetic::SparseRightMultiplication<RingLike>(
 					subcbd,
-					sample,
+					state.cochain,
 					this->coefficients
 				);
 				assert(outcome.size() < 1);
 			}
 
-			state.cochain = sample;
+			// state.cochain = this->_sample;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
 			state.occupied = N-exclude.size();
 			state.energy = -exclude.size();				// TODO energy of the previous cochain
