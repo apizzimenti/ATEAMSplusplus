@@ -48,6 +48,9 @@ set(tcmalloc FALSE)
 # Turn OpenMP on/off.
 set(OpenMP TRUE)
 
+# Turn BS::thread_pool native extensions on or off.
+set(ThreadPoolNativeExtensions TRUE)
+
 
 ################################################################################
 ## MAIN LIBRARY BUILD ##########################################################
@@ -99,11 +102,11 @@ install(
 ################################################################################
 ## TESTING  ####################################################################
 ################################################################################
-set(TEST_MODELS FALSE)
-set(TEST_COMPLEXES FALSE)
+set(TEST_MODELS TRUE)
+set(TEST_COMPLEXES TRUE)
 set(TEST_ARITHMETIC TRUE)
-set(TEST_TOPOLOGY FALSE)
-set(TEST_STATISTICS FALSE)
+set(TEST_TOPOLOGY TRUE)
+set(TEST_STATISTICS TRUE)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 

@@ -13,7 +13,7 @@ else()
 	set(OPENMP_FLAG "")
 endif()
 
-set(PKG_CONFIG_LIBS "-lflint ${TBB_INCLUDE_DIR} -ltbb ${PKG_CONFIG_MEMALLOC}")
+set(PKG_CONFIG_LIBS "-lpthread -lflint ${TBB_INCLUDE_DIR} -ltbb ${PKG_CONFIG_MEMALLOC}")
 set(PKG_CONFIG_CFLAGS "-std=c++23 ${OPENMP_FLAG} -Ofast -march=native -flto -funroll-loops -fprefetch-loop-arrays -fomit-frame-pointer -fno-rtti")
 
-configure_file(ATEAMS++.pc.in ATEAMS++.pc @ONLY)
+configure_file(cmake/ATEAMS++.pc.in ATEAMS++.pc @ONLY)

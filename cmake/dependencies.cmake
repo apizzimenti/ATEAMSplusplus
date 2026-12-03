@@ -24,6 +24,9 @@ endforeach()
 # Link memory allocator dependencies.
 include(cmake/memalloc.cmake)
 
+# Include native thread pool extensions, if available.
+include(cmake/extensions.cmake)
+
 # Include header files for local dependencies, then link them.
 target_include_directories(ATEAMS++ INTERFACE dependencies)
 

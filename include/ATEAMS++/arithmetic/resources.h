@@ -367,15 +367,25 @@ namespace ATEAMS::arithmetic {
 			 * @returns An execution thread.
 			 */
 			std::thread spinUp() {
+				// Set FLINT memory functions (just called once)
 				Flint::set_memory_functions();
+
+				// Reset BS::thread_pool, which automatically uses all available
+				// logical cores.
 				this->opt->pool.reset();
-				this->opt->method = 0;
+
+				// This combination of presets has given me the best performance
+				// on a few different machines.
+				this->opt->method = 1;
 				this->opt->progress_out = nullptr;
 				this->opt->verbose = false;
+				this->opt->eliminate_one_nnz = false;
 
+				// Create typed containers, even if they aren't used.
 				this->typed->threading(this->opt->pool.get_thread_count());
 
-				// Set some OpenMP-related flags.
+				// Set some OpenMP-related flags; by my testing, these improve
+				// performance on HPCs with lots of cores.
 				#if defined _OPENMP
 					setenv("OMP_PROC_BIND", "close", 1);
 					setenv("OMP_PLACES", "cores", 1);
