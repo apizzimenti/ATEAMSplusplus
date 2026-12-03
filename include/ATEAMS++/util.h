@@ -251,6 +251,18 @@ inline void printvector(std::vector<t> v) {
 	std::cout << "]" << std::endl;
 }
 
+// Helper method for printing tables.
+template <typename t>
+inline void printtable(std::vector<std::vector<t>> table) {
+	for (std::vector<t>& v : table) {
+		std::cout << "[ ";
+		for (t k : v) {
+			std::cout << k << " ";
+		}
+		std::cout << "]" << std::endl;
+	}
+}
+
 
 template <typename MapStorage>
 inline void printvectormap(MapStorage m) {

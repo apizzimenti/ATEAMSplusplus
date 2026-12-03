@@ -1,4 +1,4 @@
-
+ 
 #include <ATEAMS++/ATEAMS++.h>
 #include "tests.h"
 
@@ -16,7 +16,7 @@ int main(int argc, char *argv[]) {
 	// Random device, uniform distribution.
 	std::random_device rd;
 	std::mt19937 RNG(rd());
-	std::uniform_int_distribution<int> intuniform(0, FIELD);
+	std::uniform_int_distribution<int> intuniform(0, FIELD-1);
 
 	// Construct a Complex (doesn't matter which).
 	complexes::Cubical<Zp> C({3,3,3,3});
@@ -25,11 +25,16 @@ int main(int argc, char *argv[]) {
 
 	// Construct arithmetic resources.
 	arithmetic::ComputeResources<Zp> resources;
+	resources.arithmetize(&ZZ);
+	resources.parallel->enabled = true;
+
 	std::thread listener = resources.spinUp();
 
 	// Include all the rows and perform the computation.
 	std::vector<int> include(C.Coboundary.Matrices[2].nrow);
 	std::iota(include.begin(), include.end(), 0);
+
+	printvector<int>(include);
 
 	SparseVector<Zp> sample = arithmetic::SubmatrixKernelSample<Zp>(
 		C.Coboundary.Matrices[2],

@@ -35,6 +35,98 @@ namespace ATEAMS {
 			return sparse_vec_dot<INDEX, typename RingLike::dtype>(u, v, R->ring);
 		};
 
+
+		/**
+		 * @brief Sparse vector dot product \f$u \cdot v\f$ for vectors over a
+		 * @ref ATEAMS::Ring using cached arithmetic.
+		 * 
+		 * @param u Vector.
+		 * @param v Vector.
+		 * @param R (Pointer to) a coefficient @ref Ring \f$R\f$, like @ref Zp or @ref Q.
+		 * @param resources Compute resources.
+		 * 
+		 * @returns \f$(u \cdot v) \in R\f$.
+		 */
+		template <typename RingLike>
+		inline typename RingLike::dtype SparseVectorDot(
+			const SparseVector<RingLike>& u,
+			const SparseVector<RingLike>& v,
+			Ring* R,
+			ComputeResources<RingLike>& resources
+		) {
+			using T = typename RingLike::dtype;
+
+			// If either vector is zero, return zero.
+			if (u.nnz() == 0 || v.nnz() == 0) return 0;
+
+			size_t up = 0, vp = 0;
+			T r = 0, rr, m;
+
+			auto uend = u.indices + u.nnz();
+			auto vend = v.indices + v.nnz();
+
+			// While the pointers haven't reached the ends of the vectors...
+			while (up < u.nnz() && vp < v.nnz()) {
+				// ... if the pointers point to the same indices, multiply the
+				// entries and add them to the accumulator...
+				if (u(up) == v(vp)) {
+					m = resources.arithmetic->multiply[u[up]][v[vp]];
+					r = resources.arithmetic->add[r][m];
+					up++;
+					vp++;
+				} else if (u(up) < v(vp)) {
+					up = std::lower_bound(u.indices+up, uend, v(vp)) - u.indices;
+				} else {
+					vp = std::lower_bound(v.indices+vp, vend, u(up)) - v.indices;
+				}
+			}
+
+			return r;
+		}
+
+
+		/**
+		 * @overload
+		 * @brief Sparse vector dot product \f$u \cdot v\f$ for vectors over a
+		 * @ref ATEAMS::Ring using cached arithmetic. Template specialization for
+		 * @ref ATEAMS::Z2.
+		 * 
+		 * @param u Vector.
+		 * @param v Vector.
+		 * @param R (Pointer to) a coefficient @ref Ring \f$R\f$, like @ref Zp or @ref Q.
+		 * @param resources Compute resources.
+		 * 
+		 * @returns \f$(u \cdot v) \in R\f$.
+		 */
+		template <>
+		inline bool SparseVectorDot<Z2>(
+			const SparseVector<Z2>& u,
+			const SparseVector<Z2>& v,
+			Ring* R,
+			ComputeResources<Z2>& resources
+		) {
+			// If either vector is zero, return zero.
+			if (u.nnz() == 0 || v.nnz() == 0) return false;
+
+			size_t up = 0, vp = 0;
+			bool r = false;
+
+			auto uend = u.indices + u.nnz();
+			auto vend = v.indices + v.nnz();
+
+			while (up < u.nnz() && vp < v.nnz()) {
+				if (u(up) == v(vp)) {
+					r = !r;
+					up++;
+					vp++;
+				} else if (u(up) < v(vp)) up = std::lower_bound(u.indices+up, uend, v(vp)) - u.indices;
+				else vp = std::lower_bound(v.indices+vp, vend, u(up)) - v.indices;
+			}
+
+			return r;
+		}
+
+
 		/**
 		 * @brief Sparse vector addition \f$ \vec u + \vec v \f$ for vectors over a
 		 * @ref ATEAMS::Ring
@@ -215,10 +307,10 @@ namespace ATEAMS {
 			r.resize(A.rows.size());
 
 			// Compute the dot products in parallel.
-			#pragma omp parallel for schedule(guided)
+			#pragma omp parallel for schedule(runtime)
 			for (int i=0; i < A.rows.size(); i++) {
 				r(i) = i;
-				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
 			}
 
 			r.compress();

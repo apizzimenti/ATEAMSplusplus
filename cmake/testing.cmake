@@ -14,6 +14,7 @@ list(APPEND COMPLEXES.TESTING
 list(APPEND ARITHMETIC.TESTING
 	"matmul"
 	"kernel"
+	"dot"
 )
 
 list(APPEND TOPOLOGY.TESTING

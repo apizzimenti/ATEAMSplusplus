@@ -369,10 +369,17 @@ namespace ATEAMS::arithmetic {
 			std::thread spinUp() {
 				Flint::set_memory_functions();
 				this->opt->pool.reset();
-				this->opt->method = 1;
+				this->opt->method = 0;
 				this->opt->progress_out = nullptr;
+				this->opt->verbose = false;
 
 				this->typed->threading(this->opt->pool.get_thread_count());
+
+				// Set some OpenMP-related flags.
+				#if defined _OPENMP
+					setenv("OMP_PROC_BIND", "close", 1);
+					setenv("OMP_PLACES", "cores", 1);
+				#endif
 
 				return std::thread(key_listener, std::ref(this->opt->abort));
 			};

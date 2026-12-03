@@ -41,8 +41,8 @@ pkg_check_modules(FLINT REQUIRED IMPORTED_TARGET flint)
 
 # Set the choice of memory allocator. In testing on meglTower, jemalloc does
 # the best. ONLY ONE OF THESE CAN BE USED AT A TIME.
-set(jemalloc TRUE)
-set(mimalloc FALSE)
+set(jemalloc FALSE)
+set(mimalloc TRUE)
 set(tcmalloc FALSE)
 
 # Turn OpenMP on/off.
@@ -99,7 +99,7 @@ install(
 ################################################################################
 ## TESTING  ####################################################################
 ################################################################################
-set(TEST_MODELS TRUE)
+set(TEST_MODELS FALSE)
 set(TEST_COMPLEXES FALSE)
 set(TEST_ARITHMETIC TRUE)
 set(TEST_TOPOLOGY FALSE)
