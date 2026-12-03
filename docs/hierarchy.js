@@ -31,5 +31,6 @@ var hierarchy =
       [ "Zp", "struct_a_t_e_a_m_s_1_1_zp.html", null ]
     ] ],
     [ "SerialContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html", null ],
+    [ "SparseRREFHelpers&lt; RingLike &gt;", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers.html", null ],
     [ "TypedParallelContainers&lt; RingLike &gt;", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_typed_parallel_containers.html", null ]
 ];

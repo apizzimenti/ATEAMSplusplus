@@ -147,22 +147,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_a_t_e_a
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a953dc0af9306558ef43a0c2ee9be9014" id="r_a953dc0af9306558ef43a0c2ee9be9014"><td class="memTemplParams" colspan="2">template&lt;typename E, typename D&gt; </td></tr>
-<tr class="memitem:a953dc0af9306558ef43a0c2ee9be9014 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a953dc0af9306558ef43a0c2ee9be9014">fill</a> (E &amp;engine, D &amp;distribution, std::vector&lt; double &gt; &amp;samples)</td></tr>
-<tr class="memdesc:a953dc0af9306558ef43a0c2ee9be9014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quickly fills the given vector with samples from the provided distribution.  <br /></td></tr>
+<tr class="memitem:a6c02551084eeccd62259ae6c7ee8ee25" id="r_a6c02551084eeccd62259ae6c7ee8ee25"><td class="memTemplParams" colspan="2">template&lt;typename E, typename D, typename T&gt; </td></tr>
+<tr class="memitem:a6c02551084eeccd62259ae6c7ee8ee25 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c02551084eeccd62259ae6c7ee8ee25">fill</a> (E &amp;engine, D &amp;distribution, std::vector&lt; T &gt; &amp;samples)</td></tr>
+<tr class="memdesc:a6c02551084eeccd62259ae6c7ee8ee25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quickly fills the given vector with samples from the provided distribution.  <br /></td></tr>
+<tr class="memitem:a03a986ee262731c3986ace9676d60769" id="r_a03a986ee262731c3986ace9676d60769"><td class="memTemplParams" colspan="2">template&lt;typename E, typename D, typename T&gt; </td></tr>
+<tr class="memitem:a03a986ee262731c3986ace9676d60769 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a03a986ee262731c3986ace9676d60769">fill</a> (std::vector&lt; E &gt; &amp;engines, D &amp;distribution, std::vector&lt; T &gt; &amp;samples)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>For quickly sampling lots of floats. See <a class="el" href="class_a_t_e_a_m_s_1_1models_1_1_bernoulli.html" title="Bernoulli">Bernoulli</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00134">134</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00157">157</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a953dc0af9306558ef43a0c2ee9be9014" name="a953dc0af9306558ef43a0c2ee9be9014"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a953dc0af9306558ef43a0c2ee9be9014">&#9670;&#160;</a></span>fill()</h2>
+<a id="a6c02551084eeccd62259ae6c7ee8ee25" name="a6c02551084eeccd62259ae6c7ee8ee25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c02551084eeccd62259ae6c7ee8ee25">&#9670;&#160;</a></span>fill() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename E, typename D&gt; </div>
+template&lt;typename E, typename D, typename T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -180,7 +182,7 @@ template&lt;typename E, typename D&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>samples</em></span>&#160;)</td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>samples</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -207,7 +209,45 @@ template&lt;typename E, typename D&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00147">147</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00170">170</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+
+</div>
+</div>
+<a id="a03a986ee262731c3986ace9676d60769" name="a03a986ee262731c3986ace9676d60769"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03a986ee262731c3986ace9676d60769">&#9670;&#160;</a></span>fill() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename E, typename D, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fill </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; E &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>engines</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">D &amp;</td>          <td class="paramname"><span class="paramname"><em>distribution</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>samples</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00177">177</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>

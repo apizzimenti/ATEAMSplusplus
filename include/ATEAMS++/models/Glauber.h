@@ -120,9 +120,6 @@ namespace ATEAMS::models {
 			 * @param t Time step.
 			 * @param state Tracks state; see @ref ATEAMS::statistics::Chain.
 			 * @param resources Multithreaded computing environment resources.
-			 * 
-			 * @return State with modified @ref ModelState::cochain,
-			 * @ref ModelState::energy, and @ref ModelState::t.
 			 */
 			void sample(
 				int t,
@@ -135,8 +132,6 @@ namespace ATEAMS::models {
 			 * or \f$ \Q \f$.
 			 * 
 			 * @param state Model state.
-			 * 
-			 * @returns Model state.
 			 */
 			void initialize(State& state) override;
 
@@ -145,9 +140,6 @@ namespace ATEAMS::models {
 			 * 
 			 * @param c Cochain to which \f$f_0\f$ is initialized.
 			 * @param state Model state.
-			 * 
-			 * @returns @ref ModelState with @ref ModelState::cochain, @ref ModelState::energy,
-			 * and @ref ModelState::t updated.
 			 */
 			void initialize(SparseVector<RingLike> c, State& state) override;
 

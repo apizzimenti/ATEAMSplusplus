@@ -1,5 +1,10 @@
 var namespace_a_t_e_a_m_s_1_1arithmetic =
 [
+    [ "helpers", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html", [
+      [ "deduplicate", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#aa1750bef943b4da8a62ea67f64756e37", null ],
+      [ "diff", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#abe9032b35cc8c096e4fb9b34b899680d", null ]
+    ] ],
+    [ "SparseRREFHelpers", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers.html", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers" ],
     [ "SerialContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers" ],
     [ "TypedParallelContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_typed_parallel_containers.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_typed_parallel_containers" ],
     [ "Randomness", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_randomness.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_randomness" ],
@@ -8,10 +13,14 @@ var namespace_a_t_e_a_m_s_1_1arithmetic =
     [ "ComputeResources", "class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html", "class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources" ],
     [ "RREFOptions", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ae370df06acaa97cb91ed16ac49666800", null ],
     [ "RREFOptionType", "namespace_a_t_e_a_m_s_1_1arithmetic.html#aa5a44f2e02e38845a5772a388a574ba0", null ],
-    [ "nonzeroIndices", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a3dc7e5d9b7d685c4616567deb54d473c", null ],
-    [ "nonzeroIndices", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a93a7fe8b85fb1fac613d07a625128338", null ],
+    [ "SchurHelperBuffer", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ae7ab1f02561f18893f3221e0dba163d4", null ],
+    [ "NonzeroIndices", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a67b2ee068971f066c853b8809fb68f84", null ],
+    [ "NonzeroIndices", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a61040eea9769f713281160bc76b979bd", null ],
     [ "OpenMPSparseRightMultiplication", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ad2f91bf9d3b83ea2e329f784dfbbbe82", null ],
-    [ "randomLinearCombination", "namespace_a_t_e_a_m_s_1_1arithmetic.html#abffbe7b96444e63af12b3814385506f6", null ],
+    [ "PoolSparseRightMultiplication", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a22999cfc9496e51258175db088ba59cd", null ],
+    [ "RandomLinearCombination", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a4c97846cc1a887ebd6f493496ce380f3", null ],
+    [ "RandomLinearCombination", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a33465359bfaf238b5587bc79fa8e2ec7", null ],
+    [ "RandomLinearCombination", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a273144b7b84107a87c178e7de53cb7a1", null ],
     [ "SparseMatrixKernel", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a07fc26c96eb141fb48f44b0cb5ee5389", null ],
     [ "SparseMatrixRREF", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a41c0fe25f857de33869baf10247269fc", null ],
     [ "SparseMatrixRREFKernel", "namespace_a_t_e_a_m_s_1_1arithmetic.html#aef197b18f66a0743e4b0627fda5d5d77", null ],
@@ -19,7 +28,11 @@ var namespace_a_t_e_a_m_s_1_1arithmetic =
     [ "SparseRightMultiplication", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a33d0a906aac3e2b96943cf256dea363a", null ],
     [ "SparseVectorAddition", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a44591b14804812e6807a343d2fd3dcb6", null ],
     [ "SparseVectorAddition< Z2 >", "namespace_a_t_e_a_m_s_1_1arithmetic.html#abb260296b6c60d8e14ded93f6b2feedc", null ],
+    [ "SparseVectorDot", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a51444a5ff9ef6722beaab65a056db4d5", null ],
     [ "SparseVectorDot", "namespace_a_t_e_a_m_s_1_1arithmetic.html#acaca566eef40bba411fc8f778016fa7c", null ],
+    [ "SparseVectorDot< Z2 >", "namespace_a_t_e_a_m_s_1_1arithmetic.html#adcd3abf2b148d86ea40b6e53dfad0c7b", null ],
     [ "SparseVectorRescaling", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ab7087fa033516694f6d702122ea7143e", null ],
-    [ "submatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ac2a7f129add7fdd44d3162f4560ccc52", null ]
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ac3f66a23dca4255288a370e5cc114d20", null ],
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a6a7b05f82c05311a5d0ab8ae9fbc4d2e", null ],
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a3a9de4900ff82041d5b870919aaadadd", null ]
 ];

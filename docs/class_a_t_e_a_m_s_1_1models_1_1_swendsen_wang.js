@@ -6,9 +6,9 @@ var class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang =
     [ "SwendsenWang", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#ad50603e62b1fac05d23f3dc650926b6d", null ],
     [ "SwendsenWang", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#a044e1ed814b7355b7668faf09f896ac4", null ],
     [ "SwendsenWang", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#a7ff0485fef241fd1e8c31f6e59735787", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#a7b030c9a0aa70a4e8981234022509394", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#ada0b8474c0031645d1c9fbf4ba7fe4b3", null ],
-    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#af5a5d07ab7260b2c9e74fc42da868bfb", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#ad7ebb74a220b288a4954f6961681a646", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#a85ad6f125dab004f734715fd9a14da9a", null ],
+    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#ae5623ba030aeb5b2ec788c4031a7bf3c", null ],
     [ "name", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#a9b45b3e13bd9167aab02e17e08916231", null ],
     [ "temperatureFunction", "class_a_t_e_a_m_s_1_1models_1_1_swendsen_wang.html#ab4e19b8573d2f42134f8d05ec289295f", null ]
 ];

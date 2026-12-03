@@ -34,6 +34,8 @@ namespace ATEAMS::arithmetic::helpers {
 	 * @param A Input.
 	 * @param B Input.
 	 * @param r Output.
+	 * @param threshold If `v.size()` is larger than `threshold`, perform the
+	 * 	deduplication in parallel; optional, default is \f$10^4\f$.
 	 */
 	template <typename T>
 	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int threshold=1e4) {

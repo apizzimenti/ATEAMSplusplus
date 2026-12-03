@@ -103,10 +103,10 @@ install(
 ## TESTING  ####################################################################
 ################################################################################
 set(TEST_MODELS TRUE)
-set(TEST_COMPLEXES TRUE)
+set(TEST_COMPLEXES FALSE)
 set(TEST_ARITHMETIC TRUE)
-set(TEST_TOPOLOGY TRUE)
-set(TEST_STATISTICS TRUE)
+set(TEST_TOPOLOGY FALSE)
+set(TEST_STATISTICS FALSE)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 

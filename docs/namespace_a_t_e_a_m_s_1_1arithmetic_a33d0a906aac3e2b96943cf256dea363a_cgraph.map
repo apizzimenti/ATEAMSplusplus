@@ -1,6 +1,13 @@
 <map id="SparseRightMultiplication" name="SparseRightMultiplication">
-<area shape="rect" id="Node000001" title="Sparse (right) matrix multiplication , performed by computing dot products &#160;in parallel...." alt="" coords="5,29,175,55"/>
-<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a0030f1b3f6243a3f8094596eef404c5f" title="Sparse (right) matrix multiplication ." alt="" coords="223,29,392,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,40,210,42,204,42,175,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="271,28,264,21,268,11,283,5,307,3,334,5,349,15,344,14,332,10,307,8,284,10,272,15,269,20,276,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,65,175,91"/>
+<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#ad2f91bf9d3b83ea2e329f784dfbbbe82" title="Sparse (right) matrix multiplication , performed by computing dot products &#160;in parallel...." alt="" coords="223,103,443,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,89,232,99,227,100,175,94"/>
+<area shape="rect" id="Node000003" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a0030f1b3f6243a3f8094596eef404c5f" title="Sparse (right) matrix multiplication ." alt="" coords="491,29,660,55"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="175,68,222,64,476,46,474,51,223,69,175,73"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="292,101,285,94,290,84,306,78,333,76,363,79,379,89,374,88,362,84,333,81,307,83,293,88,290,93,297,103"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="375,99,490,64,510,60,515,59,492,69,377,105"/>
+<area shape="rect" id="Node000004" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#acaca566eef40bba411fc8f778016fa7c" title="Sparse vector dot product &#160;for vectors over a Ring." alt="" coords="515,103,636,128"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="443,113,502,115,497,116,443,118"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="535,28,528,21,532,11,549,5,576,3,606,5,622,15,617,15,604,11,576,8,550,10,536,15,533,20,540,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="535,101,528,94,532,84,549,78,576,76,606,79,622,89,617,88,604,84,576,81,550,83,536,88,533,93,540,103"/>
 </map>

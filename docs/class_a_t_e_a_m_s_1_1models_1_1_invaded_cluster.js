@@ -5,9 +5,9 @@ var class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster =
     [ "VectorType", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#a5bf49417840f2e21eca8e9d534436a73", null ],
     [ "InvadedCluster", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#a1bebef6b2454697712d7c3533f8b2324", null ],
     [ "InvadedCluster", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#afafbbd71d932120047091ab7281c867f", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#a7b030c9a0aa70a4e8981234022509394", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#ada0b8474c0031645d1c9fbf4ba7fe4b3", null ],
-    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#af5a5d07ab7260b2c9e74fc42da868bfb", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#ad7ebb74a220b288a4954f6961681a646", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#a85ad6f125dab004f734715fd9a14da9a", null ],
+    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#ae5623ba030aeb5b2ec788c4031a7bf3c", null ],
     [ "name", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#a9b45b3e13bd9167aab02e17e08916231", null ],
     [ "stoppingFunction", "class_a_t_e_a_m_s_1_1models_1_1_invaded_cluster.html#aebdbd879c076f085f1f2efc8f4e93f7a", null ]
 ];

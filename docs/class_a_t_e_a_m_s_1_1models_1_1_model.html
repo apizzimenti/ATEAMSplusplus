@@ -165,12 +165,12 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af4902cce023a35cb4c3201a4600e140b" id="r_af4902cce023a35cb4c3201a4600e140b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af4902cce023a35cb4c3201a4600e140b">Model</a> (<a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html">Ring</a> *R, int dimension, bool DEBUG=false)</td></tr>
-<tr class="memitem:ab8b92f0814b9856ab707595f0cb2016d" id="r_ab8b92f0814b9856ab707595f0cb2016d"><td class="memItemLeft">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab8b92f0814b9856ab707595f0cb2016d">sample</a> (int t, <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state, <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">ATEAMS::arithmetic::ComputeResources</a>&lt; RingLike &gt; &amp;resources)=0</td></tr>
-<tr class="memdesc:ab8b92f0814b9856ab707595f0cb2016d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sample from the model.  <br /></td></tr>
-<tr class="memitem:a8461a036202b67cd329481cd12d44338" id="r_a8461a036202b67cd329481cd12d44338"><td class="memItemLeft">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8461a036202b67cd329481cd12d44338">initialize</a> (<a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state)=0</td></tr>
-<tr class="memdesc:a8461a036202b67cd329481cd12d44338"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the state as determined by the model.  <br /></td></tr>
-<tr class="memitem:aad3020f7fa4df3aaddda33d8114986f5" id="r_aad3020f7fa4df3aaddda33d8114986f5"><td class="memItemLeft">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a>&#160;</td><td class="memItemRight"><a class="el" href="#aad3020f7fa4df3aaddda33d8114986f5">initialize</a> (VectorLike&lt; RingLike &gt; c, <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state)=0</td></tr>
-<tr class="memdesc:aad3020f7fa4df3aaddda33d8114986f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the state as determined by the user.  <br /></td></tr>
+<tr class="memitem:ae1b85e2e5fce6493fd04760b8e072752" id="r_ae1b85e2e5fce6493fd04760b8e072752"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ae1b85e2e5fce6493fd04760b8e072752">sample</a> (int t, <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state, <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">ATEAMS::arithmetic::ComputeResources</a>&lt; RingLike &gt; &amp;resources)=0</td></tr>
+<tr class="memdesc:ae1b85e2e5fce6493fd04760b8e072752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sample from the model.  <br /></td></tr>
+<tr class="memitem:a451c2f472eae592348bdb8be505533fe" id="r_a451c2f472eae592348bdb8be505533fe"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a451c2f472eae592348bdb8be505533fe">initialize</a> (<a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state)=0</td></tr>
+<tr class="memdesc:a451c2f472eae592348bdb8be505533fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the state as determined by the model.  <br /></td></tr>
+<tr class="memitem:afca0e2afcb14f03453fb6c1d76b258a0" id="r_afca0e2afcb14f03453fb6c1d76b258a0"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#afca0e2afcb14f03453fb6c1d76b258a0">initialize</a> (VectorLike&lt; RingLike &gt; c, <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state)=0</td></tr>
+<tr class="memdesc:afca0e2afcb14f03453fb6c1d76b258a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the state as determined by the user.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -293,8 +293,8 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a8461a036202b67cd329481cd12d44338" name="a8461a036202b67cd329481cd12d44338"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8461a036202b67cd329481cd12d44338">&#9670;&#160;</a></span>initialize() <span class="overload">[1/2]</span></h2>
+<a id="a451c2f472eae592348bdb8be505533fe" name="a451c2f472eae592348bdb8be505533fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a451c2f472eae592348bdb8be505533fe">&#9670;&#160;</a></span>initialize() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -305,7 +305,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> initialize </td>
+          <td class="memname">virtual void initialize </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span></td><td>)</td>
           <td></td>
@@ -321,16 +321,15 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 <p>Initializes the state as determined by the model. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">state</td><td>Keeps track of state.</td></tr>
+    <tr><td class="paramname">state</td><td>Keeps track of state. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Modified state. </dd></dl>
 
 </div>
 </div>
-<a id="aad3020f7fa4df3aaddda33d8114986f5" name="aad3020f7fa4df3aaddda33d8114986f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad3020f7fa4df3aaddda33d8114986f5">&#9670;&#160;</a></span>initialize() <span class="overload">[2/2]</span></h2>
+<a id="afca0e2afcb14f03453fb6c1d76b258a0" name="afca0e2afcb14f03453fb6c1d76b258a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afca0e2afcb14f03453fb6c1d76b258a0">&#9670;&#160;</a></span>initialize() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -341,7 +340,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> initialize </td>
+          <td class="memname">virtual void initialize </td>
           <td>(</td>
           <td class="paramtype">VectorLike&lt; RingLike &gt;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
         </tr>
@@ -362,16 +361,15 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">c</td><td>Initial cochain. </td></tr>
-    <tr><td class="paramname">state</td><td>Keeps track of state.</td></tr>
+    <tr><td class="paramname">state</td><td>Keeps track of state. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Modified state. </dd></dl>
 
 </div>
 </div>
-<a id="ab8b92f0814b9856ab707595f0cb2016d" name="ab8b92f0814b9856ab707595f0cb2016d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8b92f0814b9856ab707595f0cb2016d">&#9670;&#160;</a></span>sample()</h2>
+<a id="ae1b85e2e5fce6493fd04760b8e072752" name="ae1b85e2e5fce6493fd04760b8e072752"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b85e2e5fce6493fd04760b8e072752">&#9670;&#160;</a></span>sample()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,7 +380,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> sample </td>
+          <td class="memname">virtual void sample </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
         </tr>
@@ -409,11 +407,10 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
   <table class="params">
     <tr><td class="paramname">t</td><td>When simulated by a Markov chain, \(t\) is the current time-step. </td></tr>
     <tr><td class="paramname">state</td><td>Keeps track of state. </td></tr>
-    <tr><td class="paramname">resources</td><td>Computing resources.</td></tr>
+    <tr><td class="paramname">resources</td><td>Computing resources. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Modified state. </dd></dl>
 
 </div>
 </div>

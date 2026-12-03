@@ -1,0 +1,7 @@
+<map id="PoolSparseRightMultiplication" name="PoolSparseRightMultiplication">
+<area shape="rect" id="Node000001" title="Sparse (right) matrix multiplication , performed by computing dot products &#160;in parallel...." alt="" coords="5,29,201,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="64,29,57,21,62,11,77,5,103,3,131,5,147,15,142,15,130,10,103,8,79,10,65,15,63,20,70,29"/>
+<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a0030f1b3f6243a3f8094596eef404c5f" title="Sparse (right) matrix multiplication ." alt="" coords="249,29,418,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="201,40,236,42,231,42,201,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="295,28,288,21,292,11,308,5,333,3,361,5,377,15,372,14,360,10,333,8,309,10,296,15,293,20,300,30"/>
+</map>

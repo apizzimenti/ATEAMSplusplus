@@ -98,9 +98,6 @@ namespace ATEAMS::models {
 			 * @param t Time step.
 			 * @param state Tracks the state of the model. See @ref ATEAMS::statistics::Chain.
 			 * @param resources Multithreaded computing environment resources.
-			 * 
-			 * @returns @ref ModelState with @ref ModelState::essential,
-			 * @ref ModelState::includes, and @ref ModelState::t modified.
 			 */
 			void sample(
 				int t, 

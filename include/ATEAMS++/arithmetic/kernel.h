@@ -13,19 +13,17 @@ namespace ATEAMS::arithmetic {
 	/**
 	 * @brief A uniform random linear combination of the rows of \f$K\f$,
 	 * typically the kernel of a reduced coboundary matrix \f$\delta^{d-1}\f$.
-	 * See the implementation of @ref ATEAMS::arithmetic::submatrixKernelSample.
+	 * See the implementation of @ref ATEAMS::arithmetic::SubmatrixKernelSample.
 	 * Base implementation.
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
 	 * @param K Basis for a matrix kernel.
-	 * @param r Output vector.
+	 * @param r Output vector; a uniform random sample from \f$K\f$.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
-	 * @param RNG Mersenne twister PRNG.
+	 * @param RNGs Mersenne twister PRNGs.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
-	 * 
-	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
 	inline void RandomLinearCombination(
@@ -41,7 +39,7 @@ namespace ATEAMS::arithmetic {
 	/**
 	 * @brief A uniform random linear combination of the rows of \f$K\f$,
 	 * typically the kernel of a reduced coboundary matrix \f$\delta^{d-1}\f$.
-	 * See the implementation of @ref ATEAMS::arithmetic::submatrixKernelSample.
+	 * See the implementation of @ref ATEAMS::arithmetic::SubmatrixKernelSample.
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
@@ -50,8 +48,6 @@ namespace ATEAMS::arithmetic {
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNG Mersenne twister PRNG.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
-	 * 
-	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> RandomLinearCombination(
@@ -66,7 +62,7 @@ namespace ATEAMS::arithmetic {
 	 * @overload
 	 * @brief A uniform random linear combination of the rows of \f$K\f$,
 	 * typically the kernel of a reduced coboundary matrix \f$\delta^{d-1}\f$.
-	 * See the implementation of @ref ATEAMS::arithmetic::submatrixKernelSample.
+	 * See the implementation of @ref ATEAMS::arithmetic::SubmatrixKernelSample.
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
@@ -83,7 +79,7 @@ namespace ATEAMS::arithmetic {
 		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
-		std::vector<std::mt19937>& RNG,
+		std::vector<std::mt19937>& RNGs,
 		ComputeResources<RingLike>& resources
 	);
 
@@ -96,16 +92,14 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
-	 * @param coboundary Coboundary matrix \f$\delta^{d-1}\f$. See @ref ATEAMS::complexes::BoundaryData.
+	 * @param A Sparse matrix, usually a coboundary.
 	 * @param sample Output vector.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * @param include Row indices to include.
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
-	 * @param RNG Mersenne twister PRNG.
+	 * @param RNGs Mersenne twister PRNGs.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
 	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
-	 * 
-	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
 	inline void SubmatrixKernelSample(
@@ -129,15 +123,14 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
-	 * @param coboundary Coboundary matrix \f$\delta^{d-1}\f$. See @ref ATEAMS::complexes::BoundaryData.
+	 * @param A Sparse matrix, usually a coboundary.
+	 * @param sample Vector to which the sample will be written.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * @param include Row indices to include.
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNG Mersenne twister PRNG.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
 	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
-	 * 
-	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
@@ -161,11 +154,11 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * 
-	 * @param coboundary Coboundary matrix \f$\delta^{d-1}\f$. See @ref ATEAMS::complexes::BoundaryData.
+	 * @param A Sparse matrix, usually a coboundary.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * @param include Row indices to include.
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
-	 * @param RNG Mersenne twister PRNGs.
+	 * @param RNGs Mersenne twister PRNGs.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
 	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
 	 * 
@@ -191,10 +184,9 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @param A Matrix, usually a coboundary.
 	 * @param x Vector, usuall a cochain.
+	 * @param nonzero Vector for storing indices of the multiplication \f$Ax = y\f$
+	 * 	with nonzero entries.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
-	 * 
-	 * @returns A vector of indices of the multiplication \f$Ax = y\f$ with nonzero
-	 * 	entries.
 	 */
 	template <typename RingLike>
 	inline void NonzeroIndices(
@@ -216,11 +208,10 @@ namespace ATEAMS::arithmetic {
 	 * 
 	 * @param A Matrix, usually a coboundary.
 	 * @param x Vector, usuall a cochain.
+	 * @param nonzero Vector for storing indices of the multiplication \f$Ax = y\f$
+	 * 	with nonzero entries.
 	 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 	 * @param resources A @ref arithmetic::ComputeResources instance.
-	 * 
-	 * @returns A vector of indices of the multiplication \f$Ax = y\f$ with nonzero
-	 * 	entries.
 	 */
 	template <typename RingLike>
 	inline void NonzeroIndices(

@@ -6,9 +6,9 @@ var class_a_t_e_a_m_s_1_1models_1_1_glauber =
     [ "Glauber", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#ae1467a1fcdaf33d02265b99d0d1f3f3c", null ],
     [ "Glauber", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a66346480812812f2c53f8c04e4c0d7fd", null ],
     [ "Glauber", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a8aa1cdb7971840174e3529daadf0a1b4", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a7b030c9a0aa70a4e8981234022509394", null ],
-    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#ada0b8474c0031645d1c9fbf4ba7fe4b3", null ],
-    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a134072c2c3614945cf2a3f52c9639387", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#ad7ebb74a220b288a4954f6961681a646", null ],
+    [ "initialize", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a85ad6f125dab004f734715fd9a14da9a", null ],
+    [ "sample", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a4a04e06003fc2bdd83c8bcd3cb61466e", null ],
     [ "name", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#a9b45b3e13bd9167aab02e17e08916231", null ],
     [ "temperatureFunction", "class_a_t_e_a_m_s_1_1models_1_1_glauber.html#ab4e19b8573d2f42134f8d05ec289295f", null ]
 ];

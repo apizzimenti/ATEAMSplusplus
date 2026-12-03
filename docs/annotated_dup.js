@@ -2,6 +2,7 @@ var annotated_dup =
 [
     [ "ATEAMS", "namespace_a_t_e_a_m_s.html", [
       [ "arithmetic", "namespace_a_t_e_a_m_s_1_1arithmetic.html", [
+        [ "SparseRREFHelpers", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers.html", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers" ],
         [ "SerialContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers" ],
         [ "TypedParallelContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_typed_parallel_containers.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_typed_parallel_containers" ],
         [ "Randomness", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_randomness.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_randomness" ],

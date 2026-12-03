@@ -60,8 +60,6 @@ namespace ATEAMS::models {
 			 * 	time-step.
 			 * @param state Keeps track of state.
 			 * @param resources Computing resources.
-			 * 
-			 * @returns Modified state.
 			 */
 			virtual void sample(int t, State& state, ATEAMS::arithmetic::ComputeResources<RingLike>& resources) = 0;
 
@@ -69,8 +67,6 @@ namespace ATEAMS::models {
 			 * @brief Initializes the state as determined by the model.
 			 * 
 			 * @param state Keeps track of state.
-			 * 
-			 * @returns Modified state.
 			 */
 			virtual void initialize(State& state) = 0;
 
@@ -79,8 +75,6 @@ namespace ATEAMS::models {
 			 * 
 			 * @param c Initial cochain.
 			 * @param state Keeps track of state.
-			 * 
-			 * @returns Modified state.
 			 */
 			virtual void initialize(VectorLike<RingLike> c, State& state) = 0;
 	};

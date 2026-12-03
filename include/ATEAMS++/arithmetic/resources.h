@@ -26,6 +26,27 @@ namespace ATEAMS::arithmetic {
 	typedef SparseRREF::rref_option_t RREFOptionType;
 
 	/**
+	 * @brief Alias of `SparseRREF::schur_helper_buffer` that allows for reuse.
+	 */
+	template <typename RingLike>
+	using SchurHelperBuffer = SparseRREF::schur_helper_buffer<typename RingLike::dtype,INDEX>;
+
+
+	template <typename RingLike>
+	class SparseRREFHelpers {
+		public:
+			bool SHBIsInitialized = false;
+			SchurHelperBuffer<RingLike> SHB;
+
+			SparseRREFHelpers() { };
+
+			void initializeSHB(int threads, int columns) {
+				this->SHB.alloc(threads, columns);
+				this->SHBIsInitialized = true;
+			}
+	};
+
+	/**
 	 * @struct SerialContainers
 	 * @brief Reusable containers for serial persistence computation. See
 	 * @ref ATEAMS::topology::persistence::twist.
@@ -41,23 +62,23 @@ namespace ATEAMS::arithmetic {
 			std::set<int> marked;
 			std::vector<int> lookup;
 
-		/**
-		 * @brief Constructs the lookup table.
-		 * 
-		 * @param cells Number of cells in the complex.
-		 */
-		void build(int cells) {
-			this->lookup = std::vector<int>(cells, 0);
-		}
+			/**
+			 * @brief Constructs the lookup table.
+			 * 
+			 * @param cells Number of cells in the complex.
+			 */
+			void build(int cells) {
+				this->lookup = std::vector<int>(cells, 0);
+			}
 
-		/**
-		 * @brief Flushes the containers for reuse.
-		 */
-		inline void flush() {
-			this->marked.clear();
-			std::fill(this->lookup.begin(), this->lookup.end(), 0);
-			// for (int t=0; t < this->lookup.size(); t++) this->lookup[t] = 0;
-		}
+			/**
+			 * @brief Flushes the containers for reuse.
+			 */
+			inline void flush() {
+				this->marked.clear();
+				std::fill(this->lookup.begin(), this->lookup.end(), 0);
+				// for (int t=0; t < this->lookup.size(); t++) this->lookup[t] = 0;
+			}
 	};
 
 	/**
@@ -340,7 +361,7 @@ namespace ATEAMS::arithmetic {
 			TypedParallelContainers<RingLike>* typed;
 			FiniteArithmetic<RingLike>* arithmetic;
 			Randomness* random;
-
+			SparseRREFHelpers<RingLike>* helpers;
 
 			/**
 			 * @brief Constructor.
@@ -352,10 +373,9 @@ namespace ATEAMS::arithmetic {
 				this->parallel->enabled = true;
 
 				this->typed = new TypedParallelContainers<RingLike>;
-
 				this->serial = new SerialContainers;
-
 				this->arithmetic = new FiniteArithmetic<RingLike>;
+				this->helpers = new SparseRREFHelpers<RingLike>;
 			};
 
 			void arithmetize(Ring* R) {
@@ -380,6 +400,7 @@ namespace ATEAMS::arithmetic {
 				this->opt->progress_out = nullptr;
 				this->opt->verbose = false;
 				this->opt->eliminate_one_nnz = false;
+				this->opt->input_requires_compression = false;
 
 				// Create typed containers, even if they aren't used.
 				this->typed->threading(this->opt->pool.get_thread_count());
