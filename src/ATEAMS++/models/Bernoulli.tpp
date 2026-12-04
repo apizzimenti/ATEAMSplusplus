@@ -83,7 +83,7 @@ namespace ATEAMS::models {
 		// for (int j=0; j < stop; j++) this->filtration[j] = j;
 		// for (int j=start; j < this->complex->Offsets[d+1]; j++) this->filtration[j] = j;
 		
-		// Shuffle the included indices.
+		// // Shuffle the included indices.
 		// std::shuffle(include.begin(), include.begin()+included, this->RNG);
 
 		// // Build out the middle part of the filtration.

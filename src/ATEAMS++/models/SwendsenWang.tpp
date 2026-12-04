@@ -99,7 +99,7 @@ namespace ATEAMS {
 
 			// Delete duplicates and get cells to include.
 			arithmetic::helpers::deduplicate(exclude);
-			arithmetic::helpers::diff(this->referenceIndices, exclude, include);
+			arithmetic::helpers::diff(this->referenceIndices, exclude, include, N-exclude.size());
 
 			// Sample from the kernel.
 			arithmetic::SubmatrixKernelSample<RingLike>(

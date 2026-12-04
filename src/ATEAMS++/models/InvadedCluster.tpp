@@ -45,7 +45,7 @@ namespace ATEAMS {
 			);
 
 			// Find the d-cells to *in*clude, and shuffle them.
-			arithmetic::helpers::diff(this->referenceIndices, exclude, include);
+			arithmetic::helpers::diff(this->referenceIndices, exclude, include, N-exclude.size());
 			std::shuffle(include.begin(), include.end(), this->RNG);
 
 			// If we're debugging, verify that the cells corresponding to indices

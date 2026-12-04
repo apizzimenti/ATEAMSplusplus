@@ -416,14 +416,7 @@ namespace ATEAMS::arithmetic {
 
 				// Create typed containers, even if they aren't used.
 				this->typed->threading(this->opt->pool.get_thread_count());
-
-				// Set some OpenMP-related flags; by my testing, these improve
-				// performance on HPCs with lots of cores.
-				#if defined _OPENMP
-					setenv("OMP_PROC_BIND", "close", 1);
-					setenv("OMP_PLACES", "cores", 1);
-				#endif
-
+				
 				return std::thread(key_listener, std::ref(this->opt->abort));
 			};
 
