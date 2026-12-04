@@ -1,8 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"struct_a_t_e_a_m_s_1_1models_1_1_model_parameters.html#aebdbd879c076f085f1f2efc8f4e93f7a":[1,0,0,2,5,4],
-"struct_a_t_e_a_m_s_1_1models_1_1_model_parameters.html#aebdbd879c076f085f1f2efc8f4e93f7a":[2,0,0,2,5,4],
-"struct_a_t_e_a_m_s_1_1models_1_1_model_state.html":[1,0,0,2,6],
 "struct_a_t_e_a_m_s_1_1models_1_1_model_state.html":[2,0,0,2,6],
 "struct_a_t_e_a_m_s_1_1models_1_1_model_state.html#a07fe4a6d18195cf882792dcc5d22e6f4":[1,0,0,2,6,3],
 "struct_a_t_e_a_m_s_1_1models_1_1_model_state.html#a07fe4a6d18195cf882792dcc5d22e6f4":[2,0,0,2,6,3],

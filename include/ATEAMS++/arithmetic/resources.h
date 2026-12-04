@@ -181,7 +181,7 @@ namespace ATEAMS::arithmetic {
 			 * @tparam D Distribution (e.g. `std::uniform_real_distribution`).
 			 * @tparam T Sample data type.
 			 * 
-			 * @param engine A vector of RNGs, (at least) one per thread.
+			 * @param engines A vector of RNGs, (at least) one per thread.
 			 * @param distribution A distribution.
 			 * @param samples Preallocated vector of samples.
 			*/

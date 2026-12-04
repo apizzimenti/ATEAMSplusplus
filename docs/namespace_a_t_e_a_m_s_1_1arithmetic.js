@@ -2,7 +2,8 @@ var namespace_a_t_e_a_m_s_1_1arithmetic =
 [
     [ "helpers", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html", [
       [ "deduplicate", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#aa1750bef943b4da8a62ea67f64756e37", null ],
-      [ "diff", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#abe9032b35cc8c096e4fb9b34b899680d", null ]
+      [ "diff", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#ae920de3066b4e1b30f2f7f3f3726f59e", null ],
+      [ "diff", "namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#a9c47493e1e91241825c70b5c01a6f8ed", null ]
     ] ],
     [ "SparseRREFHelpers", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers.html", "class_a_t_e_a_m_s_1_1arithmetic_1_1_sparse_r_r_e_f_helpers" ],
     [ "SerialContainers", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html", "struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers" ],
@@ -32,7 +33,7 @@ var namespace_a_t_e_a_m_s_1_1arithmetic =
     [ "SparseVectorDot", "namespace_a_t_e_a_m_s_1_1arithmetic.html#acaca566eef40bba411fc8f778016fa7c", null ],
     [ "SparseVectorDot< Z2 >", "namespace_a_t_e_a_m_s_1_1arithmetic.html#adcd3abf2b148d86ea40b6e53dfad0c7b", null ],
     [ "SparseVectorRescaling", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ab7087fa033516694f6d702122ea7143e", null ],
-    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#ac3f66a23dca4255288a370e5cc114d20", null ],
-    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a6a7b05f82c05311a5d0ab8ae9fbc4d2e", null ],
-    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a3a9de4900ff82041d5b870919aaadadd", null ]
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a962737b7a56cdf71ed137405941b198b", null ],
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a44bbdb2239a4ea3f18af3a869a46443a", null ],
+    [ "SubmatrixKernelSample", "namespace_a_t_e_a_m_s_1_1arithmetic.html#a94b01bfb97b73e54909a914f232cff44", null ]
 ];

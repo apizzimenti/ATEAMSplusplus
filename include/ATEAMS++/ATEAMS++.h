@@ -14,6 +14,6 @@
 #include "ATEAMS++/statistics/statistics.h"
 #include "ATEAMS++/models/models.h"
 
-#define ATEAMS_VERSION "1.0.1"
+#define ATEAMS_VERSION "1.0.2"
 
 #endif

@@ -152,6 +152,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6c02551084eeccd62259ae6c7ee8ee25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quickly fills the given vector with samples from the provided distribution.  <br /></td></tr>
 <tr class="memitem:a03a986ee262731c3986ace9676d60769" id="r_a03a986ee262731c3986ace9676d60769"><td class="memTemplParams" colspan="2">template&lt;typename E, typename D, typename T&gt; </td></tr>
 <tr class="memitem:a03a986ee262731c3986ace9676d60769 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a03a986ee262731c3986ace9676d60769">fill</a> (std::vector&lt; E &gt; &amp;engines, D &amp;distribution, std::vector&lt; T &gt; &amp;samples)</td></tr>
+<tr class="memdesc:a03a986ee262731c3986ace9676d60769"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the given vector with samples from the provided distributions in parallel.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>For quickly sampling lots of floats. See <a class="el" href="class_a_t_e_a_m_s_1_1models_1_1_bernoulli.html" title="Bernoulli">Bernoulli</a>. </p>
@@ -196,7 +197,8 @@ template&lt;typename E, typename D, typename T&gt; </div>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">E</td><td>Seeded random number generator, e.g. <span class="tt">std::mt19937</span>. </td></tr>
-    <tr><td class="paramname">D</td><td>Distribution (e.g. <span class="tt">std::uniform_real_distribution</span>).</td></tr>
+    <tr><td class="paramname">D</td><td>Distribution (e.g. <span class="tt">std::uniform_real_distribution</span>). </td></tr>
+    <tr><td class="paramname">T</td><td>Sample data type.</td></tr>
   </table>
   </dd>
 </dl>
@@ -209,7 +211,7 @@ template&lt;typename E, typename D, typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00170">170</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00171">171</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>
@@ -247,7 +249,25 @@ template&lt;typename E, typename D, typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00177">177</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p>Fills the given vector with samples from the provided distributions in parallel. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">E</td><td>Seeded random number generator, e.g. <span class="tt">std::mt19937</span>. </td></tr>
+    <tr><td class="paramname">D</td><td>Distribution (e.g. <span class="tt">std::uniform_real_distribution</span>). </td></tr>
+    <tr><td class="paramname">T</td><td>Sample data type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engines</td><td>A vector of RNGs, (at least) one per thread. </td></tr>
+    <tr><td class="paramname">distribution</td><td>A distribution. </td></tr>
+    <tr><td class="paramname">samples</td><td>Preallocated vector of samples. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00189">189</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>

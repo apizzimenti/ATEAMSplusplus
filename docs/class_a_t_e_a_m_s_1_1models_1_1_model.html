@@ -164,7 +164,7 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af4902cce023a35cb4c3201a4600e140b" id="r_af4902cce023a35cb4c3201a4600e140b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af4902cce023a35cb4c3201a4600e140b">Model</a> (<a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html">Ring</a> *R, int dimension, bool DEBUG=false)</td></tr>
+<tr class="memitem:a582b2d7a7866b55b3269519bd5153e27" id="r_a582b2d7a7866b55b3269519bd5153e27"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a582b2d7a7866b55b3269519bd5153e27">Model</a> (<a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html">Ring</a> *R, int dimension)</td></tr>
 <tr class="memitem:ae1b85e2e5fce6493fd04760b8e072752" id="r_ae1b85e2e5fce6493fd04760b8e072752"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ae1b85e2e5fce6493fd04760b8e072752">sample</a> (int t, <a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state, <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">ATEAMS::arithmetic::ComputeResources</a>&lt; RingLike &gt; &amp;resources)=0</td></tr>
 <tr class="memdesc:ae1b85e2e5fce6493fd04760b8e072752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sample from the model.  <br /></td></tr>
 <tr class="memitem:a451c2f472eae592348bdb8be505533fe" id="r_a451c2f472eae592348bdb8be505533fe"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a451c2f472eae592348bdb8be505533fe">initialize</a> (<a class="el" href="#a4acb906988ee43ce29046d7e8d35d126">State</a> &amp;state)=0</td></tr>
@@ -180,8 +180,6 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a67c367e941d9cfa52dc173c8a0dc20f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a coefficient <a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html" title="Ring">Ring</a>, like <a class="el" href="struct_a_t_e_a_m_s_1_1_zp.html" title="Zp">Zp</a> or <a class="el" href="struct_a_t_e_a_m_s_1_1_q.html" title="Q">Q</a>.  <br /></td></tr>
 <tr class="memitem:a1a8a8235879363159315091a1daed72f" id="r_a1a8a8235879363159315091a1daed72f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1a8a8235879363159315091a1daed72f">dimension</a></td></tr>
 <tr class="memdesc:a1a8a8235879363159315091a1daed72f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subcomplex dimension.  <br /></td></tr>
-<tr class="memitem:a117352cc494cc62c6b2f1882786a332c" id="r_a117352cc494cc62c6b2f1882786a332c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a117352cc494cc62c6b2f1882786a332c">DEBUG</a> = false</td></tr>
-<tr class="memdesc:a117352cc494cc62c6b2f1882786a332c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Are we debugging this <a class="el" href="class_a_t_e_a_m_s_1_1models_1_1_model.html" title="Abstract (template) class for various Models.">Model</a>? (Default is <span class="tt">false</span>.).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt;<br />
@@ -194,7 +192,7 @@ class ATEAMS::models::Model&lt; RingLike, VectorLike &gt;</div><p>Abstract (temp
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00035">35</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00032">32</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a019cbd9f4f20c936dfb268d52b5d1e0a" name="a019cbd9f4f20c936dfb268d52b5d1e0a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a019cbd9f4f20c936dfb268d52b5d1e0a">&#9670;&#160;</a></span>RingType</h2>
@@ -210,7 +208,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00045">45</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00041">41</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
@@ -228,7 +226,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00046">46</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00042">42</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
@@ -248,13 +246,13 @@ template&lt;typename R&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00044">44</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00040">40</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="af4902cce023a35cb4c3201a4600e140b" name="af4902cce023a35cb4c3201a4600e140b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4902cce023a35cb4c3201a4600e140b">&#9670;&#160;</a></span>Model()</h2>
+<a id="a582b2d7a7866b55b3269519bd5153e27" name="a582b2d7a7866b55b3269519bd5153e27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a582b2d7a7866b55b3269519bd5153e27">&#9670;&#160;</a></span>Model()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -272,12 +270,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dimension</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>DEBUG</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dimension</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -288,7 +281,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 </div><div class="memdoc">
 <p>Constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00049">49</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00045">45</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
@@ -431,7 +424,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 
 <p>Pointer to a coefficient <a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html" title="Ring">Ring</a>, like <a class="el" href="struct_a_t_e_a_m_s_1_1_zp.html" title="Zp">Zp</a> or <a class="el" href="struct_a_t_e_a_m_s_1_1_q.html" title="Q">Q</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00039">39</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00036">36</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
@@ -451,27 +444,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 
 <p>Pointer to a <a class="el" href="class_a_t_e_a_m_s_1_1complexes_1_1_complex.html" title="Complex">Complex</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00037">37</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
-
-</div>
-</div>
-<a id="a117352cc494cc62c6b2f1882786a332c" name="a117352cc494cc62c6b2f1882786a332c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a117352cc494cc62c6b2f1882786a332c">&#9670;&#160;</a></span>DEBUG</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">bool DEBUG = false</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Are we debugging this <a class="el" href="class_a_t_e_a_m_s_1_1models_1_1_model.html" title="Abstract (template) class for various Models.">Model</a>? (Default is <span class="tt">false</span>.). </p>
-
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00041">41</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00034">34</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>
@@ -491,7 +464,7 @@ template&lt;typename RingLike, template&lt; typename &gt; typename VectorLike&gt
 
 <p>Subcomplex dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00040">40</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_model_8h_source.html#l00037">37</a> of file <a class="el" href="_model_8h_source.html">Model.h</a>.</p>
 
 </div>
 </div>

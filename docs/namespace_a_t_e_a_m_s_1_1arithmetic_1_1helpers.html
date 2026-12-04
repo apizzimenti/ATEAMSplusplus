@@ -145,9 +145,12 @@ Functions</h2></td></tr>
 <tr class="memitem:aa1750bef943b4da8a62ea67f64756e37" id="r_aa1750bef943b4da8a62ea67f64756e37"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aa1750bef943b4da8a62ea67f64756e37 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa1750bef943b4da8a62ea67f64756e37">deduplicate</a> (std::vector&lt; T &gt; &amp;v, int threshold=1e4)</td></tr>
 <tr class="memdesc:aa1750bef943b4da8a62ea67f64756e37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes duplicates from a vector.  <br /></td></tr>
-<tr class="memitem:abe9032b35cc8c096e4fb9b34b899680d" id="r_abe9032b35cc8c096e4fb9b34b899680d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:abe9032b35cc8c096e4fb9b34b899680d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe9032b35cc8c096e4fb9b34b899680d">diff</a> (std::vector&lt; T &gt; &amp;A, std::vector&lt; T &gt; &amp;B, std::vector&lt; T &gt; &amp;r, int threshold=1e4)</td></tr>
-<tr class="memdesc:abe9032b35cc8c096e4fb9b34b899680d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the set difference \(r = A-B\).  <br /></td></tr>
+<tr class="memitem:ae920de3066b4e1b30f2f7f3f3726f59e" id="r_ae920de3066b4e1b30f2f7f3f3726f59e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ae920de3066b4e1b30f2f7f3f3726f59e template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae920de3066b4e1b30f2f7f3f3726f59e">diff</a> (std::vector&lt; T &gt; &amp;A, std::vector&lt; T &gt; &amp;B, std::vector&lt; T &gt; &amp;r)</td></tr>
+<tr class="memdesc:ae920de3066b4e1b30f2f7f3f3726f59e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the set difference \(r = A-B\).  <br /></td></tr>
+<tr class="memitem:a9c47493e1e91241825c70b5c01a6f8ed" id="r_a9c47493e1e91241825c70b5c01a6f8ed"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a9c47493e1e91241825c70b5c01a6f8ed template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9c47493e1e91241825c70b5c01a6f8ed">diff</a> (std::vector&lt; T &gt; &amp;A, std::vector&lt; T &gt; &amp;B, std::vector&lt; T &gt; &amp;r, int size)</td></tr>
+<tr class="memdesc:a9c47493e1e91241825c70b5c01a6f8ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the set difference \(r = A-B\).  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aa1750bef943b4da8a62ea67f64756e37" name="aa1750bef943b4da8a62ea67f64756e37"></a>
@@ -216,8 +219,82 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="abe9032b35cc8c096e4fb9b34b899680d" name="abe9032b35cc8c096e4fb9b34b899680d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe9032b35cc8c096e4fb9b34b899680d">&#9670;&#160;</a></span>diff()</h2>
+<a id="ae920de3066b4e1b30f2f7f3f3726f59e" name="ae920de3066b4e1b30f2f7f3f3726f59e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae920de3066b4e1b30f2f7f3f3726f59e">&#9670;&#160;</a></span>diff() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void diff </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>B</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Performs the set difference \(r = A-B\). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Type of data stored in each vector.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Input. </td></tr>
+    <tr><td class="paramname">B</td><td>Input. </td></tr>
+    <tr><td class="paramname">r</td><td>Output. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="arithmetic_2helpers_8h_source.html#l00039">39</a> of file <a class="el" href="arithmetic_2helpers_8h_source.html">helpers.h</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_cgraph.png" border="0" usemap="#anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_cgraph" id="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_cgraph">
+<area shape="rect" title="Performs the set difference ." alt="" coords="5,29,45,55"/>
+<area shape="poly" title=" " alt="" coords="16,29,16,12,25,3,31,6,35,14,29,14,28,9,25,8,21,14,21,29"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_icgraph.png" border="0" usemap="#anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_icgraph" id="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_ae920de3066b4e1b30f2f7f3f3726f59e_icgraph">
+<area shape="rect" title="Performs the set difference ." alt="" coords="93,29,132,55"/>
+<area shape="poly" title=" " alt="" coords="125,13,121,10,112,8,104,10,100,14,101,30,96,28,95,12,102,5,112,3,124,5,130,14"/>
+<area shape="rect" href="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#a9c47493e1e91241825c70b5c01a6f8ed" title="Performs the set difference ." alt="" coords="5,29,45,55"/>
+<area shape="poly" title=" " alt="" coords="75,43,45,45,45,40,79,41"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9c47493e1e91241825c70b5c01a6f8ed" name="a9c47493e1e91241825c70b5c01a6f8ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c47493e1e91241825c70b5c01a6f8ed">&#9670;&#160;</a></span>diff() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -245,7 +322,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>threshold</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1e4</span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -267,28 +344,21 @@ template&lt;typename T&gt; </div>
     <tr><td class="paramname">A</td><td>Input. </td></tr>
     <tr><td class="paramname">B</td><td>Input. </td></tr>
     <tr><td class="paramname">r</td><td>Output. </td></tr>
-    <tr><td class="paramname">threshold</td><td>If <span class="tt">v.size()</span> is larger than <span class="tt">threshold</span>, perform the deduplication in parallel; optional, default is \(10^4\). </td></tr>
+    <tr><td class="paramname">size</td><td>Known size for r. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="arithmetic_2helpers_8h_source.html#l00041">41</a> of file <a class="el" href="arithmetic_2helpers_8h_source.html">helpers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arithmetic_2helpers_8h_source.html#l00059">59</a> of file <a class="el" href="arithmetic_2helpers_8h_source.html">helpers.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_cgraph.png" border="0" usemap="#anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_cgraph" loading="lazy" alt=""/></div>
-<map name="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_cgraph" id="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_cgraph">
+<div class="center"><img src="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_a9c47493e1e91241825c70b5c01a6f8ed_cgraph.png" border="0" usemap="#anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_a9c47493e1e91241825c70b5c01a6f8ed_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_a9c47493e1e91241825c70b5c01a6f8ed_cgraph" id="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_a9c47493e1e91241825c70b5c01a6f8ed_cgraph">
 <area shape="rect" title="Performs the set difference ." alt="" coords="5,29,45,55"/>
-<area shape="poly" title=" " alt="" coords="16,29,16,12,25,3,31,6,35,14,29,14,28,9,25,8,21,14,21,29"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_icgraph.png" border="0" usemap="#anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_icgraph" id="anamespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers_abe9032b35cc8c096e4fb9b34b899680d_icgraph">
-<area shape="rect" title="Performs the set difference ." alt="" coords="5,29,45,55"/>
-<area shape="poly" title=" " alt="" coords="29,14,28,9,25,8,21,14,21,29,16,29,16,12,25,3,31,6,35,14"/>
+<area shape="rect" href="namespace_a_t_e_a_m_s_1_1arithmetic_1_1helpers.html#ae920de3066b4e1b30f2f7f3f3726f59e" title="Performs the set difference ." alt="" coords="93,29,132,55"/>
+<area shape="poly" title=" " alt="" coords="45,40,80,41,75,43,45,45"/>
+<area shape="poly" title=" " alt="" coords="96,28,95,12,102,5,112,3,124,5,130,14,125,13,121,10,112,8,104,10,100,14,101,30"/>
 </map>
 </div>
 

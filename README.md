@@ -227,8 +227,8 @@ We welcome contributions. A few housekeeping rules:
 @software{ATEAMS++,
 	title={{ATEAMS++: Algebraic Topology-Enabled AlgorithMs for Spin systems, in C++}},
 	author={Pizzimenti, Anthony E. and Schweinhart, Ben and Duncan, Paul},
-	url={github.com/apizzimenti/ATEAMSplusplus},
-	version={1.0.1},
+	url={github.com/Random-Geometry-Lab/ATEAMSplusplus},
+	version={1.0.2},
 	doi={10.5281/zenodo.20817889}
 }
 ```
