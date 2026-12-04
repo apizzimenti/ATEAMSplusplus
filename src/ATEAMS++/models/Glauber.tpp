@@ -126,9 +126,8 @@ namespace ATEAMS::models {
 		complexes::Complex<RingLike>* complex,
 		Ring* R,
 		int dimension,
-		std::function<double(int)> temperatureFunction,
-		bool DEBUG
-	) : Model<RingLike,SparseVector>(R, dimension, DEBUG) {
+		std::function<double(int)> temperatureFunction
+	) : Model<RingLike,SparseVector>(R, dimension) {
 		this->temperatureFunction = temperatureFunction;
 		this->complex = complex;
 
@@ -151,14 +150,12 @@ namespace ATEAMS::models {
 	Glauber<RingLike>::Glauber(
 		complexes::Complex<RingLike>* complex,
 		Ring* R,
-		int dimension,
-		bool DEBUG
+		int dimension
 	) : Glauber<RingLike>(
 		complex,
 		R,
 		dimension,
-		statistics::selfdual,
-		DEBUG
+		statistics::selfdual
 	) { };
 
 
@@ -170,8 +167,7 @@ namespace ATEAMS::models {
 		complex,
 		parameters.coefficients,
 		parameters.dimension,
-		parameters.temperatureFunction,
-		parameters.DEBUG
+		parameters.temperatureFunction
 	) { };
 }
 

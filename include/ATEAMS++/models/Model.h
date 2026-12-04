@@ -27,9 +27,6 @@ namespace ATEAMS::models {
 	 * 
 	 * @var Model::dimension
 	 * 	@brief Subcomplex dimension.
-	 * 
-	 * @var Model::DEBUG
-	 * 	@brief Are we debugging this Model? (Default is `false`.)
 	 */
 	template <typename RingLike, template <typename> typename VectorLike>
 	class Model {
@@ -38,7 +35,6 @@ namespace ATEAMS::models {
 
 			Ring* coefficients;
 			int dimension;
-			bool DEBUG = false;
 
 			template <typename R>
 			using VectorType = VectorLike<R>;
@@ -48,10 +44,9 @@ namespace ATEAMS::models {
 			/** Constructor. */
 			Model(
 				Ring* R,
-				int dimension,
-				bool DEBUG=false
+				int dimension
 
-			) : coefficients(R), dimension(dimension), DEBUG(DEBUG) { };
+			) : coefficients(R), dimension(dimension) { };
 
 			/**
 			 * @brief Draw a sample from the model.

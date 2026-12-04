@@ -50,7 +50,7 @@ namespace ATEAMS {
 
 			// If we're debugging, verify that the cells corresponding to indices
 			// reported here are actually not sent to 0.
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				for (auto& e : exclude) {
 					typename RingLike::dtype r = arithmetic::SparseVectorDot<RingLike>(
 						this->complex->Coboundary.Matrices[d][e],
@@ -59,7 +59,7 @@ namespace ATEAMS {
 					);
 					assert(r > 0);
 				}
-			}
+			#endif
 
 			// Construct the filtration.
 			std::vector<int>& subfiltration = this->subfiltration;
@@ -90,7 +90,7 @@ namespace ATEAMS {
 				resources
 			);
 
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				cerr << "filtration:" << endl;
 				printvector<int>(this->filtration);
 				cerr << endl;
@@ -98,7 +98,7 @@ namespace ATEAMS {
 				cerr << std::format("essential cycles (of dimension) {}", d) << endl;
 				printvector<int>(essential);
 				cerr << endl;
-			}
+			#endif
 
 			// Now, sample from the kernel of the coboundary matrix corresponding
 			// to the included cells at or before the stopping point.
@@ -119,12 +119,11 @@ namespace ATEAMS {
 				includedRows,							// rows to include
 				this->intuniform,						// uniform random over field
 				this->RNGs,								// RNG
-				resources,								// compute resources
-				this->DEBUG								// debugging
+				resources								// compute resources
 			);
 
 			// If we're debugging, check whether we actually sampled from the kernel.
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				// Copy and pare down the coboundary matrix.
 				int m = this->complex->Coboundary.Matrices[d].nrow,
 					n = this->complex->Coboundary.Matrices[d].ncol;
@@ -140,7 +139,7 @@ namespace ATEAMS {
 					this->coefficients
 				);
 				assert(outcome.size() < 1);
-			}
+			#endif
 
 			// Adjust indices for essential cycles.
 			std::for_each(essential.begin(), essential.end(), [start](int &k) { k -= start; });
@@ -191,8 +190,7 @@ namespace ATEAMS {
 			complex,
 			parameters.coefficients,
 			parameters.dimension,
-			parameters.stoppingFunction,
-			parameters.DEBUG
+			parameters.stoppingFunction
 		) { };
 
 		template <typename RingLike>
@@ -200,9 +198,8 @@ namespace ATEAMS {
 			complexes::Complex<RingLike>* complex,
 			Ring* R,
 			int dimension,
-			std::function<int(int)> stoppingFunction,
-			bool DEBUG
-		) : Model<RingLike,SparseVector>(R, dimension, DEBUG) {
+			std::function<int(int)> stoppingFunction
+		) : Model<RingLike,SparseVector>(R, dimension) {
 			this->complex = complex;
 			this->stoppingFunction = stoppingFunction;
 

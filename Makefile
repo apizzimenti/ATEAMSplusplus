@@ -16,23 +16,36 @@ ifeq ($(OS),Darwin)
 endif
 
 clean:
-	rm -rf build
+	rm -rf build logs
 
 reset: clean
 	sudo rm -rf /usr/local/include/phat /usr/local/include/SparseRREF /usr/local/include/ATEAMS++ /usr/local/include/ATEAMS++.h
 
 build-noisy:
+	@mkdir -p logs
 	cmake -B build
 	cmake --build build -v -- -j $(NPROCS)
+	$(MAKE) logs
+
 
 build:
+	@mkdir -p logs
 	cmake -B build
 	cmake --build build -- -j $(NPROCS)
+	$(MAKE) logs
+
+logs:
+	@sed -i.bak '/ATEAMS++/!d' ./logs/missed.log
+	@sed -i.bak '/dependencies|cellar|Cellar|homebrew|usr|local/d' ./logs/missed.log
+	@awk '!seen[$$0]++' ./logs/missed.log > ./logs/missed.tmp.log
+	@mv ./logs/missed.tmp.log ./logs/missed.log
+	@rm ./logs/missed.log.bak
+
 
 install:
-	sudo cmake --install build -v
+	sudo cmake --install build
 
-.PHONY: clean build
+.PHONY: clean build logs
 
 push: FORCE
 	@./push.sh -p

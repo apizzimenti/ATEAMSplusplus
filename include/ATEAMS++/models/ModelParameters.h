@@ -29,9 +29,6 @@ namespace ATEAMS::models {
 	 * @var ModelParameters::stoppingFunction
 	 * 	@brief Function that specifies the number of giant cycles encountered before
 	 * 	re-sampling spins. Used by @ref InvadedCluster, @ref Invasion.
-	 * 
-	 * @var ModelParameters::DEBUG
-	 * 	@brief Are we debugging the @ref Model?
 	 */
 	struct ModelParameters {
 		// Used by: SwendsenWang, InvadedCluster, Invasion, Glauber
@@ -48,7 +45,6 @@ namespace ATEAMS::models {
 
 		// Universal.
 		int dimension;
-		bool DEBUG = false;
 	};
 }
 

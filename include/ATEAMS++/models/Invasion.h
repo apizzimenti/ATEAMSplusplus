@@ -84,14 +84,12 @@ namespace ATEAMS::models {
 			 * @param stoppingFunction A function that consumes a time-step and
 			 * 	returns an integer number of giant cycles to be observed before
 			 * 	invasion percolation is halted.
-			 * @param DEBUG _(Optional, default `false`)_ Are we debugging this Model?
 			 */
 			Invasion(
 				ATEAMS::complexes::Complex<RingLike>* complex,
 				Ring* R,
 				int dimension,
-				std::function<int(int)> stoppingFunction,
-				bool DEBUG=false
+				std::function<int(int)> stoppingFunction
 			);
 
 			/**

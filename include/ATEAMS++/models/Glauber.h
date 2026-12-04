@@ -87,13 +87,11 @@ namespace ATEAMS::models {
 			 * @param complex (Pointer to) a complex.
 			 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 			 * @param dimension Subcomplex dimension.
-			 * @param DEBUG _(Optional, default `false`)_ Are we debugging this Model?
 			 */
 			Glauber(
 				complexes::Complex<RingLike>* complex,
 				Ring* R,
-				int dimension,
-				bool DEBUG=false
+				int dimension
 			);
 
 			/**
@@ -104,14 +102,12 @@ namespace ATEAMS::models {
 			 * @param dimension Subcomplex dimension.
 			 * @param temperatureFunction A function that consumes an integer time \f$t\f$ and
 			 * 	returns a double, representing the _inverse temperature_ at time \f$t\f$.
-			 * @param DEBUG _(Optional, default `false`)_ Are we debugging this Model?
 			 */
 			Glauber(
 				complexes::Complex<RingLike>* complex,
 				Ring* R,
 				int dimension,
-				std::function<double(int)> temperatureFunction,
-				bool DEBUG=false
+				std::function<double(int)> temperatureFunction
 			);
 
 			/**

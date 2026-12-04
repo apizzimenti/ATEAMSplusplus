@@ -37,8 +37,7 @@ int main(int argc, char *argv[]) {
 		exclude,
 		intuniform,
 		RNG,
-		resources,
-		false
+		resources
 	);
 
 	// Now, check whether we actually got something in the kernel.

@@ -83,8 +83,7 @@ namespace ATEAMS::arithmetic {
 		vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::vector<std::mt19937>& RNGs,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG
+		ComputeResources<RingLike>& resources
 	) {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
@@ -92,7 +91,7 @@ namespace ATEAMS::arithmetic {
 		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled && include.size() > resources.parallel->threshold)
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
-		if (DEBUG) {
+		#ifndef NDEBUG
 			// RREF (i.e. find the pivots for) the subcoboundary matrix.
 			cerr << std::format("RREFing {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(S, R, resources);
@@ -100,9 +99,9 @@ namespace ATEAMS::arithmetic {
 			// Find a kernel for the subcoboundary matrix.
 			cerr << std::format("computing kernel of {}x{} coboundary matrix", S.nrow, S.ncol) << endl;
 			kernel = SparseMatrixRREFKernel<RingLike>(S, R, pivots, resources);
-		} else {
+		#else
 			kernel = SparseMatrixKernel<RingLike>(S, R, resources);
-		}
+		#endif
 
 		// Get a random linear combination of the columns.
 		RandomLinearCombination<RingLike>(kernel, sample, R, intuniform, RNGs, resources);
@@ -116,12 +115,11 @@ namespace ATEAMS::arithmetic {
 		vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG
+		ComputeResources<RingLike>& resources
 	) {
 		SparseVector<RingLike> sample;
 		std::vector<std::mt19937> RNGs = {RNG};
-		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources, DEBUG);
+		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources);
 		return sample;
 	}
 
@@ -133,11 +131,10 @@ namespace ATEAMS::arithmetic {
 		vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::vector<std::mt19937>& RNGs,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG
+		ComputeResources<RingLike>& resources
 	) {
 		SparseVector<RingLike> sample;
-		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources, DEBUG);
+		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources);
 		return sample;
 	}
 

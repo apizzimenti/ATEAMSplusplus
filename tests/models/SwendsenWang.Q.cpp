@@ -27,7 +27,6 @@ int main(int argc, char *argv[]) {
 		PARAMETERS.coefficients = &R;
 		PARAMETERS.dimension = dimension/2;
 		PARAMETERS.temperatureFunction = statistics::constant(1/2);
-		PARAMETERS.DEBUG = true;
 
 		Model MODEL(&CUBICAL, PARAMETERS);
 		Chain CHAIN(&MODEL, ITERATIONS);

@@ -20,11 +20,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 ################################################################################
 ## LOCAL BUILD CONFIG ##########################################################
 ################################################################################
-set(TEST TRUE)
-set(PROFILE FALSE)
-set(TIMING FALSE)
+set(TEST TRUE)				# Builds all the tests in `tests`.
+set(PROFILE FALSE)			# Builds the profiling code in `performance`.
+set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
-set(DEBUG FALSE)
+set(DEBUG TRUE)				# If TRUE, does *not* specify the `NDEBUG` macro.
+set(DEBUGGER FALSE)			# Builds code for use with a debugger (e.g. ggdb).
+
+set(LOG_MISSED_OPT TRUE)	# If TRUE, logs all (missed) optimizations to `logs/`.
 
 include(cmake/build-config.cmake)
 

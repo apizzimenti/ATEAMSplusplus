@@ -99,7 +99,6 @@ namespace ATEAMS::arithmetic {
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNGs Mersenne twister PRNGs.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
-	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
 	 */
 	template <typename RingLike>
 	inline void SubmatrixKernelSample(
@@ -109,8 +108,7 @@ namespace ATEAMS::arithmetic {
 		std::vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::vector<std::mt19937>& RNGs,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG=false
+		ComputeResources<RingLike>& resources
 	);
 	
 	/**
@@ -130,7 +128,6 @@ namespace ATEAMS::arithmetic {
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNG Mersenne twister PRNG.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
-	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
 	 */
 	template <typename RingLike>
 	inline SparseVector<RingLike> SubmatrixKernelSample(
@@ -140,8 +137,7 @@ namespace ATEAMS::arithmetic {
 		std::vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::mt19937& RNG,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG=false
+		ComputeResources<RingLike>& resources
 	);
 
 	/**
@@ -160,7 +156,6 @@ namespace ATEAMS::arithmetic {
 	 * @param intuniform Uniform distribution over integers \f$[0, p)\f$.
 	 * @param RNGs Mersenne twister PRNGs.
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
-	 * @param DEBUG _(Optional, default `false`)_ Are we debugging the arithmetic?
 	 * 
 	 * @return (Sparse) uniform vector in \f$\ker(\delta^{d-1})\f$.
 	 */
@@ -171,8 +166,7 @@ namespace ATEAMS::arithmetic {
 		std::vector<int>& include,
 		std::uniform_int_distribution<int>& intuniform,
 		std::vector<std::mt19937>& RNGs,
-		ComputeResources<RingLike>& resources,
-		bool DEBUG=false
+		ComputeResources<RingLike>& resources
 	);
 
 	/**

@@ -34,10 +34,10 @@ namespace ATEAMS {
 
 			// If we're debugging, check that the inclusion probability is actually within
 			// acceptable parameters.
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				cerr << std::format("verifying 0 ≤ {} ≤ 1", p) << endl;
 				assert((0 <= p) && (p <= 1));
-			}
+			#endif
 
 			int d = this->dimension,
 				N = this->complex->Cells[d],
@@ -74,7 +74,7 @@ namespace ATEAMS {
 
 			// If we're debugging, verify that the cells corresponding to indices
 			// reported here are actually not sent to 0.
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				for (auto& e : exclude) {
 					typename RingLike::dtype r = arithmetic::SparseVectorDot<RingLike>(
 						this->complex->Coboundary.Matrices[d][e],
@@ -83,7 +83,7 @@ namespace ATEAMS {
 					);
 					assert(r > 0);
 				}
-			}
+			#endif
 
 			// We then iterate over all cells and flip a density-p coin (i.e.
 			// a coin that shows "heads" with probability p) and exclude each cell
@@ -92,7 +92,7 @@ namespace ATEAMS {
 			resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>,double>(
 				this->RNG, this->unituniform, this->probabilities
 			);
-			
+
 			for (int i=0; i<N; i++) {
 				if (this->probabilities[i] > p) exclude.push_back(i);
 			}
@@ -109,12 +109,11 @@ namespace ATEAMS {
 				include,								// rows to include
 				this->intuniform,						// uniform random over field
 				this->RNGs,								// RNG
-				resources,								// compute resources
-				this->DEBUG								// debugging
+				resources								// compute resources
 			);
 
 			// If we're debugging, check whether we actually sampled from the kernel.
-			if (this->DEBUG) {
+			#ifndef NDEBUG
 				// Copy and pare down the coboundary matrix.
 				int m = this->complex->Coboundary.Matrices[d].nrow,
 					n = this->complex->Coboundary.Matrices[d].ncol;
@@ -130,7 +129,7 @@ namespace ATEAMS {
 					this->coefficients
 				);
 				assert(outcome.size() < 1);
-			}
+			#endif
 
 			// state.cochain = this->_sample;
 			state.satisfied = satisfied;				// TODO satisfied of the previous cochain
@@ -170,14 +169,12 @@ namespace ATEAMS {
 		SwendsenWang<RingLike>::SwendsenWang(
 			complexes::Complex<RingLike>* complex,
 			Ring* R,
-			int dimension,
-			bool DEBUG
+			int dimension
 		) : SwendsenWang<RingLike>(
 			complex,
 			R,
 			dimension,
-			statistics::selfdual,
-			DEBUG
+			statistics::selfdual
 		) { };
 
 
@@ -189,8 +186,7 @@ namespace ATEAMS {
 			complex,
 			parameters.coefficients,
 			parameters.dimension,
-			parameters.temperatureFunction,
-			parameters.DEBUG
+			parameters.temperatureFunction
 		) { };
 
 		
@@ -199,9 +195,8 @@ namespace ATEAMS {
 			complexes::Complex<RingLike>* complex,
 			Ring* R,
 			int dimension,
-			std::function<double(int)> temperatureFunction,
-			bool DEBUG
-		) : Model<RingLike,SparseVector>(R, dimension, DEBUG) {
+			std::function<double(int)> temperatureFunction
+		) : Model<RingLike,SparseVector>(R, dimension) {
 			this->complex = complex;
 			this->temperatureFunction = temperatureFunction;
 

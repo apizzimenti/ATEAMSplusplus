@@ -103,16 +103,16 @@ ATEAMS::SparseMatrix<ATEAMS::Zp> randomizedMatrix(
 
 // Checks whether a vector is in the kernel of a matrix.
 template <typename RingLike>
-inline bool inKernel(ATEAMS::SparseMatrix<RingLike> K, ATEAMS::SparseVector<RingLike> v, ATEAMS::Ring* R, bool DEBUG=true) {
+inline bool inKernel(ATEAMS::SparseMatrix<RingLike> K, ATEAMS::SparseVector<RingLike> v, ATEAMS::Ring* R) {
 
 	ATEAMS::SparseVector<RingLike> w = ATEAMS::arithmetic::SparseRightMultiplication<RingLike>(
 		K, v, R
 	);
 
-	if (DEBUG) {
+	#ifndef NDEBUG
 		SparseRREF::print_vec_info<ATEAMS::INDEX,typename RingLike::dtype>(v);
 		SparseRREF::print_vec_info<ATEAMS::INDEX,typename RingLike::dtype>(w);
-	}
+	#endif
 
 	return w.size() < 1;
 }

@@ -23,10 +23,10 @@ namespace ATEAMS::models {
 		double p = this->p;
 		int d = this->dimension;
 		
-		if (this->DEBUG) {
+		#ifndef NDEBUG
 			cerr << std::format("verifying 0 ≤ {} ≤ 1", p) << endl;
 			assert((0 <= p) && (p <= 1));
-		}
+		#endif
 
 		// Flip a density-p coin for each cell.
 		vector<double>& probabilities = this->probabilities;
@@ -60,7 +60,7 @@ namespace ATEAMS::models {
 			offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
 		
 		// Fill in all the indices for cells of dimension not equal to d.
-		#pragma omp parallel if(N > resources.parallel->threshold || this->DEBUG)
+		#pragma omp parallel if(N > resources.parallel->threshold)
 		{
 			#pragma omp for simd schedule(static) nowait
 			for (int j=0; j < stop; j++) this->filtration[j] = j;
@@ -100,13 +100,13 @@ namespace ATEAMS::models {
 			resources
 		);
 
-		if (this->DEBUG) {
+		#ifndef NDEBUG
 			std::cerr << "outputting filtration to stdout..." << std::endl;
 			printvector<int>(this->filtration);
 
 			std::cerr << "outputting essential cycles to stdout..." << std::endl;
 			printvector<int>(essential);
-		}
+		#endif
 
 		// Knock off the offset value (so the kth entry in `essential` is the index
 		// of each d-cell with respect to the filtration on the d-skeleton, not the
@@ -128,16 +128,14 @@ namespace ATEAMS::models {
 	) : Bernoulli(
 		complex,
 		parameters.dimension,
-		parameters.p,
-		parameters.DEBUG
+		parameters.p
 	) { };
 
 	Bernoulli::Bernoulli(
 		complexes::Complex<RingType>* complex,
 		int dimension,
-		double p,
-		bool DEBUG
-	) : Model<RingType,DenseVector>(new RingType, dimension, DEBUG) {
+		double p
+	) : Model<RingType,DenseVector>(new RingType, dimension) {
 		this->complex = complex;
 		this->p = p;
 

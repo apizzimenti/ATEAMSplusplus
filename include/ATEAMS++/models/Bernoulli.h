@@ -83,13 +83,11 @@ namespace ATEAMS::models {
 			 * @param complex (Pointer to) a complex.
 			 * @param dimension Subcomplex dimension.
 			 * @param p _(Optional, default `0.5`)_ Bernoulli trial density.
-			 * @param DEBUG _(Optional, default `false`)_ Are we debugging this Model?
 			 */
 			Bernoulli(
 				complexes::Complex<RingType>* complex,
 				int dimension,
-				double p=0.5,
-				bool DEBUG=false
+				double p=0.5
 			);
 
 			/**

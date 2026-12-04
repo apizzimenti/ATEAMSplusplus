@@ -26,7 +26,6 @@ int main(int argc, char *argv[]) {
 		PARAMETERS.coefficients = &R;
 		PARAMETERS.dimension = dimension/2;
 		PARAMETERS.stoppingFunction = statistics::stopInvadingAt(STOPINVADING[dimension]);
-		PARAMETERS.DEBUG = true;
 
 		Model MODEL(&COMPLEX, PARAMETERS);
 		Chain CHAIN(&MODEL, ITERATIONS);
@@ -44,7 +43,7 @@ int main(int argc, char *argv[]) {
 			REDUCED.clear_zero_row();
 			REDUCED.compress();
 
-			if (!inKernel<Model::RingType>(REDUCED, state.cochain, MODEL.coefficients, PARAMETERS.DEBUG)) {
+			if (!inKernel<Model::RingType>(REDUCED, state.cochain, MODEL.coefficients)) {
 				RESULT = FAIL;
 			}
 		}

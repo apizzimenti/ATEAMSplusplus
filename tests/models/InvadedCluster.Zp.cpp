@@ -26,7 +26,6 @@ int main(int argc, char *argv[]) {
 		PARAMETERS.coefficients = &RR;
 		PARAMETERS.dimension = dimension/2;
 		PARAMETERS.stoppingFunction = statistics::stopInvadingAt(STOPINVADING[dimension]);
-		PARAMETERS.DEBUG = true;
 
 		Model MODEL(&COMPLEX, PARAMETERS);
 		Chain CHAIN(&MODEL, ITERATIONS);
@@ -49,7 +48,7 @@ int main(int argc, char *argv[]) {
 
 			// Verify that the sampled cochain is in the kernel of the reduced
 			// coboundary matrix.
-			if (!inKernel<Model::RingType>(REDUCED, STATE.cochain, MODEL.coefficients, PARAMETERS.DEBUG)) RESULT = FAIL;
+			if (!inKernel<Model::RingType>(REDUCED, STATE.cochain, MODEL.coefficients)) RESULT = FAIL;
 
 			// Verify that the cochain maps to the right ring.
 			if (!allEntriesIn<Model::RingType>(0, RR.characteristic, STATE.cochain)) RESULT = FAIL;

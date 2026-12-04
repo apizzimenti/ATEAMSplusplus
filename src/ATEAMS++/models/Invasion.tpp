@@ -75,8 +75,7 @@ namespace ATEAMS::models {
 		complex,
 		parameters.coefficients,
 		parameters.dimension,
-		parameters.stoppingFunction,
-		parameters.DEBUG
+		parameters.stoppingFunction
 	) { };
 
 	
@@ -85,9 +84,8 @@ namespace ATEAMS::models {
 		ATEAMS::complexes::Complex<RingLike>* complex,
 		Ring* R,
 		int dimension,
-		std::function<int(int)> stoppingFunction,
-		bool DEBUG
-	) : Model<RingLike,DenseVector>(R, dimension, DEBUG) {
+		std::function<int(int)> stoppingFunction
+	) : Model<RingLike,DenseVector>(R, dimension) {
 		this->complex = complex;
 		this->stoppingFunction = stoppingFunction;
 

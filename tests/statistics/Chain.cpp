@@ -23,7 +23,6 @@ int main(int argc, char *argv[]) {
 		Parameters PARAMETERS;
 		PARAMETERS.p = 0.5;
 		PARAMETERS.dimension = dimension/2;
-		PARAMETERS.DEBUG = true;
 
 		Model MODEL(&COMPLEX, PARAMETERS);
 		Chain CHAIN(&MODEL, ITERATIONS);
