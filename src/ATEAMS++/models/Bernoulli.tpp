@@ -38,7 +38,8 @@ namespace ATEAMS::models {
 		// Check whether the coinflips are less than p, organizing in/excluded
 		// indices. Requires one pass over all cells.
 		int included = 0,
-			excluded = 0;
+			excluded = 0,
+			N = this->complex->size();
 
 		vector<int>& include = this->include;
 		vector<int>& exclude = this->exclude;
@@ -59,15 +60,35 @@ namespace ATEAMS::models {
 			offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
 		
 		// Fill in all the indices for cells of dimension not equal to d.
-		for (int j=0; j < stop; j++) this->filtration[j] = j;
-		for (int j=start; j < this->complex->Offsets[d+1]; j++) this->filtration[j] = j;
+		#pragma omp parallel if(N > resources.parallel->threshold || this->DEBUG)
+		{
+			#pragma omp for simd schedule(static) nowait
+			for (int j=0; j < stop; j++) this->filtration[j] = j;
+
+			#pragma omp for simd schedule(static)
+			for (int j=start; j < this->complex->Offsets[d+1]; j++) this->filtration[j] = j;
+
+			#pragma omp single
+			{
+				std::shuffle(include.begin(), include.begin()+included, this->RNG);
+			}
+
+			#pragma omp for simd schedule(static) nowait
+			for (int j=0; j < included; j++) this->filtration[j+offset] = include[j]+offset;
+
+			#pragma omp for simd schedule(static)
+			for (int j=0; j < excluded; j++) this->filtration[j+offset+included] = exclude[j]+offset;
+
+		}
+		// for (int j=0; j < stop; j++) this->filtration[j] = j;
+		// for (int j=start; j < this->complex->Offsets[d+1]; j++) this->filtration[j] = j;
 		
 		// Shuffle the included indices.
-		std::shuffle(include.begin(), include.begin()+included, this->RNG);
+		// std::shuffle(include.begin(), include.begin()+included, this->RNG);
 
-		// Build out the middle part of the filtration.
-		for (int j=0; j < included; j++) this->filtration[j+offset] = include[j]+offset;
-		for (int j=0; j < excluded; j++) this->filtration[j+offset+included] = exclude[j]+offset;
+		// // Build out the middle part of the filtration.
+		// for (int j=0; j < included; j++) this->filtration[j+offset] = include[j]+offset;
+		// for (int j=0; j < excluded; j++) this->filtration[j+offset+included] = exclude[j]+offset;
 		
 		// Now, compute the persistence times, then filter over them to capture only
 		// the ones within the right window.

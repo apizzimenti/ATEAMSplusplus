@@ -14,7 +14,7 @@ if(NOT DEBUG)
 			-fprefetch-loop-arrays
 			-fno-rtti
 			-fomit-frame-pointer
-			-fopt-info-vec-optimized
+			# -fopt-info-vec-optimized
 		)
 
 		set(TIMING_LINK_OPTIONS
@@ -25,7 +25,7 @@ if(NOT DEBUG)
 			-fprefetch-loop-arrays
 			-fno-rtti
 			-fomit-frame-pointer
-			-fopt-info-vec-optimized
+			# -fopt-info-vec-optimized
 		)
 	endif()
 
@@ -38,7 +38,7 @@ if(NOT DEBUG)
 			-fprefetch-loop-arrays
 			-fno-rtti
 			-fomit-frame-pointer
-			-fopt-info-vec-optimized
+			# -fopt-info-vec-optimized
 		)
 	endif()
 
@@ -53,7 +53,7 @@ if(NOT DEBUG)
 			-fprefetch-loop-arrays
 			-fno-rtti
 			-fno-omit-frame-pointer
-			-fopt-info-vec-optimized
+			# -fopt-info-vec-optimized
 		)
 
 		set(PROFILE_LINK_OPTIONS
@@ -65,7 +65,7 @@ if(NOT DEBUG)
 			-fprefetch-loop-arrays
 			-fno-rtti
 			-fno-omit-frame-pointer
-			-fopt-info-vec-optimized
+			# -fopt-info-vec-optimized
 		)
 	endif()
 endif()
