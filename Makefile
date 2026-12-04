@@ -36,7 +36,7 @@ build:
 
 logs:
 	@sed -i.bak '/ATEAMS++/!d' ./logs/missed.log
-	@sed -i.bak '/dependencies|cellar|Cellar|homebrew|usr|local/d' ./logs/missed.log
+	@sed -i.bak -E '/dependencies|cellar|Cellar|homebrew|usr|local/d' ./logs/missed.log
 	@awk '!seen[$$0]++' ./logs/missed.log > ./logs/missed.tmp.log
 	@mv ./logs/missed.tmp.log ./logs/missed.log
 	@rm ./logs/missed.log.bak
