@@ -161,6 +161,7 @@ namespace ATEAMS::arithmetic {
 			 * 	distribution.
 			 * @tparam E Seeded random number generator, e.g. `std::mt19937`.
 			 * @tparam D Distribution (e.g. `std::uniform_real_distribution`).
+			 * @tparam T Sample data type.
 			 * 
 			 * @param engine (Reference to) an RNG.
 			 * @param distribution (Reference to) a distribution.
@@ -173,6 +174,17 @@ namespace ATEAMS::arithmetic {
 				});
 			};
 
+			/**
+			 * @brief Fills the given vector with samples from the provided
+			 * 	distributions in parallel.
+			 * @tparam E Seeded random number generator, e.g. `std::mt19937`.
+			 * @tparam D Distribution (e.g. `std::uniform_real_distribution`).
+			 * @tparam T Sample data type.
+			 * 
+			 * @param engine A vector of RNGs, (at least) one per thread.
+			 * @param distribution A distribution.
+			 * @param samples Preallocated vector of samples.
+			*/
 			template <typename E, typename D, typename T>
 			inline void fill(std::vector<E>& engines, D& distribution, std::vector<T>& samples) {
 				#pragma omp parallel for firstprivate(distribution)

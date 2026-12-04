@@ -13,6 +13,8 @@
 #include <SparseRREF/sparse_mat.h>
 #include <SparseRREF/sparse_vec.h>
 
+#include <execution>
+
 using namespace std;
 
 namespace ATEAMS::arithmetic {
@@ -33,7 +35,7 @@ namespace ATEAMS::arithmetic {
 		
 		// For each element of the kernel, sample a uniform random element of
 		// the coefficient ring.
-		#pragma omp parallel for firstprivate(intuniform) schedule(static) if(resources.parallel->enabled && RNGs.size() > 1 && K.ncol > resources.parallel->threshold)
+		#pragma omp parallel for simd firstprivate(intuniform) schedule(static) if(resources.parallel->enabled && RNGs.size() > 1 && K.ncol > resources.parallel->threshold)
 		for (int i=0; i < K.ncol; i++) {
 			rcoeffs(i) = i;
 			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);
@@ -87,7 +89,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for schedule(static) if(resources.parallel->enabled && include.size() > resources.parallel->threshold)
+		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled && include.size() > resources.parallel->threshold)
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		if (DEBUG) {
@@ -174,7 +176,7 @@ namespace ATEAMS::arithmetic {
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
 
-		#pragma omp parallel for schedule(static) if(resources.parallel->enabled)
+		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled)
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }

@@ -4,6 +4,7 @@
 
 #include <set>
 #include <vector>
+#include <execution>
 
 /** @cond */
 namespace ATEAMS::topology::helpers {
@@ -14,7 +15,7 @@ namespace ATEAMS::topology::helpers {
 	}
 
 	template <typename RingLike>
-	inline SparseMatrix<RingLike> reindexSparseBoundaryMatrix(
+	inline SparseMatrix<RingLike> ReindexSparseBoundaryMatrix(
 		complexes::Complex<RingLike>* complex,
 		vector<int>& filtration,
 		arithmetic::ComputeResources<RingLike>& resources
@@ -24,8 +25,9 @@ namespace ATEAMS::topology::helpers {
 			resources.parallel->remapping = vector<int>(filtration.size(), 0);
 		}
 
-		#pragma omp parallel for schedule(static) if(resources.parallel->enabled)
+		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled)
 		for (int t=0; t < filtration.size(); t++) resources.parallel->remapping[filtration[t]] = t;
+
 
 		// Duplicate the matrix.
 		SparseMatrix<RingLike> Full = complex->Coboundary.Full;
@@ -50,7 +52,7 @@ namespace ATEAMS::topology::helpers {
 
 	
 	template <typename RingLike>
-	inline SparseMatrix<RingLike> reindexSparseBoundaryMatrix(
+	inline SparseMatrix<RingLike> ReindexSparseBoundaryMatrix(
 		complexes::Complex<RingLike>* complex,
 		vector<int>& filtration,
 		int dimension,
@@ -60,7 +62,8 @@ namespace ATEAMS::topology::helpers {
 		if (resources.parallel->remapping.size() != filtration.size()) {
 			resources.parallel->remapping = vector<int>(filtration.size(), 0);
 		}
-		
+
+		// This loop really isn't a candidate for SIMD vectorization, sadly
 		#pragma omp parallel for schedule(static) if(resources.parallel->enabled)
 		for (int t=0; t < filtration.size(); t++) resources.parallel->remapping[filtration[t]] = t;
 

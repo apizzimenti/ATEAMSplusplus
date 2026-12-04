@@ -27,7 +27,7 @@ namespace ATEAMS::topology::persistence::policies::reindexing {
 		arithmetic::ComputeResources<RingLike>& resources,
 		int dimension
 	) {
-		return helpers::reindexSparseBoundaryMatrix(complex, filtration, dimension, resources);
+		return helpers::ReindexSparseBoundaryMatrix(complex, filtration, dimension, resources);
 	}
 
 	/**
@@ -49,7 +49,7 @@ namespace ATEAMS::topology::persistence::policies::reindexing {
 		vector<int>& filtration,
 		arithmetic::ComputeResources<RingLike>& resources
 	) {
-		return helpers::reindexSparseBoundaryMatrix(complex, filtration, resources);
+		return helpers::ReindexSparseBoundaryMatrix(complex, filtration, resources);
 	}
 }
 

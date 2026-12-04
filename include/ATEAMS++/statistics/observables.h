@@ -104,6 +104,7 @@ namespace ATEAMS::statistics {
 		std::iota(totality.begin(), totality.end(), 0);
 
 		std::vector<int> satisfied;
+		
 		std::set_difference(
 			totality.begin(), totality.end(),
 			unsatisfied.begin(), unsatisfied.end(),
