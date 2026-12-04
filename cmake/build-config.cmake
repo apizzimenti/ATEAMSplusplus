@@ -10,13 +10,19 @@ list(APPEND BASE_COMPILE_OPTIONS
 	-flto
 	-funroll-loops
 	-fprefetch-loop-arrays
-	-fno-rtti
+	# -fno-rtti
 	-fomit-frame-pointer
 )
 
 if(LOG_MISSED_OPT)
 	list(APPEND BASE_COMPILE_OPTIONS
 		-fopt-info-missed=${PROJECT_SOURCE_DIR}/logs/missed.log
+	)
+endif()
+
+if(NOEXCEPT)
+	list(APPEND BASE_COMPILE_OPTIONS
+		-fno-exceptions
 	)
 endif()
 

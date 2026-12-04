@@ -24,7 +24,9 @@ set(TEST TRUE)				# Builds all the tests in `tests`.
 set(PROFILE FALSE)			# Builds the profiling code in `performance`.
 set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
-set(DEBUG TRUE)				# If TRUE, does *not* specify the `NDEBUG` macro.
+# If TRUE, does *not* specify the `NDEBUG` macro.
+set(NOEXCEPT TRUE)
+set(DEBUG TRUE)
 set(DEBUGGER FALSE)			# Builds code for use with a debugger (e.g. ggdb).
 
 set(LOG_MISSED_OPT TRUE)	# If TRUE, logs all (missed) optimizations to `logs/`.
@@ -44,8 +46,8 @@ pkg_check_modules(FLINT REQUIRED IMPORTED_TARGET flint)
 
 # Set the choice of memory allocator. In testing on meglTower, jemalloc does
 # the best. ONLY ONE OF THESE CAN BE USED AT A TIME.
-set(jemalloc FALSE)
-set(mimalloc TRUE)
+set(jemalloc TRUE)
+set(mimalloc FALSE)
 set(tcmalloc FALSE)
 
 # Turn OpenMP on/off.
