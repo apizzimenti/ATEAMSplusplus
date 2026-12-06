@@ -10,8 +10,7 @@ list(APPEND BASE_COMPILE_OPTIONS
 	-flto
 	-funroll-loops
 	-fprefetch-loop-arrays
-	# -fno-rtti
-	-fomit-frame-pointer
+	-fno-rtti
 )
 
 if(LOG_MISSED_OPT)
@@ -35,18 +34,25 @@ endif()
 # If we aren't profiling or debugging, we can omit frame pointers.
 if(NOT DEBUGGER)
 	if(TIMING)
+		list(APPEND BASE_COMPILE_OPTIONS -Ofast -fomit-frame-pointer)
+
 		set(TIMING_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
 		set(TIMING_LINK_OPTIONS "${BASE_COMPILE_OPTIONS}")
 	endif()
 
+
 	if(TEST)
+		list(APPEND BASE_COMPILE_OPTIONS -Ofast -fomit-frame-pointer)
+
 		set(TESTING_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
 	endif()
 
 
 	if(PROFILE)
-		set(PROFILE_COMPILE_OPTIONS "-ggdb3 ${BASE_COMPILE_OPTIONS}")
-		set(PROFILE_LINK_OPTIONS "-ggdb3 ${BASE_COMPILE_OPTIONS}")
+		list(APPEND BASE_COMPILE_OPTIONS -ggdb3)
+
+		set(PROFILE_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
+		set(PROFILE_LINK_OPTIONS "${BASE_COMPILE_OPTIONS}")
 	endif()
 endif()
 
