@@ -13,23 +13,23 @@ typedef ATEAMS::FINITE FINITE;
 typedef ATEAMS::RATIONAL RATIONAL;
 
 // Dimensions over which we're testing.
-const std::vector<int> DIMENSIONS{2,3,4};
+constexpr std::vector<int> DIMENSIONS{2,3,4};
 
 // Correct ranks of homology groups.
-std::map<int,int> HOMOLOGICALRANK{
+constexpr std::map<int,int> HOMOLOGICALRANK{
 	{2, 2},
 	{3, 3},
 	{4, 6}
 };
 
-std::map<int,int> TOTALRANKBYDIMENSION {
+constexpr std::map<int,int> TOTALRANKBYDIMENSION {
 	{2, 4},
 	{3, 8},
 	{4, 16}
 };
 
 // When to stop invading.
-std::map<int,std::vector<int>> STOPINVADING{
+constexpr std::map<int,std::vector<int>> STOPINVADING{
 	{2,{1}},
 	{3,{1,2}},
 	{4,{3,4}}

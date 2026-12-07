@@ -41,7 +41,7 @@ namespace ATEAMS {
 				std::string name = "cubical";
 				std::vector<int> corners;
 
-				Cubical(
+				constexpr Cubical(
 					Ring*R,
 					Lattice L,
 					bool periodic
@@ -53,7 +53,7 @@ namespace ATEAMS {
 				 * @param corners Corners of the lattice.
 				 * @param periodic Are we imposing periodic boundary conditions?
 				 */
-				Cubical(
+				constexpr Cubical(
 					Ring* R,
 					std::vector<int> corners,
 					bool periodic
@@ -65,16 +65,10 @@ namespace ATEAMS {
 				 * 
 				 * @param corners Corners of the lattice.
 				 */
-				Cubical(
+				constexpr Cubical(
 					Ring* R,
 					std::vector<int> corners
 				);
-
-				void constructBoundaryMatrices() override;
-				void constructFlatBoundaryMatrix(Lattice L) override;
-				void constructFullBoundaryMatrix() override;
-				
-				int size() override;
 		};
 	}
 }

@@ -25,7 +25,7 @@ namespace ATEAMS::topology::helpers {
 			resources.parallel->remapping = vector<int>(filtration.size(), 0);
 		}
 
-		SparseMatrix<RingLike>& Full = complex->Coboundary.Full;
+		const SparseMatrix<RingLike>& Full = complex->Coboundary.Full;
 		SparseMatrix<RingLike> Reindexed(Full.nrow, Full.ncol);
 
 		#pragma omp parallel if(resources.parallel->enabled)
@@ -64,7 +64,7 @@ namespace ATEAMS::topology::helpers {
 			resources.parallel->remapping = vector<int>(filtration.size(), 0);
 		}
 
-		SparseMatrix<RingLike>& Full = complex->Coboundary.Full;
+		const SparseMatrix<RingLike>& Full = complex->Coboundary.Full;
 		SparseMatrix<RingLike> Reindexed(Full.nrow, Full.ncol);
 
 		int startDimension = complex->Breaks[dimension][0];

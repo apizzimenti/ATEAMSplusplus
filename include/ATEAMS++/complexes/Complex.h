@@ -84,39 +84,47 @@ namespace ATEAMS::complexes {
 		public:
 			const Ring* coefficients;
 
-			BoundaryData<RingLike> Boundary;
-			BoundaryData<RingLike> Coboundary;
+			const BoundaryData<RingLike> Boundary;
+			const BoundaryData<RingLike> Coboundary;
 			
 			const std::vector<int> Cells;
 			const std::vector<std::vector<int>> Breaks;
-			std::vector<int> Offsets;
+			const std::vector<int> Offsets;
 
-			int _size;
+			const int _size;
 			bool periodic;
 
-			Complex(
+			constexpr Complex(
 				Ring* R,
 				bool periodic,
 				std::vector<int> Cells,
-				std::vector<std::vector<int>> Breaks
+				std::vector<std::vector<int>> Breaks,
+				std::vector<int> Offsets,
+				int _size,
+				BoundaryData<RingLike> Boundary,
+				BoundaryData<RingLike> Coboundary
 			) : coefficients(R),
 				periodic(periodic),
 				Cells(Cells),
-				Breaks(Breaks)
+				Breaks(Breaks),
+				Offsets(Offsets),
+				_size(_size),
+				Boundary(Boundary),
+				Coboundary(Coboundary)
 			{ };
 
-			Complex(
+			constexpr Complex(
 				Ring* R,
 				bool periodic,
 				std::vector<int> Cells
 			) : coefficients(R), periodic(periodic), Cells(Cells) { };
 
-			Complex(
+			constexpr Complex(
 				Ring* R,
 				bool periodic
 			) : coefficients(R), periodic(periodic) { };
 
-			Complex(
+			constexpr Complex(
 				Ring* R
 			) : coefficients(R), periodic(true) { };
 
@@ -137,26 +145,8 @@ namespace ATEAMS::complexes {
 			 */
 			static void fromFile(std::string filename);
 
-			/**
-			 * @brief Constructs boundary matrices.
-			 * @param R (Pointer to a) coefficient ring, like @ref Zp or @ref Q.
-			 */
-			virtual void constructBoundaryMatrices() = 0;
-
-			/**
-			 * @brief Constructs flat boundary matrix.
-			 * @param L Lattice.
-			 */
-			virtual void constructFlatBoundaryMatrix(Lattice L) = 0;
-
-			/**
-			 * @brief Constructs a full boundary matrix (in SparseRREF format).
-			 * @param R (Pointer to a) coefficient ring, like @ref Zp or @ref Q.
-			 */
-			virtual void constructFullBoundaryMatrix() = 0;
-
 			/** @brief Total number of cells. */
-			virtual int size() = 0;
+			int size() const { return _size; };
 	};
 }
 

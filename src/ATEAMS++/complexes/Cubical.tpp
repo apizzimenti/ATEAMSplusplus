@@ -59,6 +59,44 @@ namespace ATEAMS {
 		}
 
 
+		vector<int> MakeCellCounts(Lattice& L) {
+			vector<int> counts;
+			for (int d=0; d < L.size(); d++) counts.push_back(L[d].size());
+			return counts;
+		}
+
+		vector<int> MakeOffsets(Lattice& L) {
+			vector<int> Cells = MakeCellCounts(L);
+			vector<int> offsets(Cells.size());
+			std::partial_sum(Cells.begin(), Cells.end(), offsets.begin());
+
+			return offsets;
+		}
+
+		vector<vector<int>> MakeBreaks(Lattice& L) {
+			// Get cell counts and breaks.
+			vector<int> Cells = MakeCellCounts(L);
+			vector<vector<int>> breaks(Cells.size());
+			int last = 0;
+
+			for (int d=0; d < Cells.size(); d++) {
+				vector<int> broken(2);
+				broken[0] = last;
+				broken[1] = broken[0] + Cells[d];
+				breaks[d] = broken;
+
+				last = broken[1];
+			}
+
+			return breaks;
+		}
+
+		int MakeSize(Lattice& L) {
+			vector<int> Cells = MakeCellCounts(L);
+			return std::accumulate(Cells.begin(), Cells.end(), 0);
+		}
+
+
 		/**
 		 * Creates (the boundary matrices of) a D-dimensional Hamming cube.
 		 */
@@ -324,12 +362,11 @@ namespace ATEAMS {
 			return cubicalLattice(protoBoundary);
 		}
 
-
 		/**
 		 * Using the full (flat) boundary matrices, make SparseRREF matrices.
 		 */
 		template <typename RingLike>
-		SparseMatrices<RingLike> sparseBoundaryMatrices(Lattice L, const Ring* R) {
+		SparseMatrices<RingLike> sparseBoundaryMatrices(Lattice L, Ring* R) {
 			SparseMatrices<RingLike> Boundary(L.size());
 			int mod = (int)R->characteristic;
 
@@ -359,9 +396,10 @@ namespace ATEAMS {
 		}
 
 
-		FlatBoundaryMatrix flatBoundaryMatrix(Lattice L, vector<int> offsets) {
+		FlatBoundaryMatrix flatBoundaryMatrix(Lattice L) {
 			// Construct the full flat boundary matrix.
 			FlatBoundaryMatrix flat;
+			vector<int> offsets = MakeOffsets(L);
 			int offset;
 
 			for (int d=0; d < L.size(); d++) {
@@ -405,121 +443,55 @@ namespace ATEAMS {
 			Full.compress();
 			return Full;
 		}
-
-
-		vector<int> getCellCounts(Lattice& L) {
-			vector<int> counts;
-			for (int d=0; d < L.size(); d++) counts.push_back(L[d].size());
-
-			return counts;
-		}
-
-		vector<int> makeOffsets(Lattice& L) {
-			vector<int> Cells = getCellCounts(L);
-			vector<int> offsets(Cells.size());
-			std::partial_sum(Cells.begin(), Cells.end(), offsets.begin());
-
-			return offsets;
-		}
-
-		vector<vector<int>> makeBreaks(Lattice& L) {
-			// Get cell counts and breaks.
-			vector<int> Cells = getCellCounts(L);
-			vector<vector<int>> breaks(Cells.size());
-			int last = 0;
-
-			for (int d=0; d < Cells.size(); d++) {
-				vector<int> broken(2);
-				broken[0] = last;
-				broken[1] = broken[0] + Cells[d];
-				breaks[d] = broken;
-
-				last = broken[1];
-			}
-
-			return breaks;
-		}
-
-
 		/** @endcond */
 
-
 		template <typename RingLike>
-		int Cubical<RingLike>::size() {
-			return this->_size;
-		}
+		BoundaryData<RingLike> PrepareBoundary(Lattice L, Ring* R) {
+			BoundaryData<RingLike> Boundary;
+			Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, R);
+			Boundary.Flat = flatBoundaryMatrix(L);
+			Boundary.Full = sparseFullBoundaryMatrix<RingLike>(Boundary.Flat, R);
 
-
-		template <typename RingLike>
-		void Cubical<RingLike>::constructFlatBoundaryMatrix(Lattice L) {
-			this->Boundary.Flat = flatBoundaryMatrix(L, this->Offsets);
-		}
-
-		template <typename RingLike>
-		void Cubical<RingLike>::constructFullBoundaryMatrix() {
-			this->Boundary.Full = sparseFullBoundaryMatrix<RingLike>(this->Boundary.Flat, this->coefficients);
-			this->Coboundary.Full = this->Boundary.Full.transpose();
+			return Boundary;
 		}
 
 		template <typename RingLike>
-		void Cubical<RingLike>::constructBoundaryMatrices() {
-			// // Create a Hamming cube of the appropriate dimension.
-			// HammingCube cube = hamming(this->corners.size());
-			// HammingCubeBoundary cubeBoundary = hammingBoundary(cube);
+		BoundaryData<RingLike> PrepareCoboundary(Lattice L, Ring* R) {
+			BoundaryData<RingLike> Coboundary;
+			SparseMatrices<RingLike> Matrices = sparseBoundaryMatrices<RingLike>(L, R);
+			Coboundary.Matrices = SparseMatrices<RingLike>(Matrices.size());
 
-			// // Compute the proto-boundary (which includes a vertex map), and get the
-			// // flat boundary matrices for each dimension.
-			// vector<indexer> protoBoundary = protoCubicalLattice(corners, cube, cubeBoundary, this->periodic);
-			// Lattice L = cubicalLattice(protoBoundary);
+			for (int d=0; d < Matrices.size(); d++) {
+				Coboundary.Matrices[d] = Matrices[d].transpose();
+				Coboundary.Matrices[d].compress();
+			}
 
-			// // Get cell counts and breaks.
-			// this->Cells = getCellCounts(L);
-			// this->_size = std::accumulate(this->Cells.begin(), this->Cells.end(), 0);
-			// this->Breaks = makeBreaks(L);
-			// this->Offsets = makeOffsets(L);
+			FlatBoundaryMatrix Flat = flatBoundaryMatrix(L);
+			SparseMatrix<RingLike> Full = sparseFullBoundaryMatrix<RingLike>(Flat, R).transpose();
 
-			// // Get the sparse (co)boundary matrices.
-			// this->Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, this->coefficients);
-			// this->Coboundary.Matrices = SparseMatrices<RingLike>(this->Boundary.Matrices.size());
+			Coboundary.Full = Full;
 
-			// for (int d=0; d < this->Boundary.Matrices.size(); d++) {
-			// 	this->Coboundary.Matrices[d] = this->Boundary.Matrices[d].transpose();
-			// 	this->Coboundary.Matrices[d].compress();
-			// }
-
-			// this->constructFlatBoundaryMatrix(L);
-			// this->constructFullBoundaryMatrix();
+			return Coboundary;
 		}
 
 		template <typename RingLike>
-		Cubical<RingLike>::Cubical(
+		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
 			Lattice L,
 			bool periodic
 		) : Complex<RingLike>(
 			R,
 			periodic,
-			getCellCounts(L),
-			makeBreaks(L)
-		) {
-			this->_size = std::accumulate(this->Cells.begin(), this->Cells.end(), 0);
-			this->Offsets = makeOffsets(L);
-
-			// Get the sparse (co)boundary matrices.
-			this->Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, this->coefficients);
-			this->Coboundary.Matrices = SparseMatrices<RingLike>(this->Boundary.Matrices.size());
-
-			for (int d=0; d < this->Boundary.Matrices.size(); d++) {
-				this->Coboundary.Matrices[d] = this->Boundary.Matrices[d].transpose();
-				this->Coboundary.Matrices[d].compress();
-			}
-
-			this->constructFlatBoundaryMatrix(L);
-			this->constructFullBoundaryMatrix();
-		}
+			MakeCellCounts(L),
+			MakeBreaks(L),
+			MakeOffsets(L),
+			MakeSize(L),
+			PrepareBoundary<RingLike>(L, R),
+			PrepareCoboundary<RingLike>(L, R)
+		) { };
 
 		template <typename RingLike>
-		Cubical<RingLike>::Cubical(
+		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
 			vector<int> corners,
 			bool periodic
@@ -530,7 +502,7 @@ namespace ATEAMS {
 		) { };
 
 		template <typename RingLike>
-		Cubical<RingLike>::Cubical(
+		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
 			vector<int> corners
 		) : Cubical<RingLike>(R, corners, true) { };
