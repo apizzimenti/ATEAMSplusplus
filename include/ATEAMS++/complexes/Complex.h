@@ -82,17 +82,22 @@ namespace ATEAMS::complexes {
 	template <typename RingLike>
 	class Complex {
 		public:
-			Ring* coefficients;
+			const Ring* coefficients;
 
 			BoundaryData<RingLike> Boundary;
 			BoundaryData<RingLike> Coboundary;
 			
-			std::vector<int> Cells;
+			const std::vector<int> Cells;
 			std::vector<std::vector<int>> Breaks;
 			std::vector<int> Offsets;
 
 			int _size;
 			bool periodic;
+			Complex(
+				Ring* R,
+				bool periodic,
+				std::vector<int> Cells
+			) : coefficients(R), periodic(periodic), Cells(Cells) { };
 
 			/** Constructor. */
 			Complex(
@@ -125,7 +130,7 @@ namespace ATEAMS::complexes {
 			 * @brief Constructs boundary matrices.
 			 * @param R (Pointer to a) coefficient ring, like @ref Zp or @ref Q.
 			 */
-			constexpr virtual void constructBoundaryMatrices() = 0;
+			virtual void constructBoundaryMatrices() = 0;
 
 			/**
 			 * @brief Constructs flat boundary matrix.

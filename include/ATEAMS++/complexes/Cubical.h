@@ -41,6 +41,12 @@ namespace ATEAMS {
 				std::string name = "cubical";
 				std::vector<int> corners;
 
+				Cubical(
+					Ring*R,
+					Lattice L,
+					bool periodic
+				);
+
 				/**
 				 * @brief Constructor. See @ref ATEAMS::complexes::Cubical::corners.
 				 * 
@@ -64,7 +70,7 @@ namespace ATEAMS {
 					std::vector<int> corners
 				);
 
-				constexpr void constructBoundaryMatrices() override;
+				void constructBoundaryMatrices() override;
 				void constructFlatBoundaryMatrix(Lattice L) override;
 				void constructFullBoundaryMatrix() override;
 				
