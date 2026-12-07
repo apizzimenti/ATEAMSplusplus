@@ -200,9 +200,6 @@ namespace ATEAMS {
 			this->complex = complex;
 			this->temperatureFunction = temperatureFunction;
 
-			// Determine the field and build the boundary matrices for the Complex.
-			this->complex->constructBoundaryMatrices(this->coefficients);
-
 			// Default set of indices to compare against.
 			std::vector<int> reference(this->complex->Cells[this->dimension]);
 			std::iota(reference.begin(), reference.end(), 0);

@@ -139,10 +139,6 @@ namespace ATEAMS::models {
 		this->complex = complex;
 		this->p = p;
 
-		// From those boundary matrices, construct the "full" (i.e. up to dimension d+1)
-		// PHAT boundary matrix.
-		this->complex->constructFlatBoundaryMatrix();
-
 		// Resuable containers for filtrations, probabilities, included/excluded vectors.
 		this->filtration = vector<int>(this->complex->Offsets[this->dimension+1]);
 		this->probabilities = vector<double>(this->complex->Cells[dimension]);

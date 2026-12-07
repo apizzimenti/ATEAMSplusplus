@@ -47,7 +47,11 @@ namespace ATEAMS {
 				 * @param corners Corners of the lattice.
 				 * @param periodic Are we imposing periodic boundary conditions?
 				 */
-				Cubical(std::vector<int> corners, bool periodic);
+				Cubical(
+					Ring* R,
+					std::vector<int> corners,
+					bool periodic
+				);
 
 				/**
 				 * @brief Constructor. See @ref ATEAMS::complexes::Cubical::corners.
@@ -55,24 +59,17 @@ namespace ATEAMS {
 				 * 
 				 * @param corners Corners of the lattice.
 				 */
-				Cubical(std::vector<int> corners);
+				Cubical(
+					Ring* R,
+					std::vector<int> corners
+				);
 
-				void constructBoundaryMatrices(Ring* R) override;
-				void constructFlatBoundaryMatrix() override;
-				void constructFullBoundaryMatrix(Ring* R) override;
+				constexpr void constructBoundaryMatrices() override;
+				void constructFlatBoundaryMatrix(Lattice L) override;
+				void constructFullBoundaryMatrix() override;
 				
 				int size() override;
 		};
-
-		/** @cond */
-		typedef uint16_t bitstring;
-		typedef std::vector<std::vector<std::vector<bitstring>>> HammingCube;
-
-		typedef std::vector<std::vector<std::vector<int>>> HammingCubeBoundary;
-		typedef HammingCubeBoundary Lattice;
-		
-		typedef std::map<std::vector<int>,int> indexer;
-		/** @endcond */
 	}
 }
 

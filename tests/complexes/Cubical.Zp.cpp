@@ -58,10 +58,7 @@ int main() {
 		vector<int> corners(dimension, 3);
 		Zp QQ(3);
 
-		complexes::Cubical<Zp> CUBICAL(corners);
-		CUBICAL.constructBoundaryMatrices(&QQ);
-		CUBICAL.constructFlatBoundaryMatrix();
-		CUBICAL.constructFullBoundaryMatrix(&QQ);
+		complexes::Cubical<Zp> CUBICAL(&QQ, corners);
 
 		resources.arithmetize(&QQ);
 		resources.parallel->build(CUBICAL.size(), CUBICAL.Cells.size());

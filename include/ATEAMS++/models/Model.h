@@ -45,7 +45,6 @@ namespace ATEAMS::models {
 			Model(
 				Ring* R,
 				int dimension
-
 			) : coefficients(R), dimension(dimension) { };
 
 			/**

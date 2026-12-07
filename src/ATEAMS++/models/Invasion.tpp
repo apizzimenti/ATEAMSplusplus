@@ -89,18 +89,12 @@ namespace ATEAMS::models {
 		this->complex = complex;
 		this->stoppingFunction = stoppingFunction;
 
-		// Determine the field and build the boundary matrices for the Complex.
-		this->complex->constructBoundaryMatrices(this->coefficients);
-
 		// If the characteristic of the field is greater than 2 (i.e. we're
 		// spoofing the rationals or are not in Z/2Z)...
-		if (this->coefficients->characteristic > 2) {
-			this->intuniform = std::uniform_int_distribution<int>(0, this->coefficients->characteristic-1);
-			this->complex->constructFullBoundaryMatrix(this->coefficients);
-		} else {
-			this->intuniform = std::uniform_int_distribution<int>(0, 1);
-			this->complex->constructFlatBoundaryMatrix();
-		}
+		this->intuniform = std::uniform_int_distribution<int>(
+			0,
+			this->coefficients->characteristic > 0 ? this->coefficients->characteristic-1 : 1
+		);
 
 		// Initialize the indices so we don't have to re-create them over and over.
 		std::vector<int> include(this->complex->Cells[this->dimension]);

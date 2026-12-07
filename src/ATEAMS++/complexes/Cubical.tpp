@@ -220,7 +220,12 @@ namespace ATEAMS {
 		 * Creates a vector of indexers --- std::maps that take vectors to indices --- to
 		 * construct the full boundary matrix.
 		 */
-		vector<indexer> protoCubicalLattice(vector<int> corners, HammingCube Cube, HammingCubeBoundary Boundary, bool periodic) {
+		vector<indexer> protoCubicalLattice(
+			vector<int> corners,
+			HammingCube Cube,
+			HammingCubeBoundary Boundary,
+			bool periodic
+		) {
 			vector<indexer> proto(corners.size()+1);
 
 			// Get the "axes" of the space.
@@ -434,28 +439,18 @@ namespace ATEAMS {
 
 
 		template <typename RingLike>
-		void Cubical<RingLike>::constructFlatBoundaryMatrix() {
-			// Create a Hamming cube of the appropriate dimension.
-			HammingCube cube = hamming(this->corners.size());
-			HammingCubeBoundary cubeBoundary = hammingBoundary(cube);
-
-			// Compute the proto-boundary (which includes a vertex map), and get the
-			// flat boundary matrices for each dimension.
-			vector<indexer> protoBoundary = protoCubicalLattice(corners, cube, cubeBoundary, this->periodic);
-			Lattice L = cubicalLattice(protoBoundary);
-
-			// Get cell counts and breaks.
-			this->Cells = getCellCounts(L);
-			this->_size = std::accumulate(this->Cells.begin(), this->Cells.end(), 0);
-			this->Breaks = makeBreaks(this->Cells);
-			this->Offsets = makeOffsets(this->Cells);
-
+		void Cubical<RingLike>::constructFlatBoundaryMatrix(Lattice L) {
 			this->Boundary.Flat = flatBoundaryMatrix(L, this->Offsets);
 		}
 
+		template <typename RingLike>
+		void Cubical<RingLike>::constructFullBoundaryMatrix() {
+			this->Boundary.Full = sparseFullBoundaryMatrix<RingLike>(this->Boundary.Flat, this->coefficients);
+			this->Coboundary.Full = this->Boundary.Full.transpose();
+		}
 
 		template <typename RingLike>
-		void Cubical<RingLike>::constructBoundaryMatrices(Ring* R) {
+		constexpr void Cubical<RingLike>::constructBoundaryMatrices() {
 			// Create a Hamming cube of the appropriate dimension.
 			HammingCube cube = hamming(this->corners.size());
 			HammingCubeBoundary cubeBoundary = hammingBoundary(cube);
@@ -472,50 +467,32 @@ namespace ATEAMS {
 			this->Offsets = makeOffsets(this->Cells);
 
 			// Get the sparse (co)boundary matrices.
-			this->Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, R);
+			this->Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, this->coefficients);
 			this->Coboundary.Matrices = SparseMatrices<RingLike>(this->Boundary.Matrices.size());
 
 			for (int d=0; d < this->Boundary.Matrices.size(); d++) {
 				this->Coboundary.Matrices[d] = this->Boundary.Matrices[d].transpose();
 				this->Coboundary.Matrices[d].compress();
 			}
-		}
 
-
-		template <typename RingLike>
-		void Cubical<RingLike>::constructFullBoundaryMatrix(Ring* R) {
-			// Create a Hamming cube of the appropriate dimension.
-			HammingCube cube = hamming(this->corners.size());
-			HammingCubeBoundary cubeBoundary = hammingBoundary(cube);
-
-			// Compute the proto-boundary (which includes a vertex map), and get the
-			// flat boundary matrices for each dimension.
-			vector<indexer> protoBoundary = protoCubicalLattice(corners, cube, cubeBoundary, this->periodic);
-			Lattice L = cubicalLattice(protoBoundary);
-			
-			// Get cell counts and breaks.
-			this->Cells = getCellCounts(L);
-			this->_size = std::accumulate(this->Cells.begin(), this->Cells.end(), 0);
-			this->Breaks = makeBreaks(this->Cells);
-			this->Offsets = makeOffsets(this->Cells);
-
-			FlatBoundaryMatrix flat = flatBoundaryMatrix(L, this->Offsets);
-			this->Boundary.Full = sparseFullBoundaryMatrix<RingLike>(flat, R);
-			this->Coboundary.Full = this->Boundary.Full.transpose();
-		}
-
-
-		template <typename RingLike>
-		Cubical<RingLike>::Cubical(vector<int> corners, bool periodic) {
-			this->corners = corners;
-			this->periodic = periodic;
+			this->constructFlatBoundaryMatrix(L);
+			this->constructFullBoundaryMatrix();
 		}
 
 		template <typename RingLike>
-		Cubical<RingLike>::Cubical(vector<int> corners) {
-			this->corners = corners;
-			this->periodic = true;
-		}
+		Cubical<RingLike>::Cubical(
+			Ring* R,
+			vector<int> corners,
+			bool periodic
+		) : Complex<RingLike>(R, periodic), corners(corners) {
+			this->constructBoundaryMatrices();
+		};
+
+		template <typename RingLike>
+		Cubical<RingLike>::Cubical(
+			Ring* R,
+			vector<int> corners
+		) : Cubical<RingLike>(R, corners, true) { };
 	}
 }
 

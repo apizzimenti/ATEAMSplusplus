@@ -5,12 +5,12 @@
 
 # Base compilation and linking options.
 list(APPEND BASE_COMPILE_OPTIONS
-	-Ofast
 	-march=native
 	-flto
 	-funroll-loops
 	-fprefetch-loop-arrays
 	-fno-rtti
+	-pthread
 )
 
 if(LOG_MISSED_OPT)
@@ -49,7 +49,7 @@ if(NOT DEBUGGER)
 
 
 	if(PROFILE)
-		list(APPEND BASE_COMPILE_OPTIONS -ggdb3)
+		list(APPEND BASE_COMPILE_OPTIONS -g -mno-omit-leaf-frame-pointer -O2 -fno-omit-frame-pointer)
 
 		set(PROFILE_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
 		set(PROFILE_LINK_OPTIONS "${BASE_COMPILE_OPTIONS}")

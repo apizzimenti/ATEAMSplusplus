@@ -9,6 +9,14 @@
 
 
 namespace ATEAMS::complexes {
+	/** @cond */
+	typedef uint16_t bitstring;
+	typedef std::vector<std::vector<std::vector<bitstring>>> HammingCube;
+	typedef std::vector<std::vector<std::vector<int>>> HammingCubeBoundary;
+	typedef HammingCubeBoundary Lattice;
+	typedef std::map<std::vector<int>,int> indexer;
+	/** @endcond */
+
 	/**
 	 * @struct BoundaryData
 	 * @brief Encodes a complex by its boundary matrices.
@@ -74,6 +82,8 @@ namespace ATEAMS::complexes {
 	template <typename RingLike>
 	class Complex {
 		public:
+			Ring* coefficients;
+
 			BoundaryData<RingLike> Boundary;
 			BoundaryData<RingLike> Coboundary;
 			
@@ -83,6 +93,16 @@ namespace ATEAMS::complexes {
 
 			int _size;
 			bool periodic;
+
+			/** Constructor. */
+			Complex(
+				Ring* R,
+				bool periodic
+			) : coefficients(R), periodic(periodic) { };
+
+			Complex(
+				Ring* R
+			) : coefficients(R), periodic(true) { };
 
 			/**
 			 * @brief Exposed coefficient ring type. See @ref Ring.
@@ -105,18 +125,19 @@ namespace ATEAMS::complexes {
 			 * @brief Constructs boundary matrices.
 			 * @param R (Pointer to a) coefficient ring, like @ref Zp or @ref Q.
 			 */
-			virtual void constructBoundaryMatrices(Ring* R) = 0;
+			constexpr virtual void constructBoundaryMatrices() = 0;
 
 			/**
 			 * @brief Constructs flat boundary matrix.
+			 * @param L Lattice.
 			 */
-			virtual void constructFlatBoundaryMatrix() = 0;
+			virtual void constructFlatBoundaryMatrix(Lattice L) = 0;
 
 			/**
 			 * @brief Constructs a full boundary matrix (in SparseRREF format).
 			 * @param R (Pointer to a) coefficient ring, like @ref Zp or @ref Q.
 			 */
-			virtual void constructFullBoundaryMatrix(Ring* R) = 0;
+			virtual void constructFullBoundaryMatrix() = 0;
 
 			/** @brief Total number of cells. */
 			virtual int size() = 0;

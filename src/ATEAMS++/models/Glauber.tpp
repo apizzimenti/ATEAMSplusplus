@@ -131,9 +131,6 @@ namespace ATEAMS::models {
 		this->temperatureFunction = temperatureFunction;
 		this->complex = complex;
 
-		// Determine the field and build the boundary matrices for the Complex.
-		this->complex->constructBoundaryMatrices(this->coefficients);
-
 		// Initialize a random number generator.
 		std::random_device rd;
 		this->RNG = std::mt19937(rd());
