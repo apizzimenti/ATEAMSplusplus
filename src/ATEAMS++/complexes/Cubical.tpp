@@ -499,10 +499,10 @@ namespace ATEAMS {
 		) : Complex<RingLike>(
 			R,
 			periodic,
-			getCellCounts(L)
+			getCellCounts(L),
+			makeBreaks(L)
 		) {
 			this->_size = std::accumulate(this->Cells.begin(), this->Cells.end(), 0);
-			this->Breaks = makeBreaks(L);
 			this->Offsets = makeOffsets(L);
 
 			// Get the sparse (co)boundary matrices.

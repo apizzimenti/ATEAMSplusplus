@@ -52,7 +52,7 @@ namespace ATEAMS::topology::persistence {
 	template <typename RingLike>
 	inline void reduceBlock(
 		SparseMatrix<RingLike>& Full,
-		std::vector<int>& endpoints,
+		const std::vector<int>& endpoints,
 		std::vector<int>& lookup,
 		int dim,
 		Ring *R,

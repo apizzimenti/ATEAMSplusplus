@@ -88,18 +88,29 @@ namespace ATEAMS::complexes {
 			BoundaryData<RingLike> Coboundary;
 			
 			const std::vector<int> Cells;
-			std::vector<std::vector<int>> Breaks;
+			const std::vector<std::vector<int>> Breaks;
 			std::vector<int> Offsets;
 
 			int _size;
 			bool periodic;
+
+			Complex(
+				Ring* R,
+				bool periodic,
+				std::vector<int> Cells,
+				std::vector<std::vector<int>> Breaks
+			) : coefficients(R),
+				periodic(periodic),
+				Cells(Cells),
+				Breaks(Breaks)
+			{ };
+
 			Complex(
 				Ring* R,
 				bool periodic,
 				std::vector<int> Cells
 			) : coefficients(R), periodic(periodic), Cells(Cells) { };
 
-			/** Constructor. */
 			Complex(
 				Ring* R,
 				bool periodic

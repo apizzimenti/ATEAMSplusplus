@@ -357,12 +357,12 @@ inline int persistenceDispatcher(
 	
 	for (auto [dimension, rank] : HOMOLOGICALRANK) {
 		// Construct a Complex.
-		ATEAMS::complexes::Cubical<RingLike> complex(std::vector<int>(dimension, 3));
+		ATEAMS::complexes::Cubical<RingLike> complex(&R, std::vector<int>(dimension, 3));
 
 		// Construct boundary matrices.
-		complex.constructBoundaryMatrices(&R);
-		complex.constructFlatBoundaryMatrix();
-		complex.constructFullBoundaryMatrix(&R);
+		// complex.constructBoundaryMatrices(&R);
+		// complex.constructFlatBoundaryMatrix();
+		// complex.constructFullBoundaryMatrix(&R);
 		
 		// Make sure we've set the parallel computing resources correctly.
 		resources.parallel->enabled = true;
