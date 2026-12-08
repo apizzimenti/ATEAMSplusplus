@@ -34,11 +34,18 @@ namespace ATEAMS::topology::persistence {
 
 		// TODO optimize, this takes way too long
 
-		if (resources.parallel->remapping.size() != filtration.size()) {
-			resources.parallel->remapping = vector<int>(filtration.size(), 0);
+		#if defined(ATEAMSCONFIG)
+			const int 	d = StochDimension,
+						N = OffsetsByDimension[d+1];
+		#else
+			const int	N = filtration.size();
+		#endif
+
+		if (resources.parallel->remapping.size() != N) {
+			resources.parallel->remapping = vector<int>(N, 0);
 		}
 
-		for (int t=0; t < filtration.size(); t++) resources.parallel->remapping[filtration[t]] = t;
+		for (int t=0; t < N; t++) resources.parallel->remapping[filtration[t]] = t;
 
 		PHATBoundaryMatrix boundary;
 		PHATColumn column;
@@ -50,7 +57,7 @@ namespace ATEAMS::topology::persistence {
 
 		// this also takes an insane amount of time; no need to go all the way
 		// up.
-		for (int t=0; t < filtration.size(); t++) {
+		for (int t=0; t < N; t++) {
 			ground = complex->Boundary.Flat[filtration[t]];
 
 			for (int j=0; j < ground.size(); j++) {
@@ -93,7 +100,7 @@ namespace ATEAMS::topology::persistence {
 
 		vector<int> essential;
 
-		for (int t=0; t < filtration.size(); t++) {
+		for (int t=0; t < N; t++) {
 			if (!resources.parallel->phat.all.contains(filtration[t])) essential.push_back(filtration[t]);
 		}
 

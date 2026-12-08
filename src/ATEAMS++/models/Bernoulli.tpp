@@ -43,7 +43,6 @@ namespace ATEAMS::models {
 						start = BreaksByDimension[d][0],
 						stop = BreaksByDimension[d][1],
 						offset = d > 0 ? OffsetsByDimension[d-1] : 0;
-
 			#ifndef NDEBUG
 				#pragma message("Bernoulli using pre-defined loop constants.")
 			#endif
@@ -90,10 +89,10 @@ namespace ATEAMS::models {
 				std::shuffle(include.begin(), include.begin()+included, this->RNG);
 			}
 
-			#pragma omp for simd schedule(static) nowait
+			#pragma omp for schedule(static) nowait
 			for (int j=0; j < included; j++) this->filtration[j+offset] = include[j]+offset;
 
-			#pragma omp for simd schedule(static)
+			#pragma omp for schedule(static)
 			for (int j=0; j < excluded; j++) this->filtration[j+offset+included] = exclude[j]+offset;
 
 		}
