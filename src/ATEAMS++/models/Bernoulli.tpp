@@ -76,7 +76,7 @@ namespace ATEAMS::models {
 		}
 		
 		// Fill in all the indices for cells of dimension not equal to d.
-		#pragma omp parallel if(N > resources.parallel->threshold)
+		#pragma omp parallel
 		{
 			#pragma omp for simd schedule(static) nowait
 			for (int j=0; j < stop; j++) this->filtration[j] = j;
