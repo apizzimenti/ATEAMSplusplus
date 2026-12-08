@@ -30,14 +30,14 @@ list(APPEND TOPOLOGY.TESTING
 
 list(APPEND MODELS.TESTING
 	"Bernoulli"
-	# "InvadedCluster"
-	# "Invasion"
-	# "Glauber"
-	# "SwendsenWang"
+	"InvadedCluster"
+	"Invasion"
+	"Glauber"
+	"SwendsenWang"
 )
 
 list(APPEND CONFIG.TESTING
-	"SwendsenWang"
+	# "SwendsenWang"
 	# "Bernoulli"
 )
 

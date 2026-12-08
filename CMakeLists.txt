@@ -26,7 +26,7 @@ set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
 
 set(NOEXCEPT TRUE)
-set(DEBUG FALSE)				# If TRUE, does *not* specify the `NDEBUG` macro.
+set(DEBUG TRUE)				# If TRUE, does *not* specify the `NDEBUG` macro.
 set(DEBUGGER FALSE)			# Builds code for use with a debugger (e.g. ggdb).
 
 set(LOG_MISSED_OPT TRUE)	# If TRUE, logs all (missed) optimizations to `logs/`.
@@ -107,11 +107,11 @@ install(
 ################################################################################
 ## TESTING  ####################################################################
 ################################################################################
-set(TEST_MODELS FALSE)
-set(TEST_COMPLEXES FALSE)
-set(TEST_ARITHMETIC FALSE)
-set(TEST_TOPOLOGY FALSE)
-set(TEST_STATISTICS FALSE)
+set(TEST_MODELS TRUE)
+set(TEST_COMPLEXES TRUE)
+set(TEST_ARITHMETIC TRUE)
+set(TEST_TOPOLOGY TRUE)
+set(TEST_STATISTICS TRUE)
 set(TEST_CONFIG TRUE)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
@@ -120,6 +120,8 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 ################################################################################
 ## PROFILING  ##################################################################
 ################################################################################
+set(PROFILE_CONFIG FALSE)
+set(PROFILE_SAMPLES FALSE)
 set(PROFILE_MODELS TRUE)
 set(PROFILE_ARITHMETIC FALSE)
 set(PROFILE_TOPOLOGY FALSE)
@@ -129,6 +131,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/profiling.cmake)
 ################################################################################
 ## TIMING ######################################################################
 ################################################################################
+set(TIMING_SAMPLES FALSE)
 set(TIMING_MODELS FALSE)
 set(TIMING_ARITHMETIC FALSE)
 set(TIMING_TOPOLOGY TRUE)
@@ -136,7 +139,7 @@ set(TIMING_TOPOLOGY TRUE)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/timing.cmake)
 
 
-if (PROFILE OR TIMING)
+if (PROFILE_SAMPLES OR TIMING_SAMPLES)
 	add_executable(performance.samples performance/performance.samples.cpp)
 	target_link_libraries(performance.samples PUBLIC ATEAMS++)
 endif()
