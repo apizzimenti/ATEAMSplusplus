@@ -35,7 +35,7 @@ namespace ATEAMS::arithmetic {
 		
 		// For each element of the kernel, sample a uniform random element of
 		// the coefficient ring.
-		#pragma omp parallel for simd firstprivate(intuniform) schedule(static) if(resources.parallel->enabled && RNGs.size() > 1 && K.ncol > resources.parallel->threshold)
+		#pragma omp parallel for firstprivate(intuniform) schedule(static) if(resources.parallel->enabled && RNGs.size() > 1 && K.ncol > resources.parallel->threshold)
 		for (int i=0; i < K.ncol; i++) {
 			rcoeffs(i) = i;
 			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);

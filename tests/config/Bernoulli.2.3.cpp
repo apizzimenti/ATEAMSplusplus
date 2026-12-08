@@ -1,0 +1,53 @@
+
+#include "config.2.3.h"
+#include "tests.h"
+
+#include <ATEAMS++/ATEAMS++.h>
+
+using namespace ATEAMS;
+using namespace std;
+
+using Model = models::Bernoulli;
+using Parameters = models::ModelParameters;
+
+using Structure = complexes::Cubical<Model::RingType>;
+using State = models::Bernoulli::State;
+using Chain = statistics::Chain<models::Bernoulli>;
+
+int main(int argc, char *argv[]) {
+	int FIELD = stoi(argv[1]);
+	int RESULT = PASS;
+	int DIMENSION = 2;
+
+	vector<int> corners(DIMENSION, 3);
+	Structure COMPLEX(corners);
+
+	Parameters PARAMETERS;
+	PARAMETERS.p = 0.5;
+	PARAMETERS.dimension = DIMENSION/2;
+
+	Model MODEL(&COMPLEX, PARAMETERS);
+	Chain CHAIN(&MODEL, ITERATIONS);
+
+	vector<int> RANKS;
+	int low = 0, high = COMPLEX.Cells[PARAMETERS.dimension];
+
+	for (State STATE : CHAIN.simulate()) {
+		// Check that we have an appropriate number of giant cycles.
+		if (STATE.rank > HOMOLOGICALRANK[DIMENSION]) RESULT = FAIL;
+		RANKS.push_back(STATE.rank);
+
+		// Check that all the included values are between 0 and the number
+		// of d-cells.
+		for (auto& t : STATE.includes) {
+			if (!(low <= t && t <= high)) RESULT = FAIL;
+		}
+	}
+
+	// In the even dimensions, check whether all the ranks were the same;
+	// if so, there's something weird going on.
+	if (!DIMENSION%2 && std::equal(RANKS.begin()+1, RANKS.end(), RANKS.begin())) RESULT = FAIL;
+
+	return RESULT;
+}
+

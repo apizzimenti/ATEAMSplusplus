@@ -92,24 +92,70 @@ namespace ATEAMS::complexes {
 			using RingType = RingLike;
 
 			/**
-			 * @brief Writes boundary matrices to file.
+			 * @brief Writes important complex data (for preprocessing loops) to
+			 * 	file, `#define`ing each fact as a macro.
 			 * @param filename Destination.
 			 */
-			void toFile(const std::string& filename) {
+			void toFile(
+				const std::string& filename,
+				const int& topdimension,
+				const int& stochdimension
+			) {
 				std::ofstream config(filename);
 
 				if (config.is_open()) {
-					// Write the dimension.
-					config << std::format("DIM:\t\t{}\n", this->Breaks.size()-1);
+					// Write dimensionality facts.
+					config << "#pragma once\n";
+					config << "#include <array>\n\n";
+					config << "#define ATEAMSCONFIG\n\n";
+					config << "// Declare the top dimension and stochastic dimension of the Complex.\n";
+					config << std::format("#define TopDimension {}\n", topdimension);
+					config << std::format("#define StochDimension {}\n\n", stochdimension);
 
-					// Write the number of cells per dimension.
-					config << "CELLS:\n";
+					// Write facts about the number of cells.
+					config << "// Declare the total number of cells in the Complex.\n";
+					config << std::format("#define TotalCells {}\n", this->size());
 
-					for (int d=0; d < this->Cells.size(); d++) {
-						config << std::format("\t\t{}:\t{}\n", d, this->Cells[d]);
-					}
+					// Write the number of cells in each dimension.
+					std::string cells;
+					int N = this->Cells.size();
 
-					config << std::format("\t\t\t{}", this->size());
+					for (int d=0; d < N-1; d++) cells += std::format("{}, ", this->Cells[d]);
+					cells += std::format("{}", this->Cells[N-1]);
+					cells = std::format(
+						"inline constexpr std::array<int,{}> CellsByDimension = {{ {} }};\n",
+						N,
+						cells
+					);
+
+					config << cells;
+
+					// Write the breaks.
+					std::string breaks;
+
+					for (int d=0; d < N-1; d++) breaks += std::format("{{ {}, {} }}, ", this->Breaks[d][0], this->Breaks[d][1]);
+					breaks += std::format("{{ {}, {} }} ", this->Breaks[N-1][0], this->Breaks[N-1][1]);
+					breaks = std::format(
+						"inline constexpr std::array<std::array<int,2>,{}> BreaksByDimension = {{{{ {} }}}};\n",
+						N,
+						breaks
+					);
+
+					config << breaks;
+
+					// Write the offsets.
+					std::string offsets;
+
+					for (int d=0; d < N-1; d++) offsets += std::format("{}, ", this->Offsets[d]);
+					offsets += std::format("{}", this->Offsets[N-1]);
+					offsets = std::format(
+						"inline constexpr std::array<int,{}> OffsetsByDimension = {{ {} }};\n",
+						N,
+						offsets
+					);
+
+					config << offsets;
+
 				}
 
 				config.close();

@@ -39,9 +39,24 @@ namespace ATEAMS {
 				assert((0 <= p) && (p <= 1));
 			#endif
 
-			int d = this->dimension,
-				N = this->complex->Cells[d],
-				satisfied;
+			// FIXME: these can be defined ahead-of-time.
+			#if defined(ATEAMSCONFIG)
+				const int 	d = StochDimension,
+							N = CellsByDimension[d];
+
+				#ifndef NDEBUG
+					#pragma message("SwendsenWang using pre-defined loop constants.")
+				#endif
+			#else
+				const int 	d = this->dimension,
+							N = this->complex->Cells[d];
+
+				#ifndef NDEBUG
+					#pragma message("SwendsenWang using runtime loop constants; consider pre-defining these constants to improve performance.")
+				#endif
+			#endif
+
+			int satisfied;
 
 			// Perform independent Bernoulli trials over each (d-1)-cell to decide whether
 			// it gets included in the computation. We do this in steps: given a

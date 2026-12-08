@@ -75,7 +75,11 @@ int main() {
 		}
 
 		// Write config data to file.
-		CUBICAL.toFile(std::format("./tests/complexes/{}.{}.config", dimension, 3));
+		CUBICAL.toFile(
+			std::format("./tests/complexes/{}.{}.config", dimension, 3),
+			dimension,
+			dimension/2
+		);
 	}
 
 	// Now, check that we're getting the persistence correct.
