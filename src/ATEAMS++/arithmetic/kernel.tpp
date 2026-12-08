@@ -172,9 +172,8 @@ namespace ATEAMS::arithmetic {
 		// The cells we *ex*clude are the ones with (nonzero!) entries in
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
-
-		// #pragma omp parallel for simd schedule(static) if(resources.parallel->enabled)
-		#pragma omp simd
+		
+		#pragma omp parallel for schedule(static) if(coefficients.size() > resources.parallel->threshold)
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }

@@ -108,6 +108,7 @@ namespace ATEAMS {
 				this->RNG, this->unituniform, this->probabilities
 			);
 			
+			// TODO: Possible to vectorize this loop/speed things up?
 			for (int i=0; i<N; i++) {
 				if (this->probabilities[i] > p) exclude.push_back(i);
 			}
