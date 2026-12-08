@@ -60,13 +60,11 @@ samples: FORCE
 	screen -dmS profiling.timing.samples ./performance/performance.samples.sh
 
 
-profiling: FORCE
+profile: FORCE
 	rm -f performance/profiling.models.log
-# 	screen -L -Logfile performance/profiling.persistence.log -dmS profiling.persistence.OpenMP.guided ./performance/profiling.persistence.sh
-	screen -L -Logfile performance/profiling.models.log -dmS profiling.models ./performance/profiling.models.sh
+	screen -L -Logfile performance/profiling.models.log -dmS profiling.models ./performance/profiling/models/profiler.sh
 
-
-timing: FORCE
+time: FORCE
 	rm -f performance/timing.persistence.log
 	screen -L -Logfile performance/timing.persistence.log -dmS timing.persistence ./performance/timing.persistence.sh
 

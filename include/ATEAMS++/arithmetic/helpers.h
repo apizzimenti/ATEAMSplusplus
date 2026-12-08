@@ -3,7 +3,7 @@
 #define ATEAMS_ARITHMETIC_HELPERS_H
 
 #include <algorithm>
-#include <tbb/parallel_sort.h>
+#include <execution>
 
 #include "ATEAMS++/arithmetic/resources.h"
 
@@ -19,7 +19,7 @@ namespace ATEAMS::arithmetic::helpers {
 	template <typename T>
 	inline void deduplicate(std::vector<T>& v, int threshold=1e4) {
 		// Sort (in parallel, if the vector's long enough).
-		if (v.size() > threshold) tbb::parallel_sort(v.begin(), v.end());
+		if (v.size() > threshold) std::sort(std::execution::par_unseq, v.begin(), v.end());
 		else std::sort(v.begin(), v.end());
 
 		// Erase duplicates.

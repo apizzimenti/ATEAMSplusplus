@@ -14,6 +14,6 @@ else()
 endif()
 
 set(PKG_CONFIG_LIBS "-lpthread -lflint ${TBB_INCLUDE_DIR} -ltbb ${PKG_CONFIG_MEMALLOC}")
-set(PKG_CONFIG_CFLAGS "-DNDEBUG -std=c++23 ${OPENMP_FLAG} -Ofast -march=native -fno-exceptions -flto -funroll-loops -fprefetch-loop-arrays -fomit-frame-pointer")
+set(PKG_CONFIG_CFLAGS "-DNDEBUG -std=c++23 ${OPENMP_FLAG} -Ofast -march=native -flto -funroll-loops -fprefetch-loop-arrays -fomit-frame-pointer")
 
 configure_file(cmake/ATEAMS++.pc.in ATEAMS++.pc @ONLY)

@@ -21,7 +21,7 @@ endif()
 
 if(NOEXCEPT)
 	list(APPEND BASE_COMPILE_OPTIONS
-		-fno-exceptions
+		# -fno-exceptions
 	)
 endif()
 
