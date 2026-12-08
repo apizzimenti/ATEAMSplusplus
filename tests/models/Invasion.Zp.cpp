@@ -17,11 +17,12 @@ int main(int argc, char *argv[]) {
 	int FIELD = stoi(argv[1]);
 	int RESULT = PASS;
 
+	Model::RingType RR(FIELD);
+
 	for (int dimension : DIMENSIONS) {
 		vector<int> corners(dimension, 3);
-		Structure COMPLEX(corners);
+		Structure CUBICAL(&RR, corners);
 
-		Model::RingType RR(FIELD);
 
 		Parameters PARAMETERS;
 		PARAMETERS.coefficients = &RR;

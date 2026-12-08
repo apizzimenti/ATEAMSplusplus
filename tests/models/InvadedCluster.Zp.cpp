@@ -15,12 +15,11 @@ using Chain = statistics::Chain<Model>;
 int main(int argc, char *argv[]) {
 	int FIELD = stoi(argv[1]);
 	int RESULT = PASS;
+	Model::RingType RR(FIELD);
 
 	for (int dimension : DIMENSIONS) {
 		vector<int> corners(dimension, 3);
-		Structure COMPLEX(corners);
-
-		Model::RingType RR(FIELD);
+		Structure CUBICAL(&RR, corners);
 
 		Parameters PARAMETERS;
 		PARAMETERS.coefficients = &RR;

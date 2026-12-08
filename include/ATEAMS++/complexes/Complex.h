@@ -8,6 +8,7 @@
 #include <string>
 
 
+
 namespace ATEAMS::complexes {
 	/** @cond */
 	typedef uint16_t bitstring;
@@ -15,6 +16,32 @@ namespace ATEAMS::complexes {
 	typedef std::vector<std::vector<std::vector<int>>> HammingCubeBoundary;
 	typedef HammingCubeBoundary Lattice;
 	typedef std::map<std::vector<int>,int> indexer;
+
+	// struct indexer {
+	// 	std::vector<std::vector<int>> points;
+	// 	std::vector<int> indices;
+
+	// 	constexpr int operator[](std::vector<int> point) {
+	// 		auto it = std::find(points.begin(), points.end(), point);
+
+	// 		if (it != points.end()) {
+	// 			int index = std::distance(points.begin(), it);
+	// 			return indices[index];
+	// 		}
+
+	// 		return -1;
+	// 	}
+
+	// 	constexpr void try_emplace(std::vector<int> point, int index) {
+	// 		if (!std::ranges::contains(points, point)) {
+	// 			points.push_back(point);
+	// 			indices.push_back(index);
+	// 		}
+	// 	}
+
+	// 	constexpr int size() { return points.size(); };
+	// };
+
 	/** @endcond */
 
 	/**
@@ -92,10 +119,13 @@ namespace ATEAMS::complexes {
 			const std::vector<int> Offsets;
 
 			const int _size;
+			const int dimension;
+
 			bool periodic;
 
 			constexpr Complex(
 				Ring* R,
+				const int& dimension,
 				bool periodic,
 				std::vector<int> Cells,
 				std::vector<std::vector<int>> Breaks,
@@ -103,7 +133,9 @@ namespace ATEAMS::complexes {
 				int _size,
 				BoundaryData<RingLike> Boundary,
 				BoundaryData<RingLike> Coboundary
-			) : coefficients(R),
+			) : 
+				coefficients(R),
+				dimension(dimension),
 				periodic(periodic),
 				Cells(Cells),
 				Breaks(Breaks),
@@ -115,18 +147,34 @@ namespace ATEAMS::complexes {
 
 			constexpr Complex(
 				Ring* R,
+				const int& dimension,
 				bool periodic,
-				std::vector<int> Cells
-			) : coefficients(R), periodic(periodic), Cells(Cells) { };
+				const std::vector<int>& Cells
+			) : 
+				coefficients(R),
+				dimension(dimension),
+				periodic(periodic),
+				Cells(Cells) 
+			{ };
 
 			constexpr Complex(
 				Ring* R,
+				const int& dimension,
 				bool periodic
-			) : coefficients(R), periodic(periodic) { };
+			) : 
+				coefficients(R),
+				dimension(dimension),
+				periodic(periodic)
+			{ };
 
 			constexpr Complex(
-				Ring* R
-			) : coefficients(R), periodic(true) { };
+				Ring* R,
+				int dimension
+			) : 
+				coefficients(R),
+				dimension(dimension),
+				periodic(true)	
+			{ };
 
 			/**
 			 * @brief Exposed coefficient ring type. See @ref Ring.

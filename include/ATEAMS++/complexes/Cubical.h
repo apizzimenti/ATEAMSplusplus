@@ -8,6 +8,7 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <span>
 
 namespace ATEAMS {
 	namespace complexes {
@@ -44,6 +45,7 @@ namespace ATEAMS {
 				constexpr Cubical(
 					Ring*R,
 					Lattice L,
+					const int& dimension,
 					bool periodic
 				);
 
@@ -55,7 +57,8 @@ namespace ATEAMS {
 				 */
 				constexpr Cubical(
 					Ring* R,
-					std::vector<int> corners,
+					const std::span<const int>& corners,
+					const int& dimension,
 					bool periodic
 				);
 
@@ -67,7 +70,8 @@ namespace ATEAMS {
 				 */
 				constexpr Cubical(
 					Ring* R,
-					std::vector<int> corners
+					const std::span<const int>& corners,
+					const int& dimension
 				);
 		};
 	}

@@ -41,7 +41,8 @@ list(APPEND STATISTICS.TESTING
 
 list(APPEND TYPES
 	# "Q"
-	"Zp"
+	# "Zp"
+	"const"
 )
 
 if (TEST)

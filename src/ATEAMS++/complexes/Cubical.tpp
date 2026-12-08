@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <ranges>
 #include <vector>
+#include <span>
 
 namespace ATEAMS {
 	namespace complexes {
@@ -20,7 +21,7 @@ namespace ATEAMS {
 
 		/** @cond */
 		template <typename T>
-		void _product(vector<vector<T>> sets, vector<vector<T>> &c, vector<T> &active, int depth) {
+		constexpr void _product(vector<vector<T>> sets, vector<vector<T>> &c, vector<T> &active, int depth) {
 			for (int i=0; i<sets[depth].size(); i++) {
 				active[depth] = sets[depth][i];
 				if (depth < sets.size()-1) _product(sets, c, active, depth+1);
@@ -30,7 +31,7 @@ namespace ATEAMS {
 
 
 		template <typename T>
-		vector<vector<T>> product(vector<vector<T>> sets) {
+		constexpr vector<vector<T>> product(vector<vector<T>> sets) {
 			vector<vector<T>> c;
 			vector<T> active(sets.size());
 			_product<T>(sets, c, active, 0);
@@ -40,7 +41,7 @@ namespace ATEAMS {
 
 
 		template <typename T>
-		void _surrounds(vector<T> anchor, vector<vector<T>> &points, vector<T> &active, int depth) {
+		constexpr void _surrounds(vector<T> anchor, vector<vector<T>> &points, vector<T> &active, int depth) {
 			for (int f=0; f<2; f++) {
 				active[depth] = anchor[depth]+f;
 				if (depth < anchor.size()-1) _surrounds(anchor, points, active, depth+1);
@@ -50,7 +51,7 @@ namespace ATEAMS {
 
 
 		template <typename T>
-		vector<vector<T>> surrounds(vector<T> anchor) {
+		constexpr vector<vector<T>> surrounds(vector<T> anchor) {
 			vector<vector<T>> points;
 			vector<T> active(anchor.size());
 			_surrounds(anchor, points, active, 0);
@@ -59,13 +60,13 @@ namespace ATEAMS {
 		}
 
 
-		vector<int> MakeCellCounts(Lattice& L) {
+		constexpr vector<int> MakeCellCounts(const Lattice& L) {
 			vector<int> counts;
 			for (int d=0; d < L.size(); d++) counts.push_back(L[d].size());
 			return counts;
 		}
 
-		vector<int> MakeOffsets(Lattice& L) {
+		constexpr vector<int> MakeOffsets(const Lattice& L) {
 			vector<int> Cells = MakeCellCounts(L);
 			vector<int> offsets(Cells.size());
 			std::partial_sum(Cells.begin(), Cells.end(), offsets.begin());
@@ -73,7 +74,7 @@ namespace ATEAMS {
 			return offsets;
 		}
 
-		vector<vector<int>> MakeBreaks(Lattice& L) {
+		constexpr vector<vector<int>> MakeBreaks(const Lattice& L) {
 			// Get cell counts and breaks.
 			vector<int> Cells = MakeCellCounts(L);
 			vector<vector<int>> breaks(Cells.size());
@@ -91,7 +92,7 @@ namespace ATEAMS {
 			return breaks;
 		}
 
-		int MakeSize(Lattice& L) {
+		constexpr int MakeSize(const Lattice& L) {
 			vector<int> Cells = MakeCellCounts(L);
 			return std::accumulate(Cells.begin(), Cells.end(), 0);
 		}
@@ -100,7 +101,7 @@ namespace ATEAMS {
 		/**
 		 * Creates (the boundary matrices of) a D-dimensional Hamming cube.
 		 */
-		HammingCube hamming(int D) {
+		constexpr HammingCube hamming(int D) {
 			// All cells in the complex.
 			HammingCube complex(D+1);
 
@@ -227,7 +228,7 @@ namespace ATEAMS {
 		/**
 		 * Creates flat boundary matrices for a HammingCube.
 		 */
-		HammingCubeBoundary hammingBoundary(HammingCube cube) {
+		constexpr HammingCubeBoundary hammingBoundary(HammingCube cube) {
 			int D = cube.size();
 			HammingCubeBoundary Boundary(D);
 
@@ -258,21 +259,30 @@ namespace ATEAMS {
 		 * Creates a vector of indexers --- std::maps that take vectors to indices --- to
 		 * construct the full boundary matrix.
 		 */
-		vector<indexer> protoCubicalLattice(
-			vector<int> corners,
+		constexpr vector<indexer> protoCubicalLattice(
+			const span<const int>& corners,
+			const int& dimension,
 			HammingCube Cube,
 			HammingCubeBoundary Boundary,
 			bool periodic
 		) {
-			vector<indexer> proto(corners.size()+1);
+			vector<indexer> proto(dimension+1);
 
 			// Get the "axes" of the space.
 			vector<vector<int>> axes;
-			for (auto l : corners) {
+
+			for (int i=0; i < dimension; i++) {
+				int l = corners[i];
+
 				vector<int> axis(l);
 				iota(begin(axis), end(axis), 0);
 				axes.push_back(axis);
 			}
+			// for (auto l : corners) {
+			// 	vector<int> axis(l);
+			// 	iota(begin(axis), end(axis), 0);
+			// 	axes.push_back(axis);
+			// }
 
 			// Get all the corner points.
 			vector<vector<int>> coordinates = ATEAMS::complexes::product<int>(axes);
@@ -330,7 +340,7 @@ namespace ATEAMS {
 		/**
 		 * From a proto-boundary (a vector of indexers), construct the full boundary.
 		 */
-		Lattice cubicalLattice(vector<indexer> proto) {
+		constexpr Lattice cubicalLattice(vector<indexer> proto) {
 			Lattice cubical(proto.size());
 
 			// Each of the boundaries should be in the proto-boundary, with an
@@ -339,9 +349,13 @@ namespace ATEAMS {
 				int count = proto[d].size();
 				cubical[d] = vector<vector<int>>(count);
 
-				for (auto &[b, i] : proto[d]) {
-					cubical[d][i] = b;
+				for (int i=0; i < proto[d].size(); i++) {
+					cubical[d][proto[d].indices[i]] = proto[d].points[i];
 				}
+
+				// for (auto &[b, i] : proto[d]) {
+				// 	cubical[d][i] = b;
+				// }
 			}
 
 			// Fill in the vertices, since they're otherwise indexed by coordinates.
@@ -352,13 +366,17 @@ namespace ATEAMS {
 			return cubical;
 		}
 
-		Lattice LatticeFactory(vector<int>& corners, bool periodic) {
-			HammingCube cube = hamming(corners.size());
+		constexpr Lattice LatticeFactory(
+			const span<const int>& corners,
+			const int& dimension,
+			bool periodic
+		) {
+			HammingCube cube = hamming(dimension);
 			HammingCubeBoundary cubeBoundary = hammingBoundary(cube);
 
 			// Compute the proto-boundary (which includes a vertex map), and get the
 			// flat boundary matrices for each dimension.
-			vector<indexer> protoBoundary = protoCubicalLattice(corners, cube, cubeBoundary, periodic);
+			vector<indexer> protoBoundary = protoCubicalLattice(corners, dimension, cube, cubeBoundary, periodic);
 			return cubicalLattice(protoBoundary);
 		}
 
@@ -366,7 +384,7 @@ namespace ATEAMS {
 		 * Using the full (flat) boundary matrices, make SparseRREF matrices.
 		 */
 		template <typename RingLike>
-		SparseMatrices<RingLike> sparseBoundaryMatrices(Lattice L, Ring* R) {
+		constexpr SparseMatrices<RingLike> sparseBoundaryMatrices(Lattice L, Ring* R) {
 			SparseMatrices<RingLike> Boundary(L.size());
 			int mod = (int)R->characteristic;
 
@@ -396,7 +414,7 @@ namespace ATEAMS {
 		}
 
 
-		FlatBoundaryMatrix flatBoundaryMatrix(Lattice L) {
+		constexpr FlatBoundaryMatrix flatBoundaryMatrix(Lattice L) {
 			// Construct the full flat boundary matrix.
 			FlatBoundaryMatrix flat;
 			vector<int> offsets = MakeOffsets(L);
@@ -422,7 +440,7 @@ namespace ATEAMS {
 
 
 		template <typename RingLike>
-		SparseMatrix<RingLike> sparseFullBoundaryMatrix(FlatBoundaryMatrix flat, const Ring* R) {
+		constexpr SparseMatrix<RingLike> sparseFullBoundaryMatrix(FlatBoundaryMatrix flat, const Ring* R) {
 			SparseMatrix<RingLike> Full(flat.size(), flat.size());
 			int mod = (int)R->characteristic;
 
@@ -446,7 +464,7 @@ namespace ATEAMS {
 		/** @endcond */
 
 		template <typename RingLike>
-		BoundaryData<RingLike> PrepareBoundary(Lattice L, Ring* R) {
+		constexpr BoundaryData<RingLike> PrepareBoundary(Lattice L, Ring* R) {
 			BoundaryData<RingLike> Boundary;
 			Boundary.Matrices = sparseBoundaryMatrices<RingLike>(L, R);
 			Boundary.Flat = flatBoundaryMatrix(L);
@@ -456,7 +474,7 @@ namespace ATEAMS {
 		}
 
 		template <typename RingLike>
-		BoundaryData<RingLike> PrepareCoboundary(Lattice L, Ring* R) {
+		constexpr BoundaryData<RingLike> PrepareCoboundary(Lattice L, Ring* R) {
 			BoundaryData<RingLike> Coboundary;
 			SparseMatrices<RingLike> Matrices = sparseBoundaryMatrices<RingLike>(L, R);
 			Coboundary.Matrices = SparseMatrices<RingLike>(Matrices.size());
@@ -478,9 +496,11 @@ namespace ATEAMS {
 		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
 			Lattice L,
+			const int& dimension,
 			bool periodic
 		) : Complex<RingLike>(
 			R,
+			dimension,
 			periodic,
 			MakeCellCounts(L),
 			MakeBreaks(L),
@@ -493,19 +513,22 @@ namespace ATEAMS {
 		template <typename RingLike>
 		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
-			vector<int> corners,
+			const span<const int>& corners,
+			const int& dimension,
 			bool periodic
 		) : Cubical<RingLike>(
 			R,
-			LatticeFactory(corners, periodic),
+			LatticeFactory(corners, dimension, periodic),
+			dimension,
 			periodic
 		) { };
 
 		template <typename RingLike>
 		constexpr Cubical<RingLike>::Cubical(
 			Ring* R,
-			vector<int> corners
-		) : Cubical<RingLike>(R, corners, true) { };
+			const span<const int>& corners,
+			const int& dimension
+		) : Cubical<RingLike>(R, corners, dimension, true) { };
 	}
 }
 

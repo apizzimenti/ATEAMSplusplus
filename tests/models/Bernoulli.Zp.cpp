@@ -15,10 +15,11 @@ using Chain = statistics::Chain<models::Bernoulli>;
 int main(int argc, char *argv[]) {
 	int FIELD = stoi(argv[1]);
 	int RESULT = PASS;
+	Z2 RR(FIELD);
 
 	for (int dimension : DIMENSIONS) {
 		vector<int> corners(dimension, 3);
-		Structure COMPLEX(corners);
+		Structure CUBICAL(&RR, corners);
 
 		Parameters PARAMETERS;
 		PARAMETERS.p = 0.5;

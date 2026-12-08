@@ -46,7 +46,7 @@ int main() {
 	// We only need to check these for periodic boundary conditions, since their
 	// correctness implies the correctness of the complex with free boundary
 	// conditions.
-	vector<int> dimensions{2,3,4};
+	const vector<int> dimensions{2,3,4};
 
 	map<int,vector<int>> homologies{
 		{2, {1,2,1}},
@@ -54,11 +54,11 @@ int main() {
 		{4, {1,4,6,4,1}}
 	};
 
-	for (int dimension : dimensions) {
-		vector<int> corners(dimension, 3);
+	for (const int dimension : dimensions) {
+		const vector<int> corners(dimension, 3);
 		Zp QQ(3);
 
-		complexes::Cubical<Zp> CUBICAL(&QQ, corners);
+		complexes::Cubical<Zp> CUBICAL(&QQ, corners, dimension);
 
 		resources.arithmetize(&QQ);
 		resources.parallel->build(CUBICAL.size(), CUBICAL.Cells.size());
