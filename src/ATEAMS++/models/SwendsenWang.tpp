@@ -107,7 +107,7 @@ namespace ATEAMS {
 			resources.random->template fill<std::mt19937,std::uniform_real_distribution<double>,double>(
 				this->RNG, this->unituniform, this->probabilities
 			);
-
+			
 			for (int i=0; i<N; i++) {
 				if (this->probabilities[i] > p) exclude.push_back(i);
 			}

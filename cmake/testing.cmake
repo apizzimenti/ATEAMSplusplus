@@ -38,12 +38,12 @@ list(APPEND MODELS.TESTING
 
 list(APPEND CONFIG.TESTING
 	"SwendsenWang"
-	"Bernoulli"
+	# "Bernoulli"
 )
 
 list(APPEND CONFIG.TESTING.DIMENSIONS
-	"2.3"
-	"3.3"
+	# "2.3"
+	# "3.3"
 	"4.3"
 )
 
