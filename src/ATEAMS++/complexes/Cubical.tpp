@@ -271,18 +271,19 @@ namespace ATEAMS {
 			// Get the "axes" of the space.
 			vector<vector<int>> axes;
 
-			for (int i=0; i < dimension; i++) {
-				int l = corners[i];
+			// for use with the home-brewed `indexer` struct
+			// for (int i=0; i < dimension; i++) {
+			// 	int l = corners[i];
 
-				vector<int> axis(l);
-				iota(begin(axis), end(axis), 0);
-				axes.push_back(axis);
-			}
-			// for (auto l : corners) {
 			// 	vector<int> axis(l);
 			// 	iota(begin(axis), end(axis), 0);
 			// 	axes.push_back(axis);
 			// }
+			for (auto l : corners) {
+				vector<int> axis(l);
+				iota(begin(axis), end(axis), 0);
+				axes.push_back(axis);
+			}
 
 			// Get all the corner points.
 			vector<vector<int>> coordinates = ATEAMS::complexes::product<int>(axes);
@@ -349,13 +350,14 @@ namespace ATEAMS {
 				int count = proto[d].size();
 				cubical[d] = vector<vector<int>>(count);
 
-				for (int i=0; i < proto[d].size(); i++) {
-					cubical[d][proto[d].indices[i]] = proto[d].points[i];
-				}
-
-				// for (auto &[b, i] : proto[d]) {
-				// 	cubical[d][i] = b;
+				// For use with the home-brewed `indexer` struct
+				// for (int i=0; i < proto[d].size(); i++) {
+				// 	cubical[d][proto[d].indices[i]] = proto[d].points[i];
 				// }
+
+				for (auto &[b, i] : proto[d]) {
+					cubical[d][i] = b;
+				}
 			}
 
 			// Fill in the vertices, since they're otherwise indexed by coordinates.

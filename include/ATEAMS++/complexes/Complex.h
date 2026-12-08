@@ -6,6 +6,8 @@
 
 #include <vector>
 #include <string>
+#include <fstream>
+#include <iostream>
 
 
 
@@ -123,6 +125,15 @@ namespace ATEAMS::complexes {
 
 			bool periodic;
 
+			/**
+			 * @brief Exposed coefficient ring type. See @ref Ring.
+			 */
+			using RingType = RingLike;
+
+
+			// constexpr Complex(
+			// )
+
 			constexpr Complex(
 				Ring* R,
 				const int& dimension,
@@ -177,21 +188,44 @@ namespace ATEAMS::complexes {
 			{ };
 
 			/**
-			 * @brief Exposed coefficient ring type. See @ref Ring.
-			 */
-			using RingType = RingLike;
-
-			/**
-			 * @brief Writes boundary matrices to file.
+			 * @brief Writes the full boundary matrix (and some auxiliary data)
+			 * 	to file.
 			 * @param filename Destination.
 			 */
-			static void toFile(std::string filename);
+			void toFile(const std::string& filename) {
+				// Write to a matrix market (.mtx) file.
+				std::ofstream out(filename);
+
+				if (out.is_open()) {
+					// First, write the total number of cells in the complex.
+					out << std::format("{}\n", this->size());
+
+					// Next, write the index breaks (so we can separate the full
+					// boundary matrix into individual boundary matrices).
+					for (auto &b : this->Breaks) out << b[0] << " ";
+					out << "\n";
+
+					// Next, write the dimensions of the full matrix.
+					out << std::format("{} {}\n", this->Boundary.Full.nrow, this->Boundary.Full.ncol);
+
+					// Next, write the actual matrix values.
+					for (int r=0; r < this->Boundary.Full.nrow; r++) {
+						const SparseVector<RingLike>& row = this->Boundary.Full.rows[r];
+
+						for (size_t i=0; i < row.size(); i++) {
+							out << std::format("{} {}\n", row(i), row[i]);
+						}
+					}
+				}
+
+				out.close();
+			}
 
 			/**
 			 * @brief Reads boundary matrices from file.
 			 * @param filename Source.
 			 */
-			static void fromFile(std::string filename);
+			void fromFile(const std::string& filename);
 
 			/** @brief Total number of cells. */
 			int size() const { return _size; };

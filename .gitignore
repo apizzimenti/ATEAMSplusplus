@@ -5,6 +5,7 @@ README.friendly.md
 
 build
 logs
+*.mtx
 
 # performance/profiling
 # performance/timing
