@@ -8,7 +8,8 @@ if (TEST)
 endif()
 
 list(APPEND COMPLEXES.TESTING
-	"Cubical"
+	"Cubical.Zp"
+	"Cubical.io"
 )
 
 list(APPEND ARITHMETIC.TESTING
@@ -67,12 +68,12 @@ if (TEST)
 		# Making sure complexes work the way we want
 		if(TEST_COMPLEXES)
 			foreach(COMPLEX IN LISTS COMPLEXES.TESTING)
-				add_executable(tests.${COMPLEX}.${TYPE} tests/complexes/${COMPLEX}.${TYPE}.cpp)
-				target_include_directories(tests.${COMPLEX}.${TYPE} PUBLIC tests)
-				target_link_libraries(tests.${COMPLEX}.${TYPE} PUBLIC ATEAMS++)
-				target_compile_options(tests.${COMPLEX}.${TYPE} PUBLIC ${TESTING_COMPILE_OPTIONS})
+				add_executable(tests.${COMPLEX} tests/complexes/${COMPLEX}.cpp)
+				target_include_directories(tests.${COMPLEX} PUBLIC tests)
+				target_link_libraries(tests.${COMPLEX} PUBLIC ATEAMS++)
+				target_compile_options(tests.${COMPLEX} PUBLIC ${TESTING_COMPILE_OPTIONS})
 
-				add_test(NAME ${COMPLEX}.${TYPE} COMMAND tests.${COMPLEX}.${TYPE})
+				add_test(NAME ${COMPLEX} COMMAND tests.${COMPLEX})
 			endforeach()
 		endif()
 

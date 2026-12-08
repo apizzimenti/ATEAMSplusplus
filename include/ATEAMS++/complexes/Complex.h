@@ -6,6 +6,8 @@
 
 #include <vector>
 #include <string>
+#include <fstream>
+#include <iostream>
 
 
 namespace ATEAMS::complexes {
@@ -93,7 +95,25 @@ namespace ATEAMS::complexes {
 			 * @brief Writes boundary matrices to file.
 			 * @param filename Destination.
 			 */
-			static void toFile(std::string filename);
+			void toFile(const std::string& filename) {
+				std::ofstream config(filename);
+
+				if (config.is_open()) {
+					// Write the dimension.
+					config << std::format("DIM:\t\t{}\n", this->Breaks.size()-1);
+
+					// Write the number of cells per dimension.
+					config << "CELLS:\n";
+
+					for (int d=0; d < this->Cells.size(); d++) {
+						config << std::format("\t\t{}:\t{}\n", d, this->Cells[d]);
+					}
+
+					config << std::format("\t\t\t{}", this->size());
+				}
+
+				config.close();
+			}
 
 			/**
 			 * @brief Reads boundary matrices from file.
