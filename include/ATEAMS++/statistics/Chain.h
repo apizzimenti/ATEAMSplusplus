@@ -61,7 +61,7 @@ namespace ATEAMS {
 				ModelType* model;
 				arithmetic::ComputeResources<typename ModelType::RingType> resources;
 
-				int steps;
+				const int steps;
 
 				/**
 				 * @brief Exposed typename for the model state.
@@ -75,9 +75,8 @@ namespace ATEAMS {
 				 * @param model (Pointer to) a Model instance.
 				 * @param steps Number of iterations.
 				 */
-				Chain(ModelType* model, int steps) {
+				Chain(ModelType* model, const int& steps) : steps(steps) {
 					this->model = model;
-					this->steps = steps;
 
 					// arithmetic::ComputeResources<typename ModelType::RingType> resources(this->model->coefficients);
 					// this->resources = resources;
@@ -100,9 +99,8 @@ namespace ATEAMS {
 				 * @param steps Number of iterations.
 				 * @param parallel Are parallel computing capabilities enabled?
 				 */
-				Chain(ModelType* model, int steps, bool parallel) {
+				Chain(ModelType* model, const int& steps, bool parallel) : steps(steps) {
 					this->model = model;
-					this->steps = steps;
 
 					// arithmetic::ComputeResources<typename ModelType::RingType> resources(this->model->coefficients);
 					// this->resources = resources;
@@ -126,11 +124,10 @@ namespace ATEAMS {
 				 */
 				Chain(
 					ModelType* model,
-					int steps,
+					const int& steps,
 					arithmetic::ComputeResources<typename ModelType::RingType> resources
-				) {
+				) : steps(steps) {
 					this->model = model;
-					this->steps = steps;
 					this->resources = resources;
 
 					this->resources.arithmetize(model->coefficients);

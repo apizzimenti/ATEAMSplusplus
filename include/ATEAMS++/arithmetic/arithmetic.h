@@ -411,6 +411,7 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
+			// This loop should get vectorized, no need to parallelize.
 			for (int t=0; t < x.size(); t++) {
 				x[t] = resources.arithmetic->multiply[x[t]][a];
 			}
@@ -489,7 +490,7 @@ namespace ATEAMS {
 					resources.opt->pool.get_thread_count(), A.ncol
 				);
 			}
-
+			
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
 			return SparseMatrixRREFKernel(A, R, pivots, resources);
 			// return SparseRREF::sparse_mat_rref_kernel<typename RingLike::dtype,INDEX>(A, pivots, R->ring, resources.opt);

@@ -173,7 +173,8 @@ namespace ATEAMS::arithmetic {
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
 
-		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled)
+		// #pragma omp parallel for simd schedule(static) if(resources.parallel->enabled)
+		#pragma omp simd
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }
