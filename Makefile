@@ -62,11 +62,11 @@ samples: FORCE
 
 profile: FORCE
 	rm -f performance/profiling.models.log
-	screen -L -Logfile performance/profiling.models.log -dmS profiling.models ./performance/profiling/models/profiler.sh
+	screen -L -Logfile performance/profiling.models.log -dmS profiling.models ./performance/profiling/models/profiler.sh 32
 
 time: FORCE
 	rm -f performance/timing.persistence.log
-	screen -L -Logfile performance/timing.persistence.log -dmS timing.persistence ./performance/timing.persistence.sh
+	screen -L -Logfile performance/timing.persistence.log -dmS timing.persistence ./performance/timing.persistence.sh 32
 
 
 test:
