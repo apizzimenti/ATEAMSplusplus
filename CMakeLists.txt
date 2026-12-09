@@ -20,7 +20,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 ################################################################################
 ## LOCAL BUILD CONFIG ##########################################################
 ################################################################################
-set(TEST FALSE)				# Builds all the tests in `tests`.
+set(TEST TRUE)				# Builds all the tests in `tests`.
 set(PROFILE TRUE)			# Builds the profiling code in `performance`.
 set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
