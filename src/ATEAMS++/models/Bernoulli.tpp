@@ -43,7 +43,9 @@ namespace ATEAMS::models {
 						start = BreaksByDimension[d][0],
 						stop = BreaksByDimension[d][1],
 						offset = d > 0 ? OffsetsByDimension[d-1] : 0;
-			#pragma message("Bernoulli using pre-defined loop constants.")
+			#ifndef NDEBUG
+				#pragma message("Bernoulli using pre-defined loop constants.")
+			#endif
 		#else
 			const int	d = this->dimension,
 						N = this->complex->size(),
@@ -52,7 +54,9 @@ namespace ATEAMS::models {
 						start = this->complex->Breaks[d][1],
 						offset = (d > 0) ? this->complex->Offsets[d-1] : 0;
 			
-			#pragma message("Bernoulli using runtime loop constants; consider pre-defining these constants to improve performance.")
+			#ifndef NDEBUG
+				#pragma message("Bernoulli using runtime loop constants; consider pre-defining these constants to improve performance.")
+			#endif
 		#endif
 
 		int included = 0,

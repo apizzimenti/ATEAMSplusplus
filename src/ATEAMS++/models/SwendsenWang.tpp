@@ -44,12 +44,16 @@ namespace ATEAMS {
 				const int 	d = StochDimension,
 							N = CellsByDimension[d];
 				
-				#pragma message("SwendsenWang using pre-defined loop constants.")
+				#ifndef NDEBUG
+					#pragma message("SwendsenWang using pre-defined loop constants.")
+				#endif
 			#else
 				const int 	d = this->dimension,
 							N = this->complex->Cells[d];
 
-				#pragma message("SwendsenWang using runtime loop constants; consider pre-defining these constants to improve performance.")
+				#ifndef NDEBUG
+					#pragma message("SwendsenWang using runtime loop constants; consider pre-defining these constants to improve performance.")
+				#endif
 			#endif
 
 			int satisfied;
