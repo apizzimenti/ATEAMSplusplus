@@ -26,7 +26,7 @@ set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
 
 set(NOEXCEPT TRUE)
-set(DEBUG FALSE)				# If TRUE, does *not* specify the `NDEBUG` macro.
+set(DEBUG FALSE)			# If TRUE, does *not* specify the `NDEBUG` macro.
 set(DEBUGGER FALSE)			# Builds code for use with a debugger (e.g. ggdb).
 
 set(LOG_MISSED_OPT TRUE)	# If TRUE, logs all (missed) optimizations to `logs/`.
@@ -120,7 +120,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 ################################################################################
 ## PROFILING  ##################################################################
 ################################################################################
-set(PROFILE_CONFIG TRUE)
+set(PROFILE_CONFIG FALSE)
 set(PROFILE_SAMPLES FALSE)
 set(PROFILE_MODELS TRUE)
 set(PROFILE_ARITHMETIC FALSE)
