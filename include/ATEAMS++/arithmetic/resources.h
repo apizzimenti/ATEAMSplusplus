@@ -408,7 +408,7 @@ namespace ATEAMS::arithmetic {
 
 				// This combination of presets has given me the best performance
 				// on a few different machines.
-				this->opt->method = 1;
+				this->opt->method = 0;
 				this->opt->progress_out = nullptr;
 				this->opt->verbose = false;
 				this->opt->eliminate_one_nnz = false;
