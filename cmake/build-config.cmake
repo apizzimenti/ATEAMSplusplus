@@ -5,7 +5,6 @@
 
 # Base compilation and linking options.
 list(APPEND BASE_COMPILE_OPTIONS
-	-Ofast
 	-march=native
 	-flto
 	-funroll-loops
@@ -49,7 +48,7 @@ if(NOT DEBUGGER)
 
 
 	if(PROFILE)
-		list(APPEND BASE_COMPILE_OPTIONS -ggdb3)
+		list(APPEND BASE_COMPILE_OPTIONS -g -O2 -fno-omit-frame-pointer)
 
 		set(PROFILE_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
 		set(PROFILE_LINK_OPTIONS "${BASE_COMPILE_OPTIONS}")

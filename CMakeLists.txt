@@ -6,7 +6,7 @@
 cmake_minimum_required(VERSION 4.2)
 
 project(ATEAMS++
-	VERSION 1.0.1
+	VERSION 1.0.2
 	LANGUAGES C CXX
 	DESCRIPTION "Algebraic topology-enabled algorithms for spin systems."
 )
@@ -120,7 +120,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 ################################################################################
 ## PROFILING  ##################################################################
 ################################################################################
-set(PROFILE_CONFIG FALSE)
+set(PROFILE_CONFIG TRUE)
 set(PROFILE_SAMPLES FALSE)
 set(PROFILE_MODELS TRUE)
 set(PROFILE_ARITHMETIC FALSE)
