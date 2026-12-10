@@ -44,10 +44,10 @@ find_package(OpenMP REQUIRED)
 find_library(TBB NAMES tbb lbb REQUIRED)
 pkg_check_modules(FLINT REQUIRED IMPORTED_TARGET flint)
 
-# Set the choice of memory allocator. In testing on meglTower, jemalloc does
+# Set the choice of memory allocator. In testing on meglTower, mimalloc does
 # the best. ONLY ONE OF THESE CAN BE USED AT A TIME.
-set(jemalloc TRUE)
-set(mimalloc FALSE)
+set(jemalloc FALSE)
+set(mimalloc TRUE)
 set(tcmalloc FALSE)
 
 # Turn OpenMP on/off.
