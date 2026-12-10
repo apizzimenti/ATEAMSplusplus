@@ -1,0 +1,704 @@
+
+
+################################################################################
+## ENVIRONMENT #################################################################
+################################################################################
+
+All following trials have the same parameters, mimicking an experimental setup:
+
+    • performed using the `SwendsenWang` Model,
+    • on a scale-16 4-torus,
+    • of stochastic dimension 2,
+    • with coefficients in Z/3Z,
+    • at the self-dual point of the random-cluster model,
+    • collecting data from the `ModelState` object,
+    • using pre-computed loop constants,
+    • for 100 iterations,
+    • with -O2 optimizations (*not* -Ofast), though loop unrolling is available,
+    • with no debugging,
+    • with process priority -20 (highest).
+
+The number of iterations and the size of the Complex (in my estimation) wash out
+any OS noise and expose the methods that need to be optimized most. The other
+parameters are designed to mimic a high-performance computing environment. The
+experiments were carried out on meglTower, a workstation in the Mason
+Experimental Geometry Lab with these technical specifications:
+
+    > Operating System                  Ubuntu 25.10 (Questing Quokka)
+    > CPU
+        Model                           AMD Ryzen Threadripper PRO 7995WX
+        Architecture                    x86-64
+        Sockets                         1
+        Cores/Socket                    96
+        Threads/Core                    2
+        Logical Cores                   192
+        NUMA Nodes                      1
+        Clock Min/Max (MHz)             406.4130/5189.5752
+    > GPU
+        Model                           NVIDIA RTX 4500
+        Clock Min (MHz)                 33
+    > RAM (x6)
+        Model                           Samsung M321RBJA0M22-CLPIL
+        Capacity (/Total) (GiB)         256 (1536)
+        Width                           64 bits
+        Clock (MHz)                     2105
+
+
+
+
+################################################################################
+## TRIAL A (CONTROL) ###########################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Control.
+            • SparseRREF reduction method is 1 ("only right search, standard
+              RREF").
+            • SparseRREF detach_block block size is leftrows.size()/10, and so
+              chunks the number of pivot rows into 10 blocks rather than
+              spreading the work evenly across threads.
+
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:c54e4fc
+            • SparseRREF apizzimenti/performance/blocking:42d9832
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Only 15 CPUs were utilized (not sure how true this is).
+        • Took 7m:26s.
+        • ~11.2% of the runtime was spend in spinlock.
+        • ~0.6% of the runtime was spent in `SparseRREF::sparse_mat_rref_kernel`,
+        so it should not be optimized.
+        • ~2.5% of the runtime was spent in `snmod_vec_add_mul` in calls from
+        `SparseRREF::triangular_solver`, so this shouldn't be optimized unless
+        passing the arithmetic tables is somehow profitable.
+        • ~26.3% + ~31.2% of the runtime was spent in `SparseRREF::schur_complete`
+        (not sure which one or why they're logged separately). Clearly this is
+        the best/most important candidate for optimization. Moreover, virtually
+        all of time spent in spinlock was a result of these calls, so splitting
+        loops up into blocks may prove useful.
+
+
+
+
+
+
+################################################################################
+## TRIAL B #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • SparseRREF reduction method is 0 ("right and left search, permuted")
+
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:940a396
+            • SparseRREF apizzimenti/performance/blocking:42d9832
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Only 4 CPUs were utilized (again with the caveat about `perf stat`'s
+          accuracy)
+        • Markedly slower — the Control trial took 7m:26s, while this Trial took
+          11m:41s, which (virtually automatically) eliminates it as a possible
+          improvement.
+        • Spent ~25% of the runtime in spinlock, which eliminates this change as
+          a possible improvement.
+
+    
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes do not provide material improvement over the Control.
+
+
+
+
+
+
+
+################################################################################
+## TRIAL C #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, the number of blocks into which
+              the matrix is split is changed from:
+
+                > "one-tenth the number of pivot rows" to "two times the number
+                  of system threads plus one" when rows/threads ≥ 20;
+                > "the total number of system threads" to "one thread" otherwise.
+
+              which splits the loop into a fixed number of blocks.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:a9e74bf
+            • SparseRREF apizzimenti/performance/blocking:16c692f
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Only 9 CPUs were utilized (again with the caveat about `perf stat`'s
+          accuracy)
+        • Markedly slower — the Control trial took 7m:26s, while this Trial took
+          10m:29s, which (virtually automatically) eliminates it as a possible
+          improvement.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes do not provide material improvement over the Control.
+
+
+
+
+
+
+
+################################################################################
+## TRIAL D #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, the number of blocks into which
+              the matrix is split is changed from:
+
+                > "one-tenth the number of pivot rows" to "two times the number
+                  of system threads plus one" when rows/threads ≥ 20;
+                > "the number of system threads" otherwise,
+
+              which splits the loop into a fixed number of blocks, similarly to
+              Trial C.
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1759), there
+              is a loop that removes non-pivot columns from the list of pivot
+              columns for printing and for later use in a pivot search. Since
+              we're using the no-pivot-search method of reduction and have
+              specified that we don't want any printed output, this code — that
+              lies in a hot path — should be avoided if possible, even if it's
+              low-overhead. A compiler directive was inserted to avoid it.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:94b89df
+            • SparseRREF apizzimenti/performance/blocking:36033d8
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • 15 CPUs were utilized, similar to the Control trial.
+        • Took 7m:52s, comparable to the Control trial, if not a bit slower.
+        • ~11% of the time was spent in spinlock, ~28% + ~30% in `schur_complete`.
+          Again, `schur_complete` needs to be optimized, called more sparingly,
+          or better balanced across threads.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes do not provide material improvement over the Control.
+
+
+
+
+
+
+################################################################################
+## TRIAL E #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, we use an OpenMP `parallel for`
+			  construct with a `static` schedule rather than `detach_blocks`.
+			  This automatically splits the work evenly across available threads.
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1759), there
+              is a loop that removes non-pivot columns from the list of pivot
+              columns for printing and for later use in a pivot search. Since
+              we're using the no-pivot-search method of reduction and have
+              specified that we don't want any printed output, this code — that
+              lies in a hot path — should be avoided if possible, even if it's
+              low-overhead. A compiler directive was inserted to avoid it.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4c387d7
+            • SparseRREF apizzimenti/performance/blocking:f767965
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Took 8m:08s, comparable to the Control and Trial D.
+		• Used ~19 CPUs (I expect this is an average, actually?), which improves
+		  on the in all other trials.
+		• Still ~10% stuck in spinlock; none of this comes from calls to
+		  `schur_complete`, so it likely occurs higher up in the call to
+		  `sparse_mat_rref_forward`.
+		• Now there's ~17% + 16% of time spent in `libgomp` with `jemalloc` in
+		  the call stack. Maybe changing memory allocators to `mimalloc`? Maybe
+		  changing to a `guided` schedule?
+
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes do not provide material improvement over the Control.
+
+
+
+
+
+################################################################################
+## TRIAL F #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, we use an OpenMP `parallel for`
+			  construct with a `guided` schedule rather than `detach_blocks`;
+			  this builds on Trial E by changing the schedule to (hopefully)
+			  avoid dangling threads.
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1759), there
+              is a loop that removes non-pivot columns from the list of pivot
+              columns for printing and for later use in a pivot search. Since
+              we're using the no-pivot-search method of reduction and have
+              specified that we don't want any printed output, this code — that
+              lies in a hot path — should be avoided if possible, even if it's
+              low-overhead. A compiler directive was inserted to avoid it.
+			• In `SparseRREF::schur_complete`, the iterands in range-based loops
+			  were changed to references rather than copies since none of them
+			  are modified and all are scoped to within the loop.
+			• In `SparseRREF::sparse_mat_forward` (around line ~1675), a call to
+			  `pool.detach_loop` was replaced by a call to `pool.detach_blocks`
+			  with the following block size rule:
+
+			    > "two times the number of system threads plus one" when
+				   rows/threads ≥ 20;
+                > "the number of system threads" otherwise,
+
+			  similar to Trials C and D.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:d4c8930
+            • SparseRREF apizzimenti/performance/blocking:b77f0b2
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~20 CPUs (on average), again an improvement on Trial E.
+		• Took 7m:56s, comparable to the Control trial.
+		• Still spending ~10% in spinlock, likely because of the `detach_blocks`
+		  again.
+		• Changing the `parallel for` schedule to `guided` doesn't appear to have
+		  fixed the amount of time spent in overhead, probably because the
+		  loop gets called so frequently.
+		• Seems like a lot of time is spent re-sizing `SparseVector`s (or reserving
+		  space for them); maybe changing memory allocators will make a difference
+		  there.
+
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes do not provide material improvement over the Control, though
+		they better narrow down the actual performance sinks in the program.
+
+
+
+
+
+
+
+################################################################################
+## TRIAL G #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, we use an OpenMP `parallel for`
+			  construct with a `guided` schedule rather than `detach_blocks`;
+			  this builds on Trial E by changing the schedule to (hopefully)
+			  avoid dangling threads.
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1759), there
+              is a loop that removes non-pivot columns from the list of pivot
+              columns for printing and for later use in a pivot search. Since
+              we're using the no-pivot-search method of reduction and have
+              specified that we don't want any printed output, this code — that
+              lies in a hot path — should be avoided if possible, even if it's
+              low-overhead. A compiler directive was inserted to avoid it.
+			• In `SparseRREF::schur_complete`, the iterands in range-based loops
+			  were changed to references rather than copies since none of them
+			  are modified and all are scoped to within the loop.
+			• In `SparseRREF::sparse_mat_rref_forward` (around line ~1675), a
+			  call to `pool.detach_blocks` was replaced by `parallel for` construct
+			  with a `static` schedule.
+			• In `SparseRREF::sparse_rref_mat_kernel` (around line ~2306)
+			  consecutive calls to `pool.detach_blocks` were placed inside a
+			  `parallel` region and executed in consecutive `for` constructs.
+			• Uses `mimalloc` instead of `jemalloc`.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:bc04f73
+            • SparseRREF apizzimenti/performance/blocking:1c24a77
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~28.5 CPUs, a significant improvement over all previous Trials.
+		• Only took 6m:25s, a significant improvement over Trial E and the Control
+		  trial.
+		• spinlock reduced to 4.22% of overall runtime.
+		• `libgomp.so.0.0.1` use has increased to ~20% + 24% of runtime.
+		• `schur_complete` uses ~24% + ~15% of overall runtime. Not sure why this
+		  is decreasing.
+		• `snmod_vec_add_mul` could be a candidate for optimization as well.
+
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+        These changes make material improvements over the Control trial and
+		should be built on.
+
+
+
+
+################################################################################
+## TRIAL H #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1750) in
+              the `method == 1` control block, we use an OpenMP `parallel for`
+			  construct with a `guided` schedule rather than `detach_blocks`;
+			  this builds on Trial E by changing the schedule to (hopefully)
+			  avoid dangling threads.
+            • In `SparseRREF::sparse_mat_rref_forward` (around line ~1759), there
+              is a loop that removes non-pivot columns from the list of pivot
+              columns for printing and for later use in a pivot search. Since
+              we're using the no-pivot-search method of reduction and have
+              specified that we don't want any printed output, this code — that
+              lies in a hot path — should be avoided if possible, even if it's
+              low-overhead. A compiler directive was inserted to avoid it.
+			• In `SparseRREF::schur_complete`, the iterands in range-based loops
+			  were changed to references rather than copies since none of them
+			  are modified and all are scoped to within the loop.
+			• In `SparseRREF::sparse_mat_rref_forward` (around line ~1675), a
+			  call to `pool.detach_blocks` was replaced by `parallel for` construct
+			  with a `static` schedule.
+			• In `SparseRREF::sparse_rref_mat_kernel` (around line ~2306)
+			  consecutive calls to `pool.detach_blocks` were placed inside a
+			  `parallel` region and executed in consecutive `for` constructs.
+			• Uses `jemalloc` instead of `mimalloc`, since I added too many new
+			  things in Trial G and should have isolated that first.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:2259788
+            • SparseRREF apizzimenti/performance/blocking:af5f3e8
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~27.4 CPUs, similar to Trial G, and an improvement on Control.
+		• Took 6m:38s, similar to (but slower than) Trial G, but still an
+		  improvement on Control.
+		• Appears that the vast majority of time is spent re-allocating memory
+		  for `SparseVector`s.
+		• spinlock increases to 6.17%, an improvement on Control but worse than
+		  Trial G.
+
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		These changes make material improvements over Control but not over Trial
+		G.
+
+        
+
+
+
+################################################################################
+## TRIAL I #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial H except moving to `jemalloc` (i.e.
+			  this version uses `mimalloc`).
+			• Parallelizing loops in `SparseRREF::triangular_solver` (around line
+			  ~590) and `SpareseRREF::triangular_solver_2_rec` (around line
+			  ~1223) using OpenMP with `guided` schedules.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4b43976
+            • SparseRREF apizzimenti/performance/blocking:f79ad95
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~68 CPUs, more than all previous Trials.
+		• Took 6m:30s, faster than all previous Trials.
+		• Appears that the vast majority of time is spent re-allocating memory
+		  for `SparseVector`s.
+		• spinlock decreases to ~0.9%.
+		• Largest time-muncher is `libgomp.so`, suggesting that a lot of time
+		  is spent in thread-worker dispatch. It may be worthwhile to check, for
+		  each loop, whether it would be beneficial to reduce (or modify) the
+		  block size or the OpenMP thread schedule. Time spent in `libgomp.so`
+		  is ~20% + ~36% + ~42% = ~94%, which is a LOT of overhead. I think
+		  a better block-size scheme would make sense.
+
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		These changes provide, so far, the best overall performance. The main
+		culprit here is load-balancing or thread inactivity; trying a new
+		block-size scheme, a new OpenMP task schedule, or setting a new wait
+		strategy may help.
+
+        
+
+
+
+
+################################################################################
+## TRIAL J #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial I except changing parallelized loops
+			  with `guided` schedules to `runtime`, and setting `OMP_SCHEDULE`
+			  to `dynamic`.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:6f9a923
+            • SparseRREF apizzimenti/performance/blocking:dc98474
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~84 CPUs, more than all previous Trials.
+		• Took 6m:06s, faster than all previous Trials.
+		• Time spent in `libgomp.so.1` is ~32% + ~38% = ~70%, far lower than in
+		  Trial I.
+		• Fewer context-switches, CPU migrations, and page faults than all
+		  previous Trials.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		These changes provide, so far, the best overall performance, with
+		significantly less thread-time wastage. A first step may be to try setting
+		`OMP_WAIT_POLICY` to `PASSIVE` to see if that alleviates idling.
+
+
+
+
+
+
+################################################################################
+## TRIAL K #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial J.
+			• Sets the `OMP_WAIT_POLICY` environment variable to `PASSIVE` in
+			  an attempt to reduce the amount of spin-waiting.
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:6f9a923
+            • SparseRREF apizzimenti/performance/blocking:dc98474
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Took 4m:57s, faster than all previous Trials.
+		• Used ~26 CPUs, fewer than all previous Trials; more context-switches,
+		  CPU migrations, and page faults than Trial J as well.
+		• Time spent in `libgomp.so` no longer meets the threshold for inclusion
+		  in the dotgraph.
+		• Time spent in `schur_complete` now accounts for ~30% + 54% ≈ 84% of
+		  runtime.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		These changes provide, so far, the best overall performance. The next
+		target for improvement should be revisiting the loop performance in
+		`SparseRREF`. Perhaps we could get some additional speed from a different
+		blocking strategy, or by doing a pre-processing step that counts the
+		number of nonzero entries in each row then orders the rows according to
+		work required.
+
+
+
+
+
+################################################################################
+## TRIAL L #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial K.
+			• Setting the block size to `16`. 
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:bf1f02f
+            • SparseRREF apizzimenti/performance/blocking:c53ce6c
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Only used ~17 CPUs, a decline from Trial K.
+		• Took 5m:31s, again a decline from Trial K.
+		• ~31% + ~46% ≈ 78% of the runtime was spent in `SparseRREF::schur_complete`,
+		  less time than in Trial K (which likely means there was simply more
+		  overhead involved in thread coordination).
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here did not provide performance benefits over Trial
+		K. Perhaps halving the block size will make a difference.
+
+
+
+
+
+################################################################################
+## TRIAL M #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial L.
+			• Setting the block size to `8`. 
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:bf1f02f
+            • SparseRREF apizzimenti/performance/blocking:c53ce6c
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Only used ~17 CPUs, a decline from Trial K.
+		• Took 5m:31s, again a decline from Trial K.
+		• ~31% + ~46% ≈ 78% of the runtime was spent in `SparseRREF::schur_complete`,
+		  less time than in Trial K (which likely means there was simply more
+		  overhead involved in thread coordination).
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here did not provide performance benefits over Trial
+		K. Perhaps halving the block size will make a difference.

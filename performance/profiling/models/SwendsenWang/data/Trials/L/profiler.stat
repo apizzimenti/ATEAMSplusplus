@@ -1,0 +1,24 @@
+# started on Thu Dec 10 17:14:22 2026
+
+
+ Performance counter stats for './build/profiling.SwendsenWang meglTower 16 4 3 100 1796940862 ./performance/profiling/models/SwendsenWang/data/profiler.metadata.json':
+
+ 5,707,902,259,034      task-clock                       #   16.935 CPUs utilized             
+         7,569,374      context-switches                 #    1.326 K/sec                     
+         1,244,336      cpu-migrations                   #  218.002 /sec                      
+        42,401,868      page-faults                      #    7.429 K/sec                     
+17,073,422,690,027      instructions                     #    0.74  insn per cycle            
+                                                  #    0.17  stalled cycles per insn     (71.43%)
+23,106,682,673,683      cycles                           #    4.048 GHz                         (71.43%)
+ 2,914,648,239,705      stalled-cycles-frontend          #   12.61% frontend cycles idle        (71.43%)
+ 2,700,104,728,084      branches                         #  473.047 M/sec                       (71.42%)
+   155,732,684,383      branch-misses                    #    5.77% of all branches             (71.43%)
+ 6,841,858,747,813      L1-dcache-loads                  #    1.199 G/sec                       (71.43%)
+   570,797,608,690      L1-dcache-load-misses            #    8.34% of all L1-dcache accesses   (71.42%)
+
+     337.056915391 seconds time elapsed
+
+    5347.608800000 seconds user
+     376.846706000 seconds sys
+
+

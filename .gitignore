@@ -8,10 +8,12 @@ logs
 *.mtx
 *.config
 
-# performance/profiling
-# performance/timing
-# performance/__pycache__
-performance
+
+performance/precomputed
+performance/timing
+performance/profiling/persistence
+performance/**/*.py
+performance/**/*.nb
 
 *megltower*
 *pangolin*
