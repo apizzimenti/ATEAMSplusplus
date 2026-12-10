@@ -2,6 +2,7 @@
 #ifndef ATEAMS_ARITHMETIC_OPTIONS_H
 #define ATEAMS_ARITHMETIC_OPTIONS_H
 
+
 #include "ATEAMS++/util.h"
 
 #include <SparseRREF/sparse_mat.h>
@@ -10,6 +11,10 @@
 #if defined(_OPENMP)
 	#include <omp.h>
 #endif
+
+// #if !defined(TASK_THREAD_RATIO)
+// 	#define TASK_THREAD_RATIO 16;
+// #endif
 
 #include <thread>
 
@@ -402,8 +407,8 @@ namespace ATEAMS::arithmetic {
 				// Set FLINT memory functions (just called once)
 				Flint::set_memory_functions();
 
-				// Reset BS::thread_pool, which automatically uses all available
-				// logical cores.
+				// Reset BS::thread_pool to the number of available OpenMP threads,
+				// if it exists; otherwise, use all of them.
 				this->opt->pool.reset();
 
 				// This combination of presets has given me the best performance
