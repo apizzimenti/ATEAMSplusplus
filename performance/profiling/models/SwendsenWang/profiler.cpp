@@ -1,12 +1,6 @@
 
 #include "precomputed/complexes/Cubical.4.16.h"
 
-// Define a task:thread ratio for SparseRREF reduction. Setting this to (e.g.)
-// 16 means that SparseRREF will only run in parallel if there are more than
-// 16 tasks (e.g. rows to eliminate) per available thread and, if it executes
-// the code in parallel, will chunk tasks into blocks of size 16.
-#define TASK_THREAD_RATIO 256
-
 #include <ATEAMS++/ATEAMS++.h>
 #include "metadata.h"
 
