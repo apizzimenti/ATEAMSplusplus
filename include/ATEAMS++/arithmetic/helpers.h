@@ -17,13 +17,52 @@ namespace ATEAMS::arithmetic::helpers {
 	 * 	deduplication in parallel; optional, default is \f$10^4\f$.
 	 */
 	template <typename T>
-	inline void deduplicate(std::vector<T>& v, int threshold=1e4) {
-		// Sort (in parallel, if the vector's long enough).
-		if (v.size() > threshold) std::sort(std::execution::par_unseq, v.begin(), v.end());
+	inline void deduplicate(std::vector<T>& v) {
+		// Check whether this should be done in parallel or not.
+		constexpr int TTRATIO = TASK_THREAD_RATIO;
+		bool parallel = v.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
+
+		if (parallel) std::sort(std::execution::par_unseq, v.begin(), v.end());
 		else std::sort(v.begin(), v.end());
 
 		// Erase duplicates.
 		v.erase(std::unique(v.begin(), v.end()), v.end());
+	}
+
+
+	/**
+	 * @brief Performs the set difference \f$r = A-B\f$.
+	 * @tparam T Type of data stored in each vector.
+	 * 
+	 * @param A Input.
+	 * @param B Input.
+	 * @param r Output.
+	 * @param size Known size for r.
+	 */
+	template <typename T>
+	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int size) {
+
+		// Check whether this should be done in parallel or not.
+		constexpr int TTRATIO = TASK_THREAD_RATIO;
+		bool parallel = A.size() + B.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
+
+		if (parallel) {
+			r.resize(size);
+			auto end = std::set_difference(
+				std::execution::par_unseq,
+				A.begin(), A.end(),
+				B.begin(), B.end(),
+				r.begin()
+			);
+			r.erase(end, r.end());
+		} else {
+			r.clear();
+			std::set_difference(
+				A.begin(), A.end(),
+				B.begin(), B.end(),
+				std::inserter(r, r.begin())
+			);
+		}
 	}
 
 	
@@ -37,35 +76,29 @@ namespace ATEAMS::arithmetic::helpers {
 	 */
 	template <typename T>
 	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r) {
-		r.clear();
+		diff<T>(A, B, r, A.size());
+		// r.resize(A.size());
 
-		std::set_difference(
-			A.begin(), A.end(),
-			B.begin(), B.end(),
-			std::inserter(r, r.begin())
-		);
-	}
+		// // Check whether this should be done in parallel or not.
+		// constexpr int TTRATIO = TASK_THREAD_RATIO;
+		// bool parallel = A.size() + B.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
 
-	/**
-	 * @brief Performs the set difference \f$r = A-B\f$.
-	 * @tparam T Type of data stored in each vector.
-	 * 
-	 * @param A Input.
-	 * @param B Input.
-	 * @param r Output.
-	 * @param size Known size for r.
-	 */
-	template <typename T>
-	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int size) {
-		r.reserve(size);
+		// if (parallel) {
+		// 	auto end = std::set_difference(
+		// 		std::execution::par_unseq,
+		// 		A.begin(), A.end(),
+		// 		B.begin(), B.end(),
+		// 		r.begin()
+		// 	);
 
-		std::set_difference(
-			A.begin(), A.end(),
-			B.begin(), B.end(),
-			std::back_inserter(r)
-		);
-
-		// r.erase(end, r.end());
+		// 	r.erase(end, diff.end());
+		// } else {
+		// 	std::set_difference(
+		// 		A.begin(), A.end(),
+		// 		B.begin(), B.end(),
+		// 		std::inserter(r, r.begin())
+		// 	);
+		// }
 	}
 }
 

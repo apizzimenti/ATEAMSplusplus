@@ -881,3 +881,44 @@ Experimental Geometry Lab with these technical specifications:
 		variable amounts of time to reduce — disabling parallelism above even
 		a moderate threshold can induce significant performance decrease.
 		Consider reducing the task/thread ratio markedly.
+
+
+
+
+
+
+################################################################################
+## TRIAL R #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial Q.
+			• Reducing the task/thread ratio to 8.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:eccb458
+            • SparseRREF apizzimenti/performance/blocking:2dec8ee
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:23s, faster than all previous Trials.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here significantly decrease performance. Because the
+		number of tasks is usually the number of rows to be reduced — and
+		the matrices are usually far wider than they are tall, and rows take
+		variable amounts of time to reduce — disabling parallelism above even
+		a moderate threshold can induce significant performance decrease.
+		Consider reducing the task/thread ratio markedly.

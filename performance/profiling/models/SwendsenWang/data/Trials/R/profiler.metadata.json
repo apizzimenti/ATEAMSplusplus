@@ -1,0 +1,15 @@
+{
+	"TIMESTAMP": "1797010394",
+	"LOCALIZED": "2026/12/11 12:37",
+	"TTC": "0d:00h:04m:23s",
+	"BUILD": "GNUC 15.2.0, C++ 202302, Linux, ATEAMS++ 1.0.2",
+	"MODEL": "Swendsen--Wang",
+	"PARAMETERS": {
+		"FIELD": "3",
+		"ITERATIONS": "100",
+		"PLAQUETTEDIMENSION": "2",
+		"SCALE": "16",
+		"TEMPERATURE": "-1.0050525387423808",
+		"TOPDIMENSION": "4"
+	}
+}
