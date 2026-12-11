@@ -2,6 +2,14 @@
 #ifndef ATEAMS_PUBLIC_H
 #define ATEAMS_PUBLIC_H
 
+#ifndef ATEAMS_DEFAULT_TASK_THREAD_RATIO
+	#define ATEAMS_DEFAULT_TASK_THREAD_RATIO 256
+#endif
+
+#ifndef TASK_THREAD_RATIO
+	#define TASK_THREAD_RATIO ATEAMS_DEFAULT_TASK_THREAD_RATIO
+#endif
+
 /**
  * @namespace ATEAMS
  * @brief Global namespace.
