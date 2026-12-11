@@ -641,7 +641,7 @@ Experimental Geometry Lab with these technical specifications:
 
         
         Commits:
-            • ATEAMS++ apizzimenti/feature/pre-configuration:bf1f02f
+            • ATEAMS++ apizzimenti/feature/pre-configuration:085076d
             • SparseRREF apizzimenti/performance/blocking:c53ce6c
 
 
@@ -681,6 +681,44 @@ Experimental Geometry Lab with these technical specifications:
 
         
         Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:085076d
+            • SparseRREF apizzimenti/performance/blocking:c53ce6c
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~20 CPUs, similar to Trial K.
+		• Took 5m:14s, a decline from Trial K.
+		• ~31% + ~44% ≈ 75% of the runtime was spent in `SparseRREF::schur_complete`.
+		  Also, ~5% was spent in `OpenMPSparseRightMultiplication`; may be a good
+		  idea to switch to a `dynamic` or `runtime` schedule there.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here did not provide performance benefits over Trial
+		L. Perhaps halving the block size will make a difference?
+
+
+
+################################################################################
+## TRIAL M #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial L.
+			• Setting the block size to `8`. 
+
+        
+        Commits:
             • ATEAMS++ apizzimenti/feature/pre-configuration:bf1f02f
             • SparseRREF apizzimenti/performance/blocking:c53ce6c
 
@@ -689,11 +727,11 @@ Experimental Geometry Lab with these technical specifications:
     ## OBSERVATIONS ############################################################
     ############################################################################
 
-        • Only used ~17 CPUs, a decline from Trial K.
-		• Took 5m:31s, again a decline from Trial K.
-		• ~31% + ~46% ≈ 78% of the runtime was spent in `SparseRREF::schur_complete`,
-		  less time than in Trial K (which likely means there was simply more
-		  overhead involved in thread coordination).
+        • Used ~20 CPUs, similar to Trial K.
+		• Took 5m:14s, a decline from Trial K.
+		• ~31% + ~44% ≈ 75% of the runtime was spent in `SparseRREF::schur_complete`.
+		  Also, ~5% was spent in `OpenMPSparseRightMultiplication`; may be a good
+		  idea to switch to a `dynamic` or `runtime` schedule there.
 
 
     ############################################################################
@@ -701,4 +739,4 @@ Experimental Geometry Lab with these technical specifications:
     ############################################################################
 
 		The modifications here did not provide performance benefits over Trial
-		K. Perhaps halving the block size will make a difference.
+		L. Perhaps halving the block size will make a difference?

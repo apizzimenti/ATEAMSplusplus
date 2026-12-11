@@ -307,7 +307,7 @@ namespace ATEAMS {
 			r.resize(A.rows.size());
 
 			// Compute the dot products in parallel.
-			#pragma omp parallel for schedule(guided)
+			#pragma omp parallel for schedule(runtime)
 			for (int i=0; i < A.rows.size(); i++) {
 				r(i) = i;
 				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
