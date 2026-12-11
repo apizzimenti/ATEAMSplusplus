@@ -916,9 +916,40 @@ Experimental Geometry Lab with these technical specifications:
     ## CONCLUSIONS #############################################################
     ############################################################################
 
-		The modifications here significantly decrease performance. Because the
-		number of tasks is usually the number of rows to be reduced — and
-		the matrices are usually far wider than they are tall, and rows take
-		variable amounts of time to reduce — disabling parallelism above even
-		a moderate threshold can induce significant performance decrease.
-		Consider reducing the task/thread ratio markedly.
+		The modifications here marginally increase performance.
+
+
+
+
+
+################################################################################
+## TRIAL S #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial Q.
+			• Reducing the task/thread ratio to 4.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4dd7dde
+            • SparseRREF apizzimenti/performance/blocking:05b1988
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:31s, slower than only Trial R.
+		• 
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance.

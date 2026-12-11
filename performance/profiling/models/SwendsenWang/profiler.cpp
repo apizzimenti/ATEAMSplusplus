@@ -58,9 +58,9 @@ int main(int argc, char* argv[]) {
 		t++;
 
 		// Fake a progress bar.
-		cout << estimatedTTC(start, t, TRIALS);
+		// cout << estimatedTTC(start, t, TRIALS);
 	}
-	cout << endl;
+	// cout << endl;
 
 	auto end = chrono::high_resolution_clock::now();
 

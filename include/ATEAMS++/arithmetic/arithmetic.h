@@ -485,6 +485,7 @@ namespace ATEAMS {
 			}
 			
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
+			// std::cerr << std::format("pivots: {}", pivots.size()) << std::endl;
 			return SparseMatrixRREFKernel(A, R, pivots, resources);
 			// return SparseRREF::sparse_mat_rref_kernel<typename RingLike::dtype,INDEX>(A, pivots, R->ring, resources.opt);
 		};
