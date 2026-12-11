@@ -738,8 +738,9 @@ Experimental Geometry Lab with these technical specifications:
         • Used ~23 CPUs, similar to Trial M.
 		• Took 4m:56s, faster than all previous Trials.
 		• ~30% + ~49% ≈ 79% of runtime was spent in `SparseRREF::schur_complete`;
-		  I'm not sure what possible optimizations could help there jet.
-
+		  I'm not sure what possible optimizations could help there yet.
+		• The vast majority of calls to `SparseRREF::schur_complete` come from
+		  `SparseRREF::triangular_solver_2
 
     ############################################################################
     ## CONCLUSIONS #############################################################
@@ -748,3 +749,41 @@ Experimental Geometry Lab with these technical specifications:
 		The modifications here provided minimal benefits over Trial K. Perhaps
 		(again) halving the block size will help, or possibly making some loops
 		run in serial depending on the number of blocks.
+
+
+
+
+################################################################################
+## TRIAL O #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial N.
+			• Sets the block size to `1` (default for the `dynamic` schedule).
+
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:fe8b03c
+            • SparseRREF apizzimenti/performance/blocking:27bd060
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~28.5 CPUs, more than Trial K.
+		• Took 4m:55s, faster than all previous Trials.
+		• ~30% + ~52% ≈ 82% of runtime was spent in `SparseRREF::schur_complete`.
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here provided minimal benefits over Trial K, but are
+		still promising. It seems that larger block sizes have deleterious
+		effects on performance. Is it possible to call `SparseRREF::schur_complete`
+		fewer times?
