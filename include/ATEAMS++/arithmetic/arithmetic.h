@@ -298,7 +298,7 @@ namespace ATEAMS {
 
 			// Compute the dot products in parallel.
 			constexpr int TTRATIO = TASK_THREAD_RATIO;
-			bool parallel = A.rows.size() < TASK_THREAD_RATIO * omp_get_num_threads();
+			bool parallel = A.rows.size() >= TASK_THREAD_RATIO * omp_get_num_threads();
 
 			#pragma omp parallel for schedule(runtime) if(parallel)
 			for (int i=0; i < A.rows.size(); i++) {

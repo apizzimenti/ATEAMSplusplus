@@ -849,37 +849,35 @@ Experimental Geometry Lab with these technical specifications:
     ############################################################################
 
         Differs from Control by:
-            • All specifications of trial N.
-			• Re-working logic in `SparseRREF::triangular_solver`.
+            • All specifications of trial P.
+			• Setting a global `TASK_THREAD_RATIO` macro readable by both ATEAMS
+			  and SparseRREF; ATEAMS sets `TASK_THREAD_RATIO` to 256 by default.
+			• Giving `OpenMPSparseRightMultiplication` a parallelism guard based
+			  on `TASK_THREAD_RATIO`.
+			• Changing two loops in `SparseRREF::sparse_mat_rref_kernel` to have
+			  a dynamic scheduling policy.
 
         
         Commits:
-            • ATEAMS++ apizzimenti/feature/pre-configuration:b98dae2
-            • SparseRREF apizzimenti/performance/blocking:1090981
+            • ATEAMS++ apizzimenti/feature/pre-configuration:f5798d6
+            • SparseRREF apizzimenti/performance/blocking:8c012ff
 
 
     ############################################################################
     ## OBSERVATIONS ############################################################
     ############################################################################
 
-        • Used ~29 CPUs, more than Trial O.
-		• Took 4m:31s, faster than all previous Trials.
-		• ~28% + ~51% ≈ 79% of runtime was spent in `SparseRREF::schur_complete`.
-		• There is still time spent in spinlock, so there's a loop that uses
-		  BS::thread_pool somewhere out there. Perhaps eliminating this will
-		  make an improvement?
-		• ~6% of runtime was in `OpenMPSparseRightMultiplication`, so (maybe)
-		  adding a parallelism guard and not building out those typed/blocked
-		  resources is worthwhile. Could also universally define the task/thread
-		  ratio in ATEAMS?
-		• `SparseRREF::sparse_mat_rref_kernel` is running at ~2% of overall
-		  runtime.
+        • Used ~16 CPUs, bad.
+		• Took 7m:43s, bad. Both these immediately eliminate the modifications
+		  in Trial Q.
 
     ############################################################################
     ## CONCLUSIONS #############################################################
     ############################################################################
 
-		The modifications here provide fairly significant benefits over Trial O.
-		Eliminating loops using BS::thread_pool and more clearly/universally
-		defining the task/thread ratio may help, though the big target is
-		`SparseRREF::schur_complete`.
+		The modifications here significantly decrease performance. Because the
+		number of tasks is usually the number of rows to be reduced — and
+		the matrices are usually far wider than they are tall, and rows take
+		variable amounts of time to reduce — disabling parallelism above even
+		a moderate threshold can induce significant performance decrease.
+		Consider reducing the task/thread ratio markedly.
