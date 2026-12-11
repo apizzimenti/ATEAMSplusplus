@@ -292,22 +292,15 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
-			// If parallelism isn't enabled, kick to the other version.
-			if (!resources.parallel->enabled) return SparseRightMultiplication<RingLike>(A, x, R);
-
-			// If we haven't yet decided on a preferred number of blocks, let's
-			// compute that now.
-			if (resources.typed->blocks < 0) {
-				resources.typed->defaultPreferredBlocks(A.rows.size());
-				// resources.typed->build();
-			}
-
 			SparseVector<RingLike> r;
 			r.reserve(A.rows.size());
 			r.resize(A.rows.size());
 
 			// Compute the dot products in parallel.
-			#pragma omp parallel for schedule(runtime)
+			constexpr int TTRATIO = TASK_THREAD_RATIO;
+			bool parallel = A.rows.size() < TASK_THREAD_RATIO * omp_get_num_threads();
+
+			#pragma omp parallel for schedule(runtime) if(parallel)
 			for (int i=0; i < A.rows.size(); i++) {
 				r(i) = i;
 				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
