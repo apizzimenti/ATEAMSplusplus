@@ -737,7 +737,8 @@ Experimental Geometry Lab with these technical specifications:
 
         • Used ~23 CPUs, similar to Trial M.
 		• Took 4m:56s, faster than all previous Trials.
-		• ~30% + ~49% ≈ 79% of runtime was spent in `SparseRREF::schur_complete`
+		• ~30% + ~49% ≈ 79% of runtime was spent in `SparseRREF::schur_complete`;
+		  I'm not sure what possible optimizations could help there jet.
 
 
     ############################################################################
