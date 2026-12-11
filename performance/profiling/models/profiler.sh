@@ -9,7 +9,7 @@ TRIALS=${1:-100}								# Number of trials; default to 100.
 
 HOST=$(hostname -f)
 
-export OMP_SCHEDULE="dynamic,4"
+export OMP_SCHEDULE="dynamic,2"
 export OMP_WAIT_POLICY=PASSIVE
 
 # Test persistence.

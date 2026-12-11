@@ -705,8 +705,11 @@ Experimental Geometry Lab with these technical specifications:
 
 
 
+
+
+
 ################################################################################
-## TRIAL M #####################################################################
+## TRIAL N #####################################################################
 ################################################################################
 
     ############################################################################
@@ -714,29 +717,33 @@ Experimental Geometry Lab with these technical specifications:
     ############################################################################
 
         Differs from Control by:
-            • All specifications of trial L.
-			• Setting the block size to `8`. 
+            • All specifications of trial M.
+			• Sets the block size to `4`. 
+			• Changes `TASK_THREAD_RATIO` to `256`.
+			• Changes the parallel schedule in `OpenMPSparseRightMultiplication`
+			  to `dynamic`.
+			• Fixes a loop that was not parallelized in
+			  `SparseRREF::triangular_solver`.
 
         
         Commits:
-            • ATEAMS++ apizzimenti/feature/pre-configuration:bf1f02f
-            • SparseRREF apizzimenti/performance/blocking:c53ce6c
+            • ATEAMS++ apizzimenti/feature/pre-configuration:0987860
+            • SparseRREF apizzimenti/performance/blocking:27bd060
 
 
     ############################################################################
     ## OBSERVATIONS ############################################################
     ############################################################################
 
-        • Used ~20 CPUs, similar to Trial K.
-		• Took 5m:14s, a decline from Trial K.
-		• ~31% + ~44% ≈ 75% of the runtime was spent in `SparseRREF::schur_complete`.
-		  Also, ~5% was spent in `OpenMPSparseRightMultiplication`; may be a good
-		  idea to switch to a `dynamic` or `runtime` schedule there.
+        • Used ~23 CPUs, similar to Trial M.
+		• Took 4m:56s, faster than all previous Trials.
+		• ~30% + ~49% ≈ 79% of runtime was spent in `SparseRREF::schur_complete`
 
 
     ############################################################################
     ## CONCLUSIONS #############################################################
     ############################################################################
 
-		The modifications here did not provide performance benefits over Trial
-		L. Perhaps halving the block size will make a difference?
+		The modifications here provided minimal benefits over Trial K. Perhaps
+		(again) halving the block size will help, or possibly making some loops
+		run in serial depending on the number of blocks.
