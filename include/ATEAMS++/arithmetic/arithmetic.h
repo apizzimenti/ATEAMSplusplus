@@ -431,17 +431,9 @@ namespace ATEAMS {
 				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
 			}
 
-			// If we're doing arithmetic over an arbitrary field (with characteristic
-			// ≠2) then make a generic call, so as to not break arithmetic.
-			if (R->characteristic > 2) {
-				return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
-					A, R->ring, resources.opt, resources.helpers->SHB, resources.sparsemath
-				);
-			}
-
 			// If we're doing boolean arithmetic, make a different call.
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
-				A, R->ring, resources.opt, resources.helpers->SHB
+				A, R->ring, resources.opt, resources.helpers->SHB, resources.sparsemath
 			);
 		};
 
