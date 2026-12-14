@@ -91,6 +91,8 @@ namespace ATEAMS {
 				this->ring = AbstractRing(SparseRREF::FIELD_Fp, characteristic);
 				this->characteristic = characteristic;
 			};
+
+			Zp() { };
 	};
 
 	/**

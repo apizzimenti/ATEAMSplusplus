@@ -43,6 +43,9 @@ namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	using SparseRREFCached = SparseRREF::Cached<typename RingLike::dtype,INDEX>;
 
+	template <typename RingLike>
+	using SparseRREFBoolean = SparseRREF::Boolean<typename RingLike::dtype,INDEX>;
+
 
 	template <typename RingLike>
 	class SparseRREFHelpers {
@@ -401,16 +404,20 @@ namespace ATEAMS::arithmetic {
 				this->serial = new SerialContainers;
 				this->arithmetic = new FiniteArithmetic<RingLike>;
 				this->helpers = new SparseRREFHelpers<RingLike>;
-				this->sparsemath = new SparseRREFCached<RingLike>;
 			};
 
 			void arithmetize(Ring* R) {
 				this->arithmetic->arithmetize(R);
 
-				this->sparsemath->addition = this->arithmetic->add;
-				this->sparsemath->multiplication = this->arithmetic->multiply;
-				this->sparsemath->negation = this->arithmetic->negate;
-				this->sparsemath->inversion = this->arithmetic->invert;
+				if constexpr (std::is_same_v<RingLike, Zp>) {
+					this->sparsemath = new SparseRREFCached<RingLike>;
+					this->sparsemath->addition = this->arithmetic->add;
+					this->sparsemath->multiplication = this->arithmetic->multiply;
+					this->sparsemath->negation = this->arithmetic->negate;
+					this->sparsemath->inversion = this->arithmetic->invert;
+				} else {
+					this->sparsemath = new SparseRREFBoolean<RingLike>;
+				}
 			}
 
 			/**
