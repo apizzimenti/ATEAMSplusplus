@@ -1,0 +1,14 @@
+./performance/profiling/models/profiler.sh:38: command not found: perf
+./performance/profiling/models/profiler.sh:39: command not found: perf
+./performance/profiling/models/profiler.sh:41: command not found: perf
+pyenv: gprof2dot: command not found
+
+The `gprof2dot' command exists in these Python versions:
+  3.12.15
+
+Note: See 'pyenv help global' for tips on allowing multiple
+      Python versions to be found at the same time.
+completed profiler
+
+
+

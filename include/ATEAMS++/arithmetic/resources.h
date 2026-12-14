@@ -41,12 +41,33 @@ namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	using Arithmetic = SparseRREF::Arithmetic<typename RingLike::dtype,INDEX>;
 
+	template <typename T>
+	using Table = std::vector<std::vector<T>>;
+
+	template <typename T>
+	using Lookup = std::vector<T>;
+
 	template <typename RingLike>
 	struct Cached: public Arithmetic<RingLike> {
 		public:
 			using T = typename RingLike::dtype;
 
+			Table<T> addition;
+			Table<T> multiplication;
+			Lookup<T> negation;
+			Lookup<T> inversion;
+
 			Cached() { };
+			Cached(
+				Table<T> addition,
+				Table<T> multiplication,
+				Lookup<T> negation,
+				Lookup<T> inversion
+			) : addition(addition),
+				multiplication(multiplication),
+				negation(negation),
+				inversion(inversion)
+			{ };
 
 			inline T add(const T& a, const T& b) { return this->addition[a][b]; }
 			inline T subtract(const T& a, const T& b) { return this->addition[a][this->negation[b]]; }
@@ -644,11 +665,12 @@ namespace ATEAMS::arithmetic {
 				this->arithmetic->arithmetize(R);
 
 				if constexpr (std::is_same_v<RingLike, Zp>) {
-					this->sparsemath = new Cached<RingLike>;
-					this->sparsemath->addition = this->arithmetic->add;
-					this->sparsemath->multiplication = this->arithmetic->multiply;
-					this->sparsemath->negation = this->arithmetic->negate;
-					this->sparsemath->inversion = this->arithmetic->invert;
+					this->sparsemath = new Cached<RingLike>(
+						this->arithmetic->add,
+						this->arithmetic->multiply,
+						this->arithmetic->negate,
+						this->arithmetic->invert
+					);
 				} else {
 					this->sparsemath = new Boolean<RingLike>;
 				}
