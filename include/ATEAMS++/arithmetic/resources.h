@@ -7,6 +7,7 @@
 
 #include <SparseRREF/sparse_mat.h>
 #include <SparseRREF/sparse_rref.h>
+#include <SparseRREF/sparse_arithmetic.h>
 
 #if defined(_OPENMP)
 	#include <omp.h>
@@ -35,6 +36,12 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	using SchurHelperBuffer = SparseRREF::schur_helper_buffer<typename RingLike::dtype,INDEX>;
+
+	template <typename RingLike>
+	using SparseRREFMath = SparseRREF::Arithmetic<typename RingLike::dtype,INDEX>;
+
+	template <typename RingLike>
+	using SparseRREFCached = SparseRREF::Cached<typename RingLike::dtype,INDEX>;
 
 
 	template <typename RingLike>
@@ -379,6 +386,7 @@ namespace ATEAMS::arithmetic {
 			FiniteArithmetic<RingLike>* arithmetic;
 			Randomness* random;
 			SparseRREFHelpers<RingLike>* helpers;
+			SparseRREFMath<RingLike>* sparsemath;
 
 			/**
 			 * @brief Constructor.
@@ -393,10 +401,16 @@ namespace ATEAMS::arithmetic {
 				this->serial = new SerialContainers;
 				this->arithmetic = new FiniteArithmetic<RingLike>;
 				this->helpers = new SparseRREFHelpers<RingLike>;
+				this->sparsemath = new SparseRREFCached<RingLike>;
 			};
 
 			void arithmetize(Ring* R) {
 				this->arithmetic->arithmetize(R);
+
+				this->sparsemath->addition = this->arithmetic->add;
+				this->sparsemath->multiplication = this->arithmetic->multiply;
+				this->sparsemath->negation = this->arithmetic->negate;
+				this->sparsemath->inversion = this->arithmetic->invert;
 			}
 
 			/**

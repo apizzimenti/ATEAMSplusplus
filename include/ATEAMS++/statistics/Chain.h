@@ -80,7 +80,6 @@ namespace ATEAMS {
 
 					// arithmetic::ComputeResources<typename ModelType::RingType> resources(this->model->coefficients);
 					// this->resources = resources;
-
 					this->resources.arithmetize(model->coefficients);
 
 					// Initialize parallel computing capability.
