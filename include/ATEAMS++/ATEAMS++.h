@@ -10,6 +10,10 @@
 	#define TASK_THREAD_RATIO ATEAMS_DEFAULT_TASK_THREAD_RATIO
 #endif
 
+#ifndef FORCE_INLINE
+	#define FORCE_INLINE inline __attribute__((always_inline))
+#endif
+
 /**
  * @namespace ATEAMS
  * @brief Global namespace.
