@@ -985,5 +985,41 @@ Experimental Geometry Lab with these technical specifications:
     ## CONCLUSIONS #############################################################
     ############################################################################
 
+		The modifications here marginally decrease performance as compared to
+		Trial R, and are nearly identical to Trial . We should try
+		one last thing: cached arithmetic.
+
+
+
+
+################################################################################
+## TRIAL T #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial S.
+			• Implements cached integer arithmetic
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4dd7dde
+            • SparseRREF apizzimenti/performance/blocking:05b1988
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:32s, slower than only Trials R and S.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
 		The modifications here marginally decrease performance. We should try
 		one last thing: cached arithmetic.
