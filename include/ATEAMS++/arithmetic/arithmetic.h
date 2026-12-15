@@ -306,27 +306,15 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
-			#ifndef NDEBUG
-				std::cerr << "... reserving space in `r`..." << std::endl;
-			#endif
-
-			r.zero();
+			// r.zero();
 			r.reserve(A.rows.size(), false);
 			r.resize(A.rows.size());
-
-			#ifndef NDEBUG
-				std::cerr << "... multiplying..." << std::endl;
-			#endif
 
 			#pragma omp parallel for schedule(runtime) if(resources.parallel->parallel(A.nrow))
 			for (int i=0; i < A.rows.size(); i++) {
 				r(i) = i;
 				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
 			}
-
-			#ifndef NDEBUG
-				std::cerr << "... compressing..." << std::endl;
-			#endif
 			// OPT: necessary to compress?
 			r.compress();
 		}
