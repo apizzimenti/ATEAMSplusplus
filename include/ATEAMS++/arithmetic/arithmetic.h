@@ -431,10 +431,12 @@ namespace ATEAMS {
 				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
 			}
 
-			// If we're doing boolean arithmetic, make a different call.
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
 				A, R->ring, resources.opt, resources.helpers->SHB, resources.sparsemath
 			);
+			// return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
+			// 	A, R->ring, resources.opt, resources.helpers->SHB
+			// );
 		};
 
 		/**
