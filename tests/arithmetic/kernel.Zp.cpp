@@ -35,9 +35,11 @@ int main(int argc, char *argv[]) {
 	std::iota(include.begin(), include.end(), 0);
 
 	printvector<int>(include);
+	SparseVector<Zp> sample;
 
-	SparseVector<Zp> sample = arithmetic::SubmatrixKernelSample<Zp>(
+	arithmetic::SubmatrixKernelSample<Zp>(
 		C.Coboundary.Matrices[2],
+		sample,
 		&ZZ,
 		include,
 		intuniform,

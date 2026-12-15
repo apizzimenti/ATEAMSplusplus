@@ -261,6 +261,17 @@ namespace ATEAMS {
 			);
 		};
 
+		template<typename RingLike>
+		inline void SparseRightMultiplication(
+			SparseMatrix<RingLike>& A,
+			SparseVector<RingLike>& x,
+			SparseVector<RingLike>& r,
+			Ring* R,
+			ComputeResources<RingLike>& resources
+		) {
+			OpenMPSparseRightMultiplication(A, x, r, R, resources);
+		}
+
 
 		template<typename RingLike>
 		inline SparseVector<RingLike> SparseRightMultiplication(
@@ -270,6 +281,54 @@ namespace ATEAMS {
 			ComputeResources<RingLike>& resources
 		) {
 			return OpenMPSparseRightMultiplication(A, x, R, resources);
+		}
+
+
+		/**
+		 * @brief Sparse (right) matrix multiplication \f$ A \vec x \f$, performed
+		 * 	by computing dot products \f$A_i \cdot \vec x\f$ in parallel. Uses
+		 *  OpenMP.
+		 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
+		 * 
+		 * @param A Matrix.
+		 * @param x Input vector.
+		 * @param r Output vector.
+		 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
+		 * @param resources Compute resources.
+		 * 
+		 * @returns \f$ \vec y = A \vec x \f$.
+		 */
+		template <typename RingLike>
+		inline void OpenMPSparseRightMultiplication(
+			SparseMatrix<RingLike>& A,
+			SparseVector<RingLike>& x,
+			SparseVector<RingLike>& r,
+			Ring* R,
+			ComputeResources<RingLike>& resources
+		) {
+			#ifndef NDEBUG
+				std::cerr << "... reserving space in `r`..." << std::endl;
+			#endif
+
+			r.zero();
+			r.reserve(A.rows.size(), false);
+			r.resize(A.rows.size());
+
+			#ifndef NDEBUG
+				std::cerr << "... multiplying..." << std::endl;
+			#endif
+
+			#pragma omp parallel for schedule(runtime) if(resources.parallel->parallel(A.nrow))
+			for (int i=0; i < A.rows.size(); i++) {
+				r(i) = i;
+				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
+			}
+
+			#ifndef NDEBUG
+				std::cerr << "... compressing..." << std::endl;
+			#endif
+			// OPT: necessary to compress?
+			r.compress();
 		}
 
 		/**
@@ -292,28 +351,8 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
-			using T = typename RingLike::dtype;
-			// SparseVector<RingLike> r;
-			// r.reserve(A.rows.size());
-			// r.resize(A.rows.size());
-
-			// #pragma omp parallel for schedule(runtime) if(resources.parallel->parallel(A.nrow))
-			// for (int i=0; i < A.rows.size(); i++) {
-			// 	r(i) = i;
-			// 	r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
-			// }
-
-			// // OPT: necessary to compress?
-			// r.compress();
-
 			SparseVector<RingLike> r;
-			T rr;
-
-			for (int i=0; i < A.rows.size(); i++) {
-				rr = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
-				if (rr > 0) r.push_back(i, rr);
-			}
-
+			OpenMPSparseRightMultiplication<RingLike>(A, x, r, R, resources);
 			return r;
 		}
 

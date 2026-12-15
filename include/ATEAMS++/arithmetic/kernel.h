@@ -130,7 +130,7 @@ namespace ATEAMS::arithmetic {
 	 * @param resources Reference to a @ref arithmetic::ComputeResources instance.
 	 */
 	template <typename RingLike>
-	inline SparseVector<RingLike> SubmatrixKernelSample(
+	inline void SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& sample,
 		Ring* R,

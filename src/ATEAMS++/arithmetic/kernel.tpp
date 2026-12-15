@@ -32,22 +32,19 @@ namespace ATEAMS::arithmetic {
 		SparseVector<RingLike> rcoeffs;
 		rcoeffs.reserve(K.ncol, false);
 		rcoeffs.resize(K.ncol);
-		
-		// For each element of the kernel, sample a uniform random element of
-		// the coefficient ring.
-		constexpr int TTRATIO = TASK_THREAD_RATIO;
-		const int THREADS = omp_get_max_threads();
-		bool parallel = K.ncol >= TASK_THREAD_RATIO*THREADS;
-		parallel &= RNGs.size() > 1;
 
-		#pragma omp parallel for firstprivate(intuniform) schedule(runtime) if(parallel)
+		#pragma omp parallel for firstprivate(intuniform) schedule(runtime) if(resources.parallel->parallel(K.ncol) && RNGs.size() > 1)
 		for (int i=0; i < K.ncol; i++) {
 			rcoeffs(i) = i;
 			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);
 		}
 
+		#ifndef NDEBUG
+			std::cerr << "created a vector of random coefficients. multiplying..." << std::endl;
+		#endif
+
 		// Perform the multiplication.
-		r = SparseRightMultiplication<RingLike>(K, rcoeffs, R, resources);
+		SparseRightMultiplication<RingLike>(K, rcoeffs, r, R, resources);
 	}
 
 
@@ -93,7 +90,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for simd schedule(static) if(resources.parallel->parallel(include.size()))
+		#pragma omp parallel for schedule(runtime) if(resources.parallel->parallel(include.size()))
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		#ifndef NDEBUG
@@ -126,6 +123,20 @@ namespace ATEAMS::arithmetic {
 		std::vector<std::mt19937> RNGs = {RNG};
 		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources);
 		return sample;
+	}
+
+	template <typename RingLike>
+	inline void SubmatrixKernelSample(
+		SparseMatrix<RingLike>& A,
+		SparseVector<RingLike>& sample,
+		Ring* R,
+		vector<int>& include,
+		std::uniform_int_distribution<int>& intuniform,
+		std::mt19937& RNG,
+		ComputeResources<RingLike>& resources
+	) {
+		std::vector<std::mt19937> RNGs = {RNG};
+		SubmatrixKernelSample<RingLike>(A, sample, R, include, intuniform, RNGs, resources);
 	}
 
 
