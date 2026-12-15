@@ -496,7 +496,7 @@ namespace ATEAMS::arithmetic {
 			std::vector<int> lookup;
 			std::vector<bool> zeroed;
 			std::vector<int> remapping;
-			int threshold = 1e4;
+			int threshold = TASK_THREAD_RATIO*omp_get_max_threads();
 
 			/**
 			 * @struct PHATContainers
@@ -549,6 +549,8 @@ namespace ATEAMS::arithmetic {
 				std::fill(this->lookup.begin(), this->lookup.end(), 0);
 				std::fill(this->zeroed.begin(), this->zeroed.end(), false);
 			}
+
+			inline bool parallel(const size_t& N) { return this->enabled && N >= this->threshold; };
 	};
 
 	/**

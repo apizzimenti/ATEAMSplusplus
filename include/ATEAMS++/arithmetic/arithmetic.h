@@ -292,27 +292,34 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
+			using T = typename RingLike::dtype;
+			// SparseVector<RingLike> r;
+			// r.reserve(A.rows.size());
+			// r.resize(A.rows.size());
+
+			// #pragma omp parallel for schedule(runtime) if(resources.parallel->parallel(A.nrow))
+			// for (int i=0; i < A.rows.size(); i++) {
+			// 	r(i) = i;
+			// 	r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
+			// }
+
+			// // OPT: necessary to compress?
+			// r.compress();
+
 			SparseVector<RingLike> r;
-			r.reserve(A.rows.size());
-			r.resize(A.rows.size());
+			T rr;
 
-			// Compute the dot products in parallel.
-			constexpr int TTRATIO = TASK_THREAD_RATIO;
-			bool parallel = A.rows.size() >= TASK_THREAD_RATIO * omp_get_max_threads();
-
-			#pragma omp parallel for schedule(runtime) if(parallel)
 			for (int i=0; i < A.rows.size(); i++) {
-				r(i) = i;
-				r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
+				rr = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R, resources);
+				if (rr > 0) r.push_back(i, rr);
 			}
-
-			r.compress();
 
 			return r;
 		}
 
 
 		/**
+		 * @deprecated OpenMP is better.
 		 * @brief Sparse (right) matrix multiplication \f$ A \vec x \f$, performed
 		 * 	by computing dot products \f$A_i \cdot \vec x\f$ in parallel. Uses
 		 *  `BS::thread_pool`.
@@ -434,9 +441,6 @@ namespace ATEAMS {
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
 				A, R->ring, resources.opt, resources.helpers->SHB, resources.sparsemath
 			);
-			// return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
-			// 	A, R->ring, resources.opt, resources.helpers->SHB
-			// );
 		};
 
 		/**
@@ -458,7 +462,12 @@ namespace ATEAMS {
 			SparsePivots& pivots,
 			ComputeResources<RingLike>& resources
 		) {
-			return SparseRREF::sparse_mat_rref_kernel<typename RingLike::dtype,INDEX>(A, pivots, R->ring, resources.opt);
+			return SparseRREF::sparse_mat_rref_kernel<typename RingLike::dtype,INDEX>(
+				A,
+				pivots,
+				R->ring,
+				resources.opt
+			);
 		};
 
 
@@ -484,10 +493,9 @@ namespace ATEAMS {
 					resources.opt->pool.get_thread_count(), A.ncol
 				);
 			}
-			
+
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
-			return SparseMatrixRREFKernel(A, R, pivots, resources);
-			// return SparseRREF::sparse_mat_rref_kernel<typename RingLike::dtype,INDEX>(A, pivots, R->ring, resources.opt);
+			return SparseMatrixRREFKernel<RingLike>(A, R, pivots, resources);
 		};
 	};
 }

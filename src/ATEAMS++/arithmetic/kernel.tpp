@@ -35,7 +35,12 @@ namespace ATEAMS::arithmetic {
 		
 		// For each element of the kernel, sample a uniform random element of
 		// the coefficient ring.
-		#pragma omp parallel for firstprivate(intuniform) schedule(static) if(resources.parallel->enabled && RNGs.size() > 1 && K.ncol > resources.parallel->threshold)
+		constexpr int TTRATIO = TASK_THREAD_RATIO;
+		const int THREADS = omp_get_max_threads();
+		bool parallel = K.ncol >= TASK_THREAD_RATIO*THREADS;
+		parallel &= RNGs.size() > 1;
+
+		#pragma omp parallel for firstprivate(intuniform) schedule(runtime) if(parallel)
 		for (int i=0; i < K.ncol; i++) {
 			rcoeffs(i) = i;
 			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);
@@ -88,7 +93,7 @@ namespace ATEAMS::arithmetic {
 		// Instantiate a new matrix, copy in the rows to be included.
 		SparseMatrix<RingLike> S(include.size(), A.ncol), kernel;
 
-		#pragma omp parallel for simd schedule(static) if(resources.parallel->enabled && include.size() > resources.parallel->threshold)
+		#pragma omp parallel for simd schedule(static) if(resources.parallel->parallel(include.size()))
 		for (int r=0; r < include.size(); r++) S[r] = A[include[r]];
 
 		#ifndef NDEBUG
@@ -173,7 +178,7 @@ namespace ATEAMS::arithmetic {
 		// the coefficients vector.
 		nonzero.resize(coefficients.size());
 		
-		#pragma omp parallel for schedule(static) if(coefficients.size() > resources.parallel->threshold)
+		#pragma omp parallel for schedule(static) if(resources.parallel->parallel(coefficients.size()))
 		for (int i=0; i < coefficients.size(); i++) nonzero[i] = coefficients(i);
 	}
 }

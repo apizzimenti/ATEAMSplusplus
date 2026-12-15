@@ -58,8 +58,8 @@ inline void key_listener(std::atomic<bool>& stop_flag) {
 
 
 // Helper method for printing SparseRREF matrices.
-template <typename T>
-void printSparseRREFmat(ATEAMS::SparseMatrix<T> A) {
+template <typename RingLike>
+void printSparseRREFmat(ATEAMS::SparseMatrix<RingLike> A) {
 	int rows, columns;
 	rows = A.nrow;
 	columns = A.ncol;
