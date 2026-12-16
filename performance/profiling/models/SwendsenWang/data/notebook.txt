@@ -1023,3 +1023,39 @@ Experimental Geometry Lab with these technical specifications:
 
 		The modifications here marginally decrease performance. We should try
 		one last thing: cached arithmetic.
+
+
+
+
+################################################################################
+## TRIAL U #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial T.
+			• Implements cached, hard-coded (compile-time), and default arithmetic
+			  in SparseRREF and ATEAMS.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:f50f392
+            • SparseRREF apizzimenti/performance/blocking:e5ddf7f
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:32s, slower than only Trials R and S.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance. We should try
+		one last thing: cached arithmetic.

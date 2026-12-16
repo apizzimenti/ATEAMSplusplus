@@ -1,24 +1,24 @@
-# started on Mon Dec 14 17:01:56 2026
+# started on Wed Dec 16 11:13:20 2026
 
 
- Performance counter stats for './build/profiling.SwendsenWang meglTower 16 4 3 100 1797285716 ./performance/profiling/models/SwendsenWang/data/profiler.metadata.json':
+ Performance counter stats for './build/profiling.SwendsenWang meglTower 16 4 3 100 1797437600 ./performance/profiling/models/SwendsenWang/data/profiler.metadata.json':
 
- 8,871,782,016,928      task-clock                       #   33.040 CPUs utilized             
-         7,723,424      context-switches                 #  870.561 /sec                      
-           939,070      cpu-migrations                   #  105.849 /sec                      
-        38,528,791      page-faults                      #    4.343 K/sec                     
-17,592,356,991,171      instructions                     #    0.52  insn per cycle            
-                                                  #    0.19  stalled cycles per insn     (71.43%)
-34,016,563,096,067      cycles                           #    3.834 GHz                         (71.43%)
- 3,407,395,839,143      stalled-cycles-frontend          #   10.02% frontend cycles idle        (71.43%)
- 2,869,985,522,680      branches                         #  323.496 M/sec                       (71.43%)
-   155,717,521,900      branch-misses                    #    5.43% of all branches             (71.43%)
- 8,595,542,207,615      L1-dcache-loads                  #  968.863 M/sec                       (71.43%)
-   581,976,787,461      L1-dcache-load-misses            #    6.77% of all L1-dcache accesses   (71.43%)
+ 9,191,525,836,560      task-clock                       #   32.552 CPUs utilized             
+         7,842,748      context-switches                 #  853.259 /sec                      
+           920,851      cpu-migrations                   #  100.185 /sec                      
+        40,049,219      page-faults                      #    4.357 K/sec                     
+17,720,836,711,654      instructions                     #    0.50  insn per cycle            
+                                                  #    0.17  stalled cycles per insn     (71.43%)
+35,330,296,813,084      cycles                           #    3.844 GHz                         (71.43%)
+ 3,092,832,158,498      stalled-cycles-frontend          #    8.75% frontend cycles idle        (71.44%)
+ 2,918,750,777,130      branches                         #  317.548 M/sec                       (71.43%)
+   159,962,103,302      branch-misses                    #    5.48% of all branches             (71.43%)
+ 8,429,840,852,218      L1-dcache-loads                  #  917.132 M/sec                       (71.43%)
+   585,371,056,581      L1-dcache-load-misses            #    6.94% of all L1-dcache accesses   (71.43%)
 
-     268.517789789 seconds time elapsed
+     282.362517723 seconds time elapsed
 
-    8388.395579000 seconds user
-     496.316637000 seconds sys
+    8704.425207000 seconds user
+     500.296751000 seconds sys
 
 
