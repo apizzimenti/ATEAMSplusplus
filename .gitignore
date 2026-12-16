@@ -14,6 +14,7 @@ performance/timing
 performance/profiling/persistence
 performance/**/*.py
 performance/**/*.nb
+performance/**/*.txt
 
 *megltower*
 *pangolin*
