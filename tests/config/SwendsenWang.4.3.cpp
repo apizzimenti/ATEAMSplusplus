@@ -1,4 +1,16 @@
 
+
+#ifndef _SPARSERREF_PRECOMP_MATH
+	#define _SPARSERREF_PRECOMP_MATH
+	#include <array>
+	
+	static inline constexpr std::array<std::array<unsigned long,3>,3> _ADDITION = {{ { 0, 1, 2 }, { 1, 2, 0 }, { 2, 0, 1 }  }};
+	static inline constexpr std::array<std::array<unsigned long,3>,3> _MULTIPLICATION = {{ { 0, 0, 0 }, { 0, 1, 2 }, { 0, 2, 1 }  }};
+	static inline constexpr std::array<unsigned long,3> _NEGATION = { 0, 2, 1 };
+	static inline constexpr std::array<unsigned long,3> _INVERSION = { 0, 1, 2 };
+
+#endif
+
 #include "config.4.3.h"
 #include "tests.h"
 

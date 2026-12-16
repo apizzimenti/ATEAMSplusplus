@@ -37,7 +37,7 @@ list(APPEND MODELS.TESTING
 )
 
 list(APPEND CONFIG.TESTING
-	# "SwendsenWang"
+	"SwendsenWang"
 	# "Bernoulli"
 )
 
