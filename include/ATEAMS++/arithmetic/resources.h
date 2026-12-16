@@ -12,11 +12,8 @@
 	#include <omp.h>
 #endif
 
-// #if !defined(TASK_THREAD_RATIO)
-// 	#define TASK_THREAD_RATIO 16;
-// #endif
-
 #include <thread>
+#include <array>
 
 
 namespace ATEAMS::arithmetic {
@@ -45,7 +42,7 @@ namespace ATEAMS::arithmetic {
 
 			SparseRREFHelpers() { };
 
-			void initializeSHB(int threads, int columns) {
+			void initializeSHB(const int& threads, const int& columns) {
 				this->SHB.alloc(threads, columns);
 				this->SHBIsInitialized = true;
 			}
@@ -173,7 +170,7 @@ namespace ATEAMS::arithmetic {
 			 * @param samples (Reference to) preallocated vector of samples.
 			 */
 			template <typename E, typename D, typename T>
-			inline void fill(E& engine, D& distribution, std::vector<T>& samples) {
+			static inline void fill(E& engine, D& distribution, std::vector<T>& samples) {
 				std::generate(samples.begin(), samples.end(), [&]() {
 					return distribution(engine);
 				});
@@ -231,7 +228,7 @@ namespace ATEAMS::arithmetic {
 			std::vector<int> lookup;
 			std::vector<bool> zeroed;
 			std::vector<int> remapping;
-			int threshold = 1e4;
+			int threshold = TASK_THREAD_RATIO*omp_get_max_threads();
 
 			/**
 			 * @struct PHATContainers
@@ -284,6 +281,8 @@ namespace ATEAMS::arithmetic {
 				std::fill(this->lookup.begin(), this->lookup.end(), 0);
 				std::fill(this->zeroed.begin(), this->zeroed.end(), false);
 			}
+
+			inline bool parallel(const size_t& N) { return this->enabled && N >= this->threshold; };
 	};
 
 	/**
@@ -421,7 +420,7 @@ namespace ATEAMS::arithmetic {
 				this->opt->shrink_memory = false;
 
 				// Create typed containers, even if they aren't used.
-				this->typed->threading(this->opt->pool.get_thread_count());
+				this->typed->threading(omp_get_max_threads());
 				
 				return std::thread(key_listener, std::ref(this->opt->abort));
 			};
