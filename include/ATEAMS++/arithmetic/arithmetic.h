@@ -27,7 +27,7 @@ namespace ATEAMS {
 		 * @returns \f$(u \cdot v) \in R\f$.
 		 */
 		template <typename RingLike>
-		inline typename RingLike::dtype SparseVectorDot(
+		static inline typename RingLike::dtype SparseVectorDot(
 			SparseVector<RingLike>& u,
 			const SparseVector<RingLike>& v,
 			Ring* R
@@ -48,7 +48,7 @@ namespace ATEAMS {
 		 * @returns \f$(u \cdot v) \in R\f$.
 		 */
 		template <typename RingLike>
-		inline typename RingLike::dtype SparseVectorDot(
+		static inline typename RingLike::dtype SparseVectorDot(
 			const SparseVector<RingLike>& u,
 			const SparseVector<RingLike>& v,
 			Ring* R,
@@ -138,7 +138,7 @@ namespace ATEAMS {
 		 * @param resources Computing resources with cached arithmetic tables.
 		 */
 		template <typename RingLike>
-		inline void SparseVectorAddition(
+		static inline void SparseVectorAddition(
 			SparseVector<RingLike>& u,
 			SparseVector<RingLike>& v,
 			Ring* R,
@@ -251,7 +251,7 @@ namespace ATEAMS {
 		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
-		inline SparseVector<RingLike> SparseRightMultiplication(
+		static inline SparseVector<RingLike> SparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			Ring* R
@@ -262,7 +262,7 @@ namespace ATEAMS {
 		};
 
 		template<typename RingLike>
-		inline void SparseRightMultiplication(
+		static inline void SparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			SparseVector<RingLike>& r,
@@ -274,7 +274,7 @@ namespace ATEAMS {
 
 
 		template<typename RingLike>
-		inline SparseVector<RingLike> SparseRightMultiplication(
+		static inline SparseVector<RingLike> SparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			Ring* R,
@@ -299,7 +299,7 @@ namespace ATEAMS {
 		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
-		inline void OpenMPSparseRightMultiplication(
+		static inline void OpenMPSparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			SparseVector<RingLike>& r,
@@ -333,7 +333,7 @@ namespace ATEAMS {
 		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
-		inline SparseVector<RingLike> OpenMPSparseRightMultiplication(
+		static inline SparseVector<RingLike> OpenMPSparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			Ring* R,
@@ -360,7 +360,7 @@ namespace ATEAMS {
 		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
-		inline SparseVector<RingLike> PoolSparseRightMultiplication(
+		static inline SparseVector<RingLike> PoolSparseRightMultiplication(
 			SparseMatrix<RingLike>& A,
 			SparseVector<RingLike>& x,
 			Ring* R,
@@ -432,7 +432,7 @@ namespace ATEAMS {
 		 * @param resources Compute resources.
 		 */
 		template <typename RingLike>
-		inline void SparseVectorRescaling(
+		static inline void SparseVectorRescaling(
 			typename RingLike::dtype a,
 			SparseVector<RingLike>& x,
 			Ring* R,
@@ -455,7 +455,7 @@ namespace ATEAMS {
 		 * @returns \f$ \RREF(A) \f$.
 		 */
 		template <typename RingLike>
-		inline SparsePivots SparseMatrixRREF(
+		static inline SparsePivots SparseMatrixRREF(
 			SparseMatrix<RingLike>& A,
 			Ring* R,
 			ComputeResources<RingLike>& resources
@@ -483,7 +483,7 @@ namespace ATEAMS {
 		 * @returns \f$ \ker(A) \f$.
 		 */
 		template <typename RingLike>
-		inline SparseMatrix<RingLike> SparseMatrixRREFKernel(
+		static inline SparseMatrix<RingLike> SparseMatrixRREFKernel(
 			SparseMatrix<RingLike>& A,
 			Ring* R,
 			SparsePivots& pivots,
@@ -509,16 +509,14 @@ namespace ATEAMS {
 		 * @returns \f$ \ker(\RREF(A)) \f$.
 		 */
 		template <typename RingLike>
-		inline SparseMatrix<RingLike> SparseMatrixKernel(
+		static inline SparseMatrix<RingLike> SparseMatrixKernel(
 			SparseMatrix<RingLike>& A,
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
 			// Initialize the reusable SparseRREF Schur buffer if it isnt' already.
 			if (!resources.helpers->SHBIsInitialized) {
-				resources.helpers->initializeSHB(
-					resources.opt->pool.get_thread_count(), A.ncol
-				);
+				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
 			}
 
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);

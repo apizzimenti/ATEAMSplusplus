@@ -1049,13 +1049,16 @@ Experimental Geometry Lab with these technical specifications:
     ## OBSERVATIONS ############################################################
     ############################################################################
 
-        • Used ~30 CPUs.
-		• Took 4m:32s, slower than only Trials R and S.
+        • Used ~32.5 CPUs.
+		• Took 4m:42s, slower than only Trials R, S, and T. This may be due to
+		  virtual function call overhead; will try marking functions as `static`,
+		  `override`, and `final` where applicable.
 
 
     ############################################################################
     ## CONCLUSIONS #############################################################
     ############################################################################
 
-		The modifications here marginally decrease performance. We should try
-		one last thing: cached arithmetic.
+		The modifications here marginally decrease performance. Will try marking
+		functions as `static`, `override`, and `final` where applicable. Will
+		also try different modes of arithmetic.

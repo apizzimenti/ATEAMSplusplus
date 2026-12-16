@@ -48,7 +48,7 @@ if(NOT DEBUGGER)
 
 
 	if(PROFILE)
-		list(APPEND BASE_COMPILE_OPTIONS -g -Ofast -fno-omit-frame-pointer)
+		list(APPEND BASE_COMPILE_OPTIONS -g -O2 -fno-omit-frame-pointer -fno-optimize-sibling-calls)
 
 		set(PROFILE_COMPILE_OPTIONS "${BASE_COMPILE_OPTIONS}")
 		set(PROFILE_LINK_OPTIONS "${BASE_COMPILE_OPTIONS}")

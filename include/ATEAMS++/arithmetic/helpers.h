@@ -17,7 +17,7 @@ namespace ATEAMS::arithmetic::helpers {
 	 * 	deduplication in parallel; optional, default is \f$10^4\f$.
 	 */
 	template <typename T>
-	inline void deduplicate(std::vector<T>& v) {
+	static inline void deduplicate(std::vector<T>& v) {
 		// Check whether this should be done in parallel or not.
 		constexpr int TTRATIO = TASK_THREAD_RATIO;
 		bool parallel = v.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
@@ -40,7 +40,7 @@ namespace ATEAMS::arithmetic::helpers {
 	 * @param size Known size for r.
 	 */
 	template <typename T>
-	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int size) {
+	static inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r, int size) {
 
 		// Check whether this should be done in parallel or not.
 		constexpr int TTRATIO = TASK_THREAD_RATIO;
@@ -75,30 +75,30 @@ namespace ATEAMS::arithmetic::helpers {
 	 * @param r Output.
 	 */
 	template <typename T>
-	inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r) {
+	static inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r) {
 		diff<T>(A, B, r, A.size());
-		// r.resize(A.size());
+			// r.resize(A.size());
 
-		// // Check whether this should be done in parallel or not.
-		// constexpr int TTRATIO = TASK_THREAD_RATIO;
-		// bool parallel = A.size() + B.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
+			// // Check whether this should be done in parallel or not.
+			// constexpr int TTRATIO = TASK_THREAD_RATIO;
+			// bool parallel = A.size() + B.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
 
-		// if (parallel) {
-		// 	auto end = std::set_difference(
-		// 		std::execution::par_unseq,
-		// 		A.begin(), A.end(),
-		// 		B.begin(), B.end(),
-		// 		r.begin()
-		// 	);
+			// if (parallel) {
+			// 	auto end = std::set_difference(
+			// 		std::execution::par_unseq,
+			// 		A.begin(), A.end(),
+			// 		B.begin(), B.end(),
+			// 		r.begin()
+			// 	);
 
-		// 	r.erase(end, diff.end());
-		// } else {
-		// 	std::set_difference(
-		// 		A.begin(), A.end(),
-		// 		B.begin(), B.end(),
-		// 		std::inserter(r, r.begin())
-		// 	);
-		// }
+			// 	r.erase(end, diff.end());
+			// } else {
+			// 	std::set_difference(
+			// 		A.begin(), A.end(),
+			// 		B.begin(), B.end(),
+			// 		std::inserter(r, r.begin())
+			// 	);
+			// }
 	}
 }
 

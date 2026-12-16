@@ -20,7 +20,7 @@ using namespace std;
 namespace ATEAMS::arithmetic {
 
 	template <typename RingLike>
-	inline void RandomLinearCombination(
+	static inline void RandomLinearCombination(
 		SparseMatrix<RingLike>& K,
 		SparseVector<RingLike>& r,
 		Ring* R,
@@ -45,7 +45,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline SparseVector<RingLike> RandomLinearCombination(
+	static inline SparseVector<RingLike> RandomLinearCombination(
 		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
@@ -60,7 +60,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline SparseVector<RingLike> RandomLinearCombination(
+	static inline SparseVector<RingLike> RandomLinearCombination(
 		SparseMatrix<RingLike>& K,
 		Ring* R,
 		std::uniform_int_distribution<int>& intuniform,
@@ -74,7 +74,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline void SubmatrixKernelSample(
+	static inline void SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& sample,
 		Ring* R,
@@ -107,7 +107,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline SparseVector<RingLike> SubmatrixKernelSample(
+	static inline SparseVector<RingLike> SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		Ring* R,
 		vector<int>& include,
@@ -122,7 +122,7 @@ namespace ATEAMS::arithmetic {
 	}
 
 	template <typename RingLike>
-	inline void SubmatrixKernelSample(
+	static inline void SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& sample,
 		Ring* R,
@@ -137,7 +137,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline SparseVector<RingLike> SubmatrixKernelSample(
+	static inline SparseVector<RingLike> SubmatrixKernelSample(
 		SparseMatrix<RingLike>& A,
 		Ring* R,
 		vector<int>& include,
@@ -152,7 +152,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline void NonzeroIndices(
+	static inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
 		std::vector<int>& nonzero,
@@ -170,7 +170,7 @@ namespace ATEAMS::arithmetic {
 
 
 	template <typename RingLike>
-	inline void NonzeroIndices(
+	static inline void NonzeroIndices(
 		SparseMatrix<RingLike>& A,
 		SparseVector<RingLike>& x,
 		std::vector<int>& nonzero,

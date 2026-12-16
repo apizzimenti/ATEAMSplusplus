@@ -45,7 +45,7 @@ namespace ATEAMS::arithmetic {
 
 			SparseRREFHelpers() { };
 
-			void initializeSHB(int threads, int columns) {
+			void initializeSHB(const int& threads, const int& columns) {
 				this->SHB.alloc(threads, columns);
 				this->SHBIsInitialized = true;
 			}
@@ -173,7 +173,7 @@ namespace ATEAMS::arithmetic {
 			 * @param samples (Reference to) preallocated vector of samples.
 			 */
 			template <typename E, typename D, typename T>
-			inline void fill(E& engine, D& distribution, std::vector<T>& samples) {
+			static inline void fill(E& engine, D& distribution, std::vector<T>& samples) {
 				std::generate(samples.begin(), samples.end(), [&]() {
 					return distribution(engine);
 				});
@@ -443,7 +443,7 @@ namespace ATEAMS::arithmetic {
 				this->opt->shrink_memory = false;
 
 				// Create typed containers, even if they aren't used.
-				this->typed->threading(this->opt->pool.get_thread_count());
+				this->typed->threading(omp_get_max_threads());
 				
 				return std::thread(key_listener, std::ref(this->opt->abort));
 			};

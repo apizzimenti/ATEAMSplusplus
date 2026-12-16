@@ -221,32 +221,32 @@ namespace ATEAMS::arithmetic {
 					const T& a,
 					const T& b,
 					const AbstractRing& F
-				) const override { return ADDITION[a][b]; }
+				) const override final { return ADDITION[a][b]; }
 
 				inline T subtract(
 					const T& a,
 					const T& b,
 					const AbstractRing& F
-				) const override { return ADDITION[a][NEGATION[b]]; }
+				) const override final { return ADDITION[a][NEGATION[b]]; }
 
 				inline T multiply(
 					const T& a,
 					const T& b,
 					const AbstractRing& F
-				) const override { return MULTIPLICATION[a][b]; }
+				) const override final { return MULTIPLICATION[a][b]; }
 
 				inline T multiply(
 					const T& a,
 					const T& b,
 					const T& precomp,
 					const AbstractRing& F
-				) const override { return MULTIPLICATION[a][b]; }
+				) const override final { return MULTIPLICATION[a][b]; }
 
-				inline T negate(const T& a, const AbstractRing& F) const override {
+				inline T negate(const T& a, const AbstractRing& F) const override final {
 					return NEGATION[a];
 				}
 
-				inline T invert(const T& a, const AbstractRing& F) const override {
+				inline T invert(const T& a, const AbstractRing& F) const override final {
 					return INVERSION[a];
 				}
 
@@ -254,7 +254,7 @@ namespace ATEAMS::arithmetic {
 					SparseVector<RingLike>& u,
 					const T& a,
 					const AbstractRing& F
-				) const override {
+				) const override final {
 					_vectorRescale<RingLike,ATable>(u, a, MULTIPLICATION);
 				}
 
@@ -262,7 +262,7 @@ namespace ATEAMS::arithmetic {
 					SparseVector<RingLike>& u,
 					SparseVector<RingLike>& v,
 					const AbstractRing& F
-				) const override {
+				) const override final {
 					_vectorAdd<RingLike,ATable>(u, v, ADDITION);
 				}
 
@@ -282,7 +282,7 @@ namespace ATEAMS::arithmetic {
 					SparseVector<RingLike>& v,
 					const T& a,
 					const AbstractRing& F
-				) const override {
+				) const override final {
 					return vectorAddAndMultiply(u, v, NEGATION[a], F);
 				}
 		};
@@ -310,20 +310,20 @@ namespace ATEAMS::arithmetic {
 				inversion(inversion)
 			{ };
 
-			inline T add(const T& a, const T& b, const AbstractRing& F) const override { return this->addition[a][b]; }
-			inline T subtract(const T& a, const T& b, const AbstractRing& F) const override { return this->addition[a][this->negation[b]]; }
+			inline T add(const T& a, const T& b, const AbstractRing& F) const override final { return this->addition[a][b]; }
+			inline T subtract(const T& a, const T& b, const AbstractRing& F) const override final { return this->addition[a][this->negation[b]]; }
 
-			inline T multiply(const T& a, const T& b, const AbstractRing& F) const override { return this->multiplication[a][b]; }
-			inline T multiply(const T& a, const T& b, const T& precomp, const AbstractRing& F) const override { return this->multiplication[a][b]; };
+			inline T multiply(const T& a, const T& b, const AbstractRing& F) const override final { return this->multiplication[a][b]; }
+			inline T multiply(const T& a, const T& b, const T& precomp, const AbstractRing& F) const override final { return this->multiplication[a][b]; };
 
-			inline T negate(const T& a, const AbstractRing& F) const override { return this->negation[a]; }
-			inline T invert(const T& a, const AbstractRing& F) const override { return this->inversion[a]; }
+			inline T negate(const T& a, const AbstractRing& F) const override final { return this->negation[a]; }
+			inline T invert(const T& a, const AbstractRing& F) const override final { return this->inversion[a]; }
 
 			inline void vectorRescale(
 				SparseVector<RingLike>& u,
 				const T& a,
 				const AbstractRing& F
-			) const override {
+			) const override final {
 				_vectorRescale<RingLike,Table<T>>(u, a, this->multiplication);
 			}
 
@@ -331,7 +331,7 @@ namespace ATEAMS::arithmetic {
 				SparseVector<RingLike>& u,
 				SparseVector<RingLike>& v,
 				const AbstractRing& F
-			) const override {
+			) const override final {
 				_vectorAdd<RingLike,Table<T>>(u, v, this->addition);
 			}
 
@@ -351,7 +351,7 @@ namespace ATEAMS::arithmetic {
 				SparseVector<RingLike>& v,
 				const T& a,
 				const AbstractRing& F
-			) const override {
+			) const override final {
 				return _vectorAddAndMultiply<RingLike,Table<T>>(
 					u, v, this->negation[a], this->addition, this->multiplication
 				);
@@ -366,16 +366,16 @@ namespace ATEAMS::arithmetic {
 
 			Boolean() { };
 
-			inline T add(const T& a, const T& b, const AbstractRing& F) const override { return a!=b; }
-			inline T subtract(const T& a, const T& b, const AbstractRing& F) const override { return add(a,b); }
+			inline T add(const T& a, const T& b, const AbstractRing& F) const override final { return a!=b; }
+			inline T subtract(const T& a, const T& b, const AbstractRing& F) const override final { return add(a,b); }
 
-			inline T multiply(const T& a, const T& b, const AbstractRing& F) const override { return a&b; }
-			inline T multiply(const T& a, const T& b, const T& precomp, const AbstractRing& F) const override { return multiply(a,b); }
+			inline T multiply(const T& a, const T& b, const AbstractRing& F) const override final { return a&b; }
+			inline T multiply(const T& a, const T& b, const T& precomp, const AbstractRing& F) const override final { return multiply(a,b); }
 
-			inline T negate(const T& a, const AbstractRing& F) const override { return a; }
-			inline T invert(const T& a, const AbstractRing& F) const override { return !a; }
+			inline T negate(const T& a, const AbstractRing& F) const override final { return a; }
+			inline T invert(const T& a, const AbstractRing& F) const override final { return !a; }
 
-			inline void vectorRescale(SparseVector<RingLike>& X, const T& a, const AbstractRing& F) const override {
+			inline void vectorRescale(SparseVector<RingLike>& X, const T& a, const AbstractRing& F) const override final {
 				if (!a) X.zero();
 			}
 
@@ -383,7 +383,7 @@ namespace ATEAMS::arithmetic {
 				SparseVector<RingLike>& u,
 				const SparseVector<RingLike>& v,
 				const AbstractRing& F
-			) const override {
+			) const override final {
 				sparse_vec_add<INDEX>(u, v, F);
 			}
 
@@ -391,7 +391,7 @@ namespace ATEAMS::arithmetic {
 				SparseVector<RingLike>& u,
 				const SparseVector<RingLike>& v,
 				const T& a, const AbstractRing& F
-			) const override {
+			) const override final {
 				return sparse_vec_add<INDEX>(u, v, F);
 			}
 	};
