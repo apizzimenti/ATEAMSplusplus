@@ -881,3 +881,184 @@ Experimental Geometry Lab with these technical specifications:
 		variable amounts of time to reduce — disabling parallelism above even
 		a moderate threshold can induce significant performance decrease.
 		Consider reducing the task/thread ratio markedly.
+
+
+
+
+
+
+################################################################################
+## TRIAL R #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial Q.
+			• Reducing the task/thread ratio to 8.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:eccb458
+            • SparseRREF apizzimenti/performance/blocking:2dec8ee
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:23s, faster than all previous Trials.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally increase performance.
+
+
+
+
+
+################################################################################
+## TRIAL S #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial Q.
+			• Reducing the task/thread ratio to 4.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4dd7dde
+            • SparseRREF apizzimenti/performance/blocking:05b1988
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:31s, slower than only Trial R.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance. We should try
+		one last thing: cached arithmetic.
+
+
+
+################################################################################
+## TRIAL T #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial S.
+			• Implements cached integer arithmetic
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4dd7dde
+            • SparseRREF apizzimenti/performance/blocking:05b1988
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:31s, slower than only Trial R.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance as compared to
+		Trial R, and are nearly identical to Trial . We should try
+		one last thing: cached arithmetic.
+
+
+
+
+################################################################################
+## TRIAL T #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial S.
+			• Implements cached integer arithmetic
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:4dd7dde
+            • SparseRREF apizzimenti/performance/blocking:05b1988
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~30 CPUs.
+		• Took 4m:32s, slower than only Trials R and S.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance. We should try
+		one last thing: cached arithmetic.
+
+
+
+
+################################################################################
+## TRIAL U #####################################################################
+################################################################################
+
+    ############################################################################
+    ## SPECIFICATION ###########################################################
+    ############################################################################
+
+        Differs from Control by:
+            • All specifications of trial T.
+			• Implements cached, hard-coded (compile-time), and default arithmetic
+			  in SparseRREF and ATEAMS.
+        
+        Commits:
+            • ATEAMS++ apizzimenti/feature/pre-configuration:f50f392
+            • SparseRREF apizzimenti/performance/blocking:e5ddf7f
+
+
+    ############################################################################
+    ## OBSERVATIONS ############################################################
+    ############################################################################
+
+        • Used ~32.5 CPUs.
+		• Took 4m:42s, slower than only Trials R, S, and T. This may be due to
+		  virtual function call overhead; will try marking functions as `static`,
+		  `override`, and `final` where applicable.
+
+
+    ############################################################################
+    ## CONCLUSIONS #############################################################
+    ############################################################################
+
+		The modifications here marginally decrease performance. Will try marking
+		functions as `static`, `override`, and `final` where applicable. Will
+		also try different modes of arithmetic.
