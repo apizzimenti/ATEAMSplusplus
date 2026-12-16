@@ -36,7 +36,7 @@ for MODEL in $MODELS; do
 
 		# Do a dry run, then record data..
 		perf stat -d -o $STAT ./build/profiling.$MODEL $HOST $SCALE $DIMENSION $FIELD $TRIALS $rn $META
-		perf c2c record --call-graph fp -s -o $RECORD ./build/profiling.$MODEL $HOST $SCALE $DIMENSION $FIELD $TRIALS $rn $META
+		perf c2c record -F 99 --call-graph dwarf,16384 -s -o $RECORD ./build/profiling.$MODEL $HOST $SCALE $DIMENSION $FIELD $TRIALS $rn $META
 
 		perf script --input=$RECORD \
 			| c++filt \

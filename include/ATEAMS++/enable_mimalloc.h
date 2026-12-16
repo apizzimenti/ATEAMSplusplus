@@ -6,7 +6,6 @@
 
 // Enables mimalloc.
 #define USE_MIMALLOC 1
-
 #endif
 
 /** @endcond */
