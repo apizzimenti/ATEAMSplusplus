@@ -31,6 +31,19 @@ namespace ATEAMS {
 	/** Type alias for a SparseRREF ring type. */
 	typedef SparseRREF::field_t AbstractRing;
 
+	template <typename T>
+	using Table = std::vector<std::vector<T>>;
+
+	template <typename T>
+	using Lookup = std::vector<T>;
+
+	template <typename T, std::size_t mod>
+	using StaticTable = std::array<std::array<T,mod>,mod>;
+
+	template <typename T, std::size_t mod>
+	using StaticLookup = std::array<T,mod>;
+
+
 	/**
 	 * @class Ring
 	 * @brief Generic algebraic ring.

@@ -4,6 +4,7 @@
 
 
 #include "ATEAMS++/util.h"
+#include "ATEAMS++/arithmetic/arithmetics.h"
 
 #include <SparseRREF/sparse_mat.h>
 #include <SparseRREF/sparse_rref.h>
@@ -14,11 +15,8 @@
 	#include <omp.h>
 #endif
 
-// #if !defined(TASK_THREAD_RATIO)
-// 	#define TASK_THREAD_RATIO 16;
-// #endif
-
 #include <thread>
+#include <array>
 
 
 namespace ATEAMS::arithmetic {
@@ -37,269 +35,6 @@ namespace ATEAMS::arithmetic {
 	 */
 	template <typename RingLike>
 	using SchurHelperBuffer = SparseRREF::schur_helper_buffer<typename RingLike::dtype,INDEX>;
-
-	template <typename RingLike>
-	using Arithmetic = SparseRREF::Arithmetic<typename RingLike::dtype,INDEX>;
-
-	template <typename T>
-	using Table = std::vector<std::vector<T>>;
-
-	template <typename T>
-	using Lookup = std::vector<T>;
-
-	template <typename RingLike>
-	struct Cached: public Arithmetic<RingLike> {
-		public:
-			using T = typename RingLike::dtype;
-
-			Table<T> addition;
-			Table<T> multiplication;
-			Lookup<T> negation;
-			Lookup<T> inversion;
-
-			Cached() { };
-			Cached(
-				Table<T> addition,
-				Table<T> multiplication,
-				Lookup<T> negation,
-				Lookup<T> inversion
-			) : addition(addition),
-				multiplication(multiplication),
-				negation(negation),
-				inversion(inversion)
-			{ };
-
-			inline T add(const T& a, const T& b) { return this->addition[a][b]; }
-			inline T subtract(const T& a, const T& b) { return this->addition[a][this->negation[b]]; }
-
-			inline T multiply(const T& a, const T& b) { return this->multiplication[a][b]; }
-			inline T multiply(const T& a, const T& b, const T& precomp) { return this->multiply(a, b); };
-
-			inline T negate(const T& a) { return this->negation[a]; }
-			inline T invert(const T& a) { return this->inversion[a]; }
-
-			inline void vectorRescale(SparseVector<RingLike>& X, const T& a) {
-				if (a == 1) return;
-				for (size_t i=0; i < X.nnz(); i++) X.entries[i] = multiply(a, X.entries[i]);
-			}
-
-			inline void vectorAdd(SparseVector<RingLike>& u, SparseVector<RingLike>& v) {
-				// If one of the vectors is zero, just return.
-				if (v.nnz() == 0) return;
-				if (u.nnz() == 0) return;
-
-				// Start from the largest index of each vector.
-				size_t left = u.nnz();
-				size_t right = v.nnz();
-				size_t out = u.nnz() + v.nnz();
-
-				// Preallocate enough space to accommodate all entries in both vectors.
-				if (u.alloc() < out) u.reserve(out);
-				u.resize(out);
-
-				while (left > 0 && right > 0) {
-					// If we're pointing to the same index...
-					if (u(left-1) == v(right-1)) {
-						auto entry = this->addition[u[left-1]][v[right-1]];
-
-						// ... and we get a nonzero entry, then the index of this entry
-						// is the same as in the original vector, and the entry is the
-						// result of the arithmetic; we then decrement the `out` pointer...
-						if (entry != 0) {
-							u(out-1) = u(left-1);
-							u[out-1] = entry;
-							out--;
-						}
-
-						// ... and decrement both left and right pointers, since we
-						// found a result in both.
-						left--;
-						right--;
-					}
-					
-					// If we *aren't* pointing at the same index, and the index on the
-					// left is smaller than the index on the right...
-					else if (u(left-1) < v(right-1)) {
-						// ... then we set the index of this entry in the output vector
-						// to the index of the one on the right (since this preserves
-						// the order), then set the entry...
-						u(out-1) = v(right-1);
-						u[out-1] = v[right-1];
-
-						// ... then decrement the right pointer and the out pointer,
-						// since they track together in this case.
-						right--;
-						out--;
-					}
-
-					// Otherwise, the index on the right is smaller than the one on
-					// the left, and we do the same thing as the "else if" from above
-					// but with the roles reversed.
-					else {
-						u(out-1) = u(left-1);
-						u[out-1] = u[left-1];
-						left--;
-						out--;
-					}
-				}
-
-				// Then, while the right pointer is still bigger than zero, write
-				// the remaining entries into the vector.
-				while (right > 0) {
-					u(out-1) = v(right-1);
-					u[out-1] = v[right-1];
-					right--;
-					out--;
-				}
-
-				// Zero out the remaining entries, if there are any.
-				// #pragma omp parallel for default(shared) schedule(static)
-				for (size_t i=left; i < out; i++) u[i] = 0;
-
-				// Canonicalize.
-				u.canonicalize();
-			}
-
-			inline int vectorAddAndMultiply(
-				SparseVector<RingLike>& u,
-				SparseVector<RingLike>& v,
-				const T& a
-			) {
-				if (v.nnz() == 0) return 0;
-
-				if (u.nnz() == 0) {
-					u = v;
-					this->vectorRescale(u, a);
-					return 0;
-				}
-
-				const size_t na = a;
-				size_t left = u.nnz();
-				size_t right = v.nnz();
-				const size_t newout = left + right;
-				size_t out = newout;
-
-				// Preallocate enough space to accommodate all entries in both vectors
-				if (u.alloc() < out) u.reserve(out);
-				u.resize(out);
-
-				while (left > 0 && right > 0) {
-					// If we're pointing to the same index...
-					if (u(left-1) == v(right-1)) {
-						// ... do the multiplication...
-						auto entry = this->add(
-							u[left-1],
-							this->multiply(na, v[right-1])
-						);
-
-						// ... and we get a nonzero entry, then the index of this entry
-						// is the same as in the original vector, and the entry is the
-						// result of the arithmetic; we then decrement the `out` pointer...
-						if (entry != 0) {
-							u(out - 1) = u(left - 1);
-							u[out - 1] = entry;
-							out--;
-						}
-
-						// ... and decrement both left and right pointers, since we
-						// found a result in both.
-						left--;
-						right--;
-					}
-
-					// If we *aren't* pointing at the same index, and the index on the
-					// left is smaller than the index on the right...
-					else if (u(left-1) < v(right-1)) {
-						// ... then we set the index of this entry in the output vector
-						// to the index of the one on the right (since this preserves
-						// the order), then set the entry...
-						u(out-1) = v(right-1);
-						u[out-1] = this->multiply(na, v[right-1]);
-
-						// ... then decrement the right pointer and the out pointer,
-						// since they track together in this case.
-						right--;
-						out--;
-					}
-
-					// Otherwise, the index on the right is smaller than the one on
-					// the left, and we do the same thing as the "else if" from above
-					// but with the roles reversed.
-					else {
-						u(out-1) = u(left-1);
-						u[out-1] = u[left-1];
-						left--;
-						out--;
-					}
-				}
-
-				// Then, while the right pointer is still bigger than zero, write
-				// the remaining entries into the vector.
-				while (right > 0) {
-					u(out-1) = v(right-1);
-					u[out-1] = this->multiply(na, v[right-1]);
-					right--;
-					out--;
-				}
-
-				const size_t res_nnz = newout - out;
-				const size_t gap = out - left;
-
-				if (gap != 0) {
-					std::memmove(u.indices + left, u.indices + out, res_nnz * sizeof(INDEX));
-					std::memmove(u.entries + left, u.entries + out, res_nnz * sizeof(T));
-				}
-
-				u.resize(left + res_nnz);
-
-				if (u.alloc() > 4 * u.nnz()) u.reserve(2 * u.nnz());
-
-				return 0;
-			}
-
-			inline int vectorSubtractAndMultiply(
-				SparseVector<RingLike>& u,
-				SparseVector<RingLike>& v,
-				const T& a
-			) {
-				return this->vectorAddAndMultiply(u, v, this->negate(a));
-			}
-	};
-
-
-	template <typename RingLike>
-	struct Boolean: public Arithmetic<RingLike> {
-		public:
-			using T = typename RingLike::dtype;
-
-			Boolean() { };
-
-			inline T add(const bool& a, const bool& b) { return a!=b; }
-			inline T subtract(const bool& a, const bool& b) { return add(a,b); }
-
-			inline T multiply(const bool& a, const bool& b) { return a&b; }
-			inline T multiply(const bool& a, const bool& b, const bool& precomp) { return multiply(a,b); }
-
-			inline T negate(const bool& a) { return a; }
-			inline T invert(const bool& a) { return a == false; }
-
-			inline void vectorRescale(SparseVector<RingLike>& X, const bool& a) {
-				if (a == false) X.zero();
-			}
-
-			inline void vectorAdd(SparseVector<RingLike>& u, SparseVector<RingLike>& v) {
-				sparse_vec_add<INDEX>(u, v, this->F);
-			}
-
-			inline int vectorSubtractAndMultiply(
-				SparseVector<RingLike>& u,
-				SparseVector<RingLike>& v,
-				const T& a
-			) {
-				this->vectorAdd(u, v);
-				return 0;
-			}
-	};
 
 
 	template <typename RingLike>
@@ -666,18 +401,24 @@ namespace ATEAMS::arithmetic {
 			void arithmetize(Ring* R) {
 				this->arithmetic->arithmetize(R);
 
-				if constexpr (std::is_same_v<RingLike, Zp>) {
-					this->sparsemath = new Cached<RingLike>(
-						this->arithmetic->add,
-						this->arithmetic->multiply,
-						this->arithmetic->negate,
-						this->arithmetic->invert
-					);
-				} else {
-					this->sparsemath = new Boolean<RingLike>;
-				}
-
-				this->sparsemath->F = R->ring;
+				#if defined(ATEAMS_CONFIG) && defined(ATEAMS_ARITHMETIC)
+					#pragma message("Using pre-defined arithmetic tables.")
+					if (R->characteristic != ATEAMS_FINITE_MODULUS) {
+						std::cerr << std::format("WARNING: the pre-defined modulus is {}, but the user-inputted modulus is {}.", ATEAMS_FINITE_MODULUS, R->characteristic);
+					}
+					this->sparsemath = new Hardcoded<RingLike>;
+				#else
+					if constexpr (std::is_same_v<RingLike, Zp>) {
+						this->sparsemath = new Cached<RingLike>(
+							this->arithmetic->add,
+							this->arithmetic->multiply,
+							this->arithmetic->negate,
+							this->arithmetic->invert
+						);
+					} else {
+						this->sparsemath = new Boolean<RingLike>;
+					}
+				#endif
 			}
 
 			/**

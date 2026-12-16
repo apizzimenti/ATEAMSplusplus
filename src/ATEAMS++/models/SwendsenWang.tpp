@@ -40,7 +40,7 @@ namespace ATEAMS {
 			#endif
 
 			// FIXME: these can be defined ahead-of-time.
-			#if defined(ATEAMSCONFIG)
+			#if defined(ATEAMS_CONFIG) && defined(ATEAMS_COMPLEX)
 				const int 	d = StochDimension,
 							N = CellsByDimension[d];
 				

@@ -120,7 +120,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/testing.cmake)
 ################################################################################
 ## PROFILING  ##################################################################
 ################################################################################
-set(PROFILE_CONFIG FALSE)
+set(PROFILE_CONFIG TRUE)
 set(PROFILE_SAMPLES FALSE)
 set(PROFILE_MODELS TRUE)
 set(PROFILE_ARITHMETIC FALSE)

@@ -279,6 +279,102 @@ inline void printvectormap(MapStorage m) {
 	std::cout << " }" << std::endl;
 }
 
+
+template <typename T>
+static void RingWriter(
+	const std::string& filename,
+	const std::string& type,
+	const int& modulus,
+	const ATEAMS::Table<T>& addition,
+	const ATEAMS::Table<T>& multiplication,
+	const ATEAMS::Lookup<T>& negation,
+	const ATEAMS::Lookup<T>& inversion
+) {
+	std::ofstream config(filename);
+
+	auto tablemaker = [&](ATEAMS::Table<T> table) {
+		std::string out;
+
+		int M = table.size();
+		int N = table[0].size();
+
+		for (int i=0; i < M; i++) {
+			out += "{ ";
+
+			for (int j=0; j < N; j++) {
+				out += std::format(
+					"{}{}",
+					(T)table[i][j],
+					j == N-1 ? " }" : ", "
+				);
+			}
+
+			out += std::format(
+				"{}",
+				i == M-1 ? " " : ", "
+			);
+		}
+
+		out = std::format("{{{{ {} }}}}", out);
+		return out;
+	};
+
+	auto lookupmaker = [&](ATEAMS::Lookup<T> lookup) {
+		std::string out;
+
+		for (int i=0; i < lookup.size(); i++) {
+			out += std::format(
+				"{}{}",
+				(T)lookup[i],
+				i == lookup.size()-1 ? "" : ", "
+			);
+		}
+
+		out = std::format("{{ {} }}", out);
+		return out;
+	};
+
+	if (config.is_open()) {
+		config << "#pragma once\n";
+		config << "#include <array>\n\n";
+		config << "#ifndef ATEAMS_CONFIG\n#define ATEAMS_CONFIG\n#endif\n";
+		config << "#ifndef ATEAMS_ARITHMETIC\n#define ATEAMS_ARITHMETIC\n#endif\n";
+		config << "inline constexpr int ATEAMS_FINITE_MODULUS = " << modulus << ";\n\n";
+
+		config << std::format(
+			"inline constexpr std::array<std::array<{},{}>,{}> ATEAMS_FINITE_ADDITION = {};\n\n",
+			type,
+			addition.size(),
+			addition.size(),
+			tablemaker(addition)
+		);
+
+		config << std::format(
+			"inline constexpr std::array<std::array<{},{}>,{}> ATEAMS_FINITE_MULTIPLICATION = {};\n\n",
+			type,
+			multiplication.size(),
+			multiplication.size(),
+			tablemaker(multiplication)
+		);
+
+		config << std::format(
+			"inline constexpr std::array<{},{}> ATEAMS_FINITE_NEGATION = {};\n\n",
+			type,
+			negation.size(),
+			lookupmaker(negation)
+		);
+
+		config << std::format(
+			"inline constexpr std::array<{},{}> ATEAMS_FINITE_INVERSION = {};\n\n",
+			type,
+			inversion.size(),
+			lookupmaker(inversion)
+		);
+	}
+
+	config.close();
+}
+
 /** @endcond */
 
 

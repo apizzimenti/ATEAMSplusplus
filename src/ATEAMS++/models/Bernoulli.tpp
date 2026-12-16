@@ -36,7 +36,7 @@ namespace ATEAMS::models {
 
 		// Check whether the coinflips are less than p, organizing in/excluded
 		// indices. Requires one pass over all cells.
-		#if defined(ATEAMSCONFIG)
+		#if defined(ATEAMS_CONFIG) && defined(ATEAMS_COMPLEX)
 			const int 	d = StochDimension,
 						N = TotalCells,
 						cellsOfDimension = CellsByDimension[d],

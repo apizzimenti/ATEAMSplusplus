@@ -34,7 +34,7 @@ namespace ATEAMS::topology::persistence {
 
 		// TODO optimize, this takes way too long
 
-		#if defined(ATEAMSCONFIG)
+		#if defined(ATEAMS_CONFIG) && defined(ATEAMS_COMPLEX)
 			const int 	d = StochDimension,
 						N = OffsetsByDimension[d+1];
 		#else

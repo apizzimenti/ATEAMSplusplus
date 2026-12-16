@@ -39,10 +39,6 @@ namespace ATEAMS::arithmetic {
 			rcoeffs[i] = intuniform(RNGs[omp_get_thread_num()]);
 		}
 
-		#ifndef NDEBUG
-			std::cerr << "created a vector of random coefficients. multiplying..." << std::endl;
-		#endif
-
 		// Perform the multiplication.
 		SparseRightMultiplication<RingLike>(K, rcoeffs, r, R, resources);
 	}

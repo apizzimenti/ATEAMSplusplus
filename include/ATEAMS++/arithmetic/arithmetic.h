@@ -464,7 +464,7 @@ namespace ATEAMS {
 			if (!resources.helpers->SHBIsInitialized) {
 				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
 			}
-
+			
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
 				A, R->ring, resources.opt, resources.helpers->SHB, resources.sparsemath
 			);

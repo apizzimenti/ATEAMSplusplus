@@ -1,5 +1,6 @@
 
 #include "precomputed/complexes/Cubical.4.16.h"
+#include "precomputed/rings/Zp.3.h"
 
 #include <ATEAMS++/ATEAMS++.h>
 #include "metadata.h"

@@ -1,8 +1,12 @@
 #pragma once
 #include <array>
 
-#define ATEAMSCONFIG
-
+#ifndef ATEAMS_CONFIG
+#define ATEAMS_CONFIG
+#endif
+#ifndef ATEAMS_COMPLEX
+#define ATEAMS_COMPLEX
+#endif
 // Declare the top dimension and stochastic dimension of the Complex.
 #define TopDimension 3
 #define StochDimension 1

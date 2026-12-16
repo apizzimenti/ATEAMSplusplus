@@ -107,7 +107,8 @@ namespace ATEAMS::complexes {
 					// Write dimensionality facts.
 					config << "#pragma once\n";
 					config << "#include <array>\n\n";
-					config << "#define ATEAMSCONFIG\n\n";
+					config << "#ifndef ATEAMS_CONFIG\n#define ATEAMS_CONFIG\n#endif\n";
+					config << "#ifndef ATEAMS_COMPLEX\n#define ATEAMS_COMPLEX\n#endif\n";
 					config << "// Declare the top dimension and stochastic dimension of the Complex.\n";
 					config << std::format("#define TopDimension {}\n", topdimension);
 					config << std::format("#define StochDimension {}\n\n", stochdimension);
