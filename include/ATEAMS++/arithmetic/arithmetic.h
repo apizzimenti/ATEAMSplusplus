@@ -460,13 +460,13 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
-			// Initialize the reusable SparseRREF Schur buffer if it isnt' already.
-			if (!resources.helpers->SHBIsInitialized) {
-				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
-			}
+			// // Initialize the reusable SparseRREF Schur buffer if it isnt' already.
+			// if (!resources.helpers->SHBIsInitialized) {
+			// 	resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
+			// }
 			
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
-				A, R->ring, resources.opt, resources.helpers->SHB
+				A, R->ring, resources.opt //, resources.helpers->SHB
 			);
 		};
 
@@ -515,9 +515,9 @@ namespace ATEAMS {
 			ComputeResources<RingLike>& resources
 		) {
 			// Initialize the reusable SparseRREF Schur buffer if it isnt' already.
-			if (!resources.helpers->SHBIsInitialized) {
-				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
-			}
+			// if (!resources.helpers->SHBIsInitialized) {
+			// 	resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
+			// }
 
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
 			return SparseMatrixRREFKernel<RingLike>(A, R, pivots, resources);

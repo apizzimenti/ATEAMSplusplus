@@ -377,7 +377,7 @@ namespace ATEAMS::arithmetic {
 			TypedParallelContainers<RingLike>* typed;
 			FiniteArithmetic<RingLike>* arithmetic;
 			Randomness* random;
-			SparseRREFHelpers<RingLike>* helpers;
+			// SparseRREFHelpers<RingLike>* helpers;
 
 			/**
 			 * @brief Constructor.
@@ -391,7 +391,7 @@ namespace ATEAMS::arithmetic {
 				this->typed = new TypedParallelContainers<RingLike>;
 				this->serial = new SerialContainers;
 				this->arithmetic = new FiniteArithmetic<RingLike>;
-				this->helpers = new SparseRREFHelpers<RingLike>;
+				// this->helpers = new SparseRREFHelpers<RingLike>;
 			};
 
 			void arithmetize(Ring* R) {
@@ -416,7 +416,7 @@ namespace ATEAMS::arithmetic {
 				this->opt->progress_out = nullptr;
 				this->opt->verbose = false;
 				this->opt->eliminate_one_nnz = false;
-				this->opt->input_requires_compression = false;
+				// this->opt->input_requires_compression = false;
 				this->opt->shrink_memory = false;
 
 				// Create typed containers, even if they aren't used.
