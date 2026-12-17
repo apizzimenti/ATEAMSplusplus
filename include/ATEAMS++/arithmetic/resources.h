@@ -416,7 +416,7 @@ namespace ATEAMS::arithmetic {
 				this->opt->progress_out = nullptr;
 				this->opt->verbose = false;
 				this->opt->eliminate_one_nnz = false;
-				// this->opt->input_requires_compression = false;
+				this->opt->input_requires_compression = false;
 				this->opt->shrink_memory = false;
 
 				// Create typed containers, even if they aren't used.
