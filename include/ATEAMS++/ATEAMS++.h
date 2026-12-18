@@ -3,14 +3,28 @@
 #define ATEAMS_PUBLIC_H
 
 #ifndef ATEAMS_DEFAULT_TASK_THREAD_RATIO
+	/**
+	 * @brief ATEAMS-defined task/thread ratio: if there are more than four
+	 * 	tasks per thread, the tasks are completed in parallel.
+	 */
 	#define ATEAMS_DEFAULT_TASK_THREAD_RATIO 4
 #endif
 
 #ifndef ATEAMS_DEFAULT_REDUCTION_METHOD
+	/**
+	 * @brief ATEAMS-specified default SparseRREF reduction method. Since we
+	 * 	don't require any specific ordering/form of the kernel, this method
+	 * 	picks the leftmost independent columns and calls it a day. (Over multiple
+	 * 	rounds of testing, this is the fastest method).
+	 */
 	#define ATEAMS_DEFAULT_REDUCTION_METHOD 1
 #endif
 
 #ifndef TASK_THREAD_RATIO
+	/**
+	 * @brief Sets a task/thread ratio recognizable by SparseRREF, just to give
+	 * 	it some namespace independence.
+	 */
 	#define TASK_THREAD_RATIO ATEAMS_DEFAULT_TASK_THREAD_RATIO
 #endif
 
@@ -26,6 +40,6 @@
 #include "ATEAMS++/statistics/statistics.h"
 #include "ATEAMS++/models/models.h"
 
-#define ATEAMS_VERSION "1.0.2"
+#define ATEAMS_VERSION "1.0.3"
 
 #endif

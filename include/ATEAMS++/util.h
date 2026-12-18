@@ -15,6 +15,7 @@
 
 #include "ATEAMS++/common.h"
 #include <SparseRREF/sparse_mat.h>
+#include <SparseRREF/sparse_vec.h>
 
 
 /** @cond */
@@ -249,6 +250,11 @@ inline void printvector(std::vector<t> v) {
 		std::cout << k << " ";
 	}
 	std::cout << "]" << std::endl;
+}
+
+template <typename RingLike>
+inline void printvector(const ATEAMS::SparseVector<RingLike>& v) {
+	print_vec_info<ATEAMS::INDEX,typename RingLike::dtype>(v);
 }
 
 // Helper method for printing tables.

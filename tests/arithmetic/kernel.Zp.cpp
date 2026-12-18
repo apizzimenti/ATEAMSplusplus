@@ -45,10 +45,15 @@ int main(int argc, char *argv[]) {
 		resources
 	);
 
-	// Now, check whether we actually got something in the kernel.
+	printvector<Zp>(sample);
+
+	// Now, check whether we actually got something in the kernel and verify
+	// that it's not entirely zero.
 	if (!inKernel<Zp>(C.Coboundary.Matrices[2], sample, &ZZ)) RESULT = FAIL;
 
 	resources.spinDown(&listener);
+
+	cout << endl << endl << endl;
 	
 	return RESULT;
 }
