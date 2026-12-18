@@ -345,81 +345,81 @@ namespace ATEAMS {
 		}
 
 
-		/**
-		 * @deprecated OpenMP is better.
-		 * @brief Sparse (right) matrix multiplication \f$ A \vec x \f$, performed
-		 * 	by computing dot products \f$A_i \cdot \vec x\f$ in parallel. Uses
-		 *  `BS::thread_pool`.
-		 * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
-		 * 
-		 * @param A Matrix.
-		 * @param x Vector.
-		 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
-		 * @param resources Compute resources.
-		 * 
-		 * @returns \f$ \vec y = A \vec x \f$.
-		 */
-		template <typename RingLike>
-		static inline SparseVector<RingLike> PoolSparseRightMultiplication(
-			SparseMatrix<RingLike>& A,
-			SparseVector<RingLike>& x,
-			Ring* R,
-			ComputeResources<RingLike>& resources
-		) {
-			// If parallelism isn't enabled, kick to the other version.
-			if (!resources.parallel->enabled) return SparseRightMultiplication<RingLike>(A, x, R);
+		// /**
+		//  * @deprecated OpenMP is better.
+		//  * @brief Sparse (right) matrix multiplication \f$ A \vec x \f$, performed
+		//  * 	by computing dot products \f$A_i \cdot \vec x\f$ in parallel. Uses
+		//  *  `BS::thread_pool`.
+		//  * @tparam RingLike A coefficient @ref Ring, like @ref Zp or @ref Q.
+		//  * 
+		//  * @param A Matrix.
+		//  * @param x Vector.
+		//  * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
+		//  * @param resources Compute resources.
+		//  * 
+		//  * @returns \f$ \vec y = A \vec x \f$.
+		//  */
+		// template <typename RingLike>
+		// static inline SparseVector<RingLike> PoolSparseRightMultiplication(
+		// 	SparseMatrix<RingLike>& A,
+		// 	SparseVector<RingLike>& x,
+		// 	Ring* R,
+		// 	ComputeResources<RingLike>& resources
+		// ) {
+		// 	// If parallelism isn't enabled, kick to the other version.
+		// 	if (!resources.parallel->enabled) return SparseRightMultiplication<RingLike>(A, x, R);
 
-			// If we haven't yet decided on a preferred number of blocks, let's
-			// compute that now.
-			if (resources.typed->blocks < 0) {
-				resources.typed->defaultPreferredBlocks(A.rows.size());
-				resources.typed->build();
-			}
+		// 	// If we haven't yet decided on a preferred number of blocks, let's
+		// 	// compute that now.
+		// 	if (resources.typed->blocks < 0) {
+		// 		resources.typed->defaultPreferredBlocks(A.rows.size());
+		// 		resources.typed->build();
+		// 	}
 
-			SparseVector<RingLike> r;
-			r.reserve(A.rows.size());
-			r.resize(A.rows.size());
+		// 	SparseVector<RingLike> r;
+		// 	r.reserve(A.rows.size());
+		// 	r.resize(A.rows.size());
 
-			// Compute the dot products in parallel.
-			resources.opt->pool.detach_loop(
-				0, A.rows.size(), [&](const int i) {
-					r(i) = i;
-					r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
-				}
-			);
-			// resources.opt->pool.detach_blocks(
-			// 	0, A.rows.size(),
-			// 	[&](const size_t start, const size_t end) {
-			// 		if (resources.opt->abort) return;
+		// 	// Compute the dot products in parallel.
+		// 	resources.opt->pool.detach_loop(
+		// 		0, A.rows.size(), [&](const int i) {
+		// 			r(i) = i;
+		// 			r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+		// 		}
+		// 	);
+		// 	// resources.opt->pool.detach_blocks(
+		// 	// 	0, A.rows.size(),
+		// 	// 	[&](const size_t start, const size_t end) {
+		// 	// 		if (resources.opt->abort) return;
 
-			// 		// Loop over each block.
-			// 		for (int i=start; i < end; i++) {
-			// 			r(i) = i;
-			// 			r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
-			// 			// r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
-			// 			// if (r > 0) resources.typed->parts[tid].push_back((INDEX)i, r);
-			// 		}
-			// 	},
-			// 	resources.typed->blocks
-			// );
-			resources.opt->pool.wait();
+		// 	// 		// Loop over each block.
+		// 	// 		for (int i=start; i < end; i++) {
+		// 	// 			r(i) = i;
+		// 	// 			r[i] = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+		// 	// 			// r = arithmetic::SparseVectorDot<RingLike>(A.rows[i], x, R);
+		// 	// 			// if (r > 0) resources.typed->parts[tid].push_back((INDEX)i, r);
+		// 	// 		}
+		// 	// 	},
+		// 	// 	resources.typed->blocks
+		// 	// );
+		// 	resources.opt->pool.wait();
 
-			// Reconstitute the vector.
-			// SparseVector<RingLike> r;
+		// 	// Reconstitute the vector.
+		// 	// SparseVector<RingLike> r;
 
-			// for (int j=0; j < resources.typed->parts.size(); j++) {
-			// 	// Skip this row if there's nothing in it.
-			// 	if (resources.typed->parts[j].size() < 1) continue;
+		// 	// for (int j=0; j < resources.typed->parts.size(); j++) {
+		// 	// 	// Skip this row if there's nothing in it.
+		// 	// 	if (resources.typed->parts[j].size() < 1) continue;
 
-			// 	for (int k=0; k < resources.typed->parts[j].size(); k++) {
-			// 		r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
-			// 	}
-			// }
-			r.compress();
-			// resources.typed->flush();
+		// 	// 	for (int k=0; k < resources.typed->parts[j].size(); k++) {
+		// 	// 		r.push_back(resources.typed->parts[j](k), resources.typed->parts[j][k]);
+		// 	// 	}
+		// 	// }
+		// 	r.compress();
+		// 	// resources.typed->flush();
 
-			return r;
-		}
+		// 	return r;
+		// }
 
 		/**
 		 * @brief Given a (sparse) vector \f$\vec x\f$ and scalar \f$a\f$, computes
@@ -460,13 +460,13 @@ namespace ATEAMS {
 			Ring* R,
 			ComputeResources<RingLike>& resources
 		) {
-			// // Initialize the reusable SparseRREF Schur buffer if it isnt' already.
-			// if (!resources.helpers->SHBIsInitialized) {
-			// 	resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
-			// }
+			// Initialize the reusable SparseRREF Schur buffer if it isnt' already.
+			if (!resources.helpers->SHBIsInitialized) {
+				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
+			}
 			
 			return SparseRREF::sparse_mat_rref<typename RingLike::dtype,INDEX>(
-				A, R->ring, resources.opt //, resources.helpers->SHB
+				A, R->ring, resources.opt, resources.helpers->SHB
 			);
 		};
 
@@ -515,9 +515,9 @@ namespace ATEAMS {
 			ComputeResources<RingLike>& resources
 		) {
 			// Initialize the reusable SparseRREF Schur buffer if it isnt' already.
-			// if (!resources.helpers->SHBIsInitialized) {
-			// 	resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
-			// }
+			if (!resources.helpers->SHBIsInitialized) {
+				resources.helpers->initializeSHB(omp_get_max_threads(), A.ncol);
+			}
 
 			SparsePivots pivots = SparseMatrixRREF<RingLike>(A, R, resources);
 			return SparseMatrixRREFKernel<RingLike>(A, R, pivots, resources);

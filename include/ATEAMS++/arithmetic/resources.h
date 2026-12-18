@@ -31,7 +31,7 @@ namespace ATEAMS::arithmetic {
 	 * @brief Alias of `SparseRREF::schur_helper_buffer` that allows for reuse.
 	 */
 	template <typename RingLike>
-	using SchurHelperBuffer = SparseRREF::schur_helper_buffer<typename RingLike::dtype,INDEX>;
+	using SchurHelperBuffer = SparseRREF::helpers::schur_helper_buffer<typename RingLike::dtype,INDEX>;
 
 
 	template <typename RingLike>
@@ -377,7 +377,7 @@ namespace ATEAMS::arithmetic {
 			TypedParallelContainers<RingLike>* typed;
 			FiniteArithmetic<RingLike>* arithmetic;
 			Randomness* random;
-			// SparseRREFHelpers<RingLike>* helpers;
+			SparseRREFHelpers<RingLike>* helpers;
 
 			/**
 			 * @brief Constructor.
@@ -391,7 +391,7 @@ namespace ATEAMS::arithmetic {
 				this->typed = new TypedParallelContainers<RingLike>;
 				this->serial = new SerialContainers;
 				this->arithmetic = new FiniteArithmetic<RingLike>;
-				// this->helpers = new SparseRREFHelpers<RingLike>;
+				this->helpers = new SparseRREFHelpers<RingLike>;
 			};
 
 			void arithmetize(Ring* R) {
