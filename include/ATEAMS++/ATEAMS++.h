@@ -10,6 +10,14 @@
 	#define ATEAMS_DEFAULT_TASK_THREAD_RATIO 4
 #endif
 
+#ifndef TASK_THREAD_RATIO
+	/**
+	 * @brief Sets a task/thread ratio recognizable by SparseRREF, just to give
+	 * 	it some namespace independence.
+	 */
+	#define TASK_THREAD_RATIO ATEAMS_DEFAULT_TASK_THREAD_RATIO
+#endif
+
 #ifndef ATEAMS_DEFAULT_REDUCTION_METHOD
 	/**
 	 * @brief ATEAMS-specified default SparseRREF reduction method. Since we
@@ -20,12 +28,12 @@
 	#define ATEAMS_DEFAULT_REDUCTION_METHOD 1
 #endif
 
-#ifndef TASK_THREAD_RATIO
+#ifndef DEFAULT_REDUCTION_METHOD
 	/**
-	 * @brief Sets a task/thread ratio recognizable by SparseRREF, just to give
-	 * 	it some namespace independence.
+	 * @brief Sets a default reduction method reconizable by SparseRREF, just to
+	 * 	give it some namespace independence.
 	 */
-	#define TASK_THREAD_RATIO ATEAMS_DEFAULT_TASK_THREAD_RATIO
+	#define DEFAULT_REDUCTION_METHOD 1
 #endif
 
 /**
