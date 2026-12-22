@@ -21,7 +21,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 ## LOCAL BUILD CONFIG ##########################################################
 ################################################################################
 set(TEST TRUE)				# Builds all the tests in `tests`.
-set(PROFILE TRUE)			# Builds the profiling code in `performance`.
+set(PROFILE FALSE)			# Builds the profiling code in `performance`.
 set(TIMING FALSE)			# Builds all the timing code in `performance`.
 
 
@@ -46,8 +46,8 @@ pkg_check_modules(FLINT REQUIRED IMPORTED_TARGET flint)
 
 # Set the choice of memory allocator. In testing on meglTower, mimalloc does
 # the best. ONLY ONE OF THESE CAN BE USED AT A TIME.
-set(jemalloc FALSE)
 set(mimalloc TRUE)
+set(jemalloc FALSE)
 set(tcmalloc FALSE)
 
 # Turn OpenMP on/off.
@@ -140,6 +140,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/timing.cmake)
 
 
 if (PROFILE_SAMPLES OR TIMING_SAMPLES)
-	add_executable(performance.samples performance/performance.samples.cpp)
-	target_link_libraries(performance.samples PUBLIC ATEAMS++)
+	add_executable(performance.filtrations performance/config/filtrations.cpp)
+	target_link_libraries(performance.filtrations PUBLIC ATEAMS++)
+	target_include_directories(performance.filtrations PUBLIC performance)
 endif()

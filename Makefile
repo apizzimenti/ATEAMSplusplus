@@ -1,6 +1,6 @@
 
 remote ?= megltower
-roptions = -rv --timeout=10 --ignore-existing --exclude-from=.config/.ignore
+roptions = -rv --update --timeout=10 --exclude-from=.config/.ignore
 
 #########
 ## ENV ##
@@ -62,7 +62,7 @@ install:
 .PHONY: clean build logs
 
 samples: FORCE
-	screen -dmS profiling.timing.samples ./performance/performance.samples.sh
+	screen -dmS performance.filtrations ./performance/config/filtrations.sh
 
 
 profile: FORCE
@@ -71,7 +71,7 @@ profile: FORCE
 
 time: FORCE
 	rm -f performance/timing.persistence.log
-	screen -L -Logfile performance/timing.persistence.log -dmS timing.persistence ./performance/timing.persistence.sh
+	screen -L -Logfile performance/timing.persistence.log -dmS timing.persistence ./performance/timing/persistence/timing.sh
 
 
 test:
