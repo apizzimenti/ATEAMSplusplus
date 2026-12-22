@@ -5,8 +5,17 @@
 .config
 build
 logs
-performance
 
+performance/precomputed/complexes/*
+performance/precomputed/filtrations/*
+performance/precomputed/rings/*
+
+performance/profiling/**/*.png
+performance/profiling/**/*.json
+performance/profiling/**/*.stat
+performance/timing/**/*.csv
+
+*.nb
 *.mtx
 *.config
 
