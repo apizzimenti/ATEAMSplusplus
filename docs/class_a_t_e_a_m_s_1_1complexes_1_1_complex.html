@@ -162,6 +162,8 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:aa160e37ad0ae31a68046d5dc76064cb6" id="r_aa160e37ad0ae31a68046d5dc76064cb6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa160e37ad0ae31a68046d5dc76064cb6">toFile</a> (const std::string &amp;filename, const int &amp;topdimension, const int &amp;stochdimension)</td></tr>
+<tr class="memdesc:aa160e37ad0ae31a68046d5dc76064cb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes important complex data (for preprocessing loops) to file, <span class="tt">#define</span>ing each fact as a macro.  <br /></td></tr>
 <tr class="memitem:aaef3b89d7151e0b6ac7e96e8b2c8bce7" id="r_aaef3b89d7151e0b6ac7e96e8b2c8bce7"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aaef3b89d7151e0b6ac7e96e8b2c8bce7">constructBoundaryMatrices</a> (<a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html">Ring</a> *R)=0</td></tr>
 <tr class="memdesc:aaef3b89d7151e0b6ac7e96e8b2c8bce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs boundary matrices.  <br /></td></tr>
 <tr class="memitem:a271a21d67a50656bbe743686c2ea9556" id="r_a271a21d67a50656bbe743686c2ea9556"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a271a21d67a50656bbe743686c2ea9556">constructFlatBoundaryMatrix</a> ()=0</td></tr>
@@ -173,8 +175,6 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a436c8ebfd74bdc792bc8050baba8ad8d" id="r_a436c8ebfd74bdc792bc8050baba8ad8d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a436c8ebfd74bdc792bc8050baba8ad8d">toFile</a> (std::string filename)</td></tr>
-<tr class="memdesc:a436c8ebfd74bdc792bc8050baba8ad8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes boundary matrices to file.  <br /></td></tr>
 <tr class="memitem:ae5ea133105a93c4f8edf3e696f0dc085" id="r_ae5ea133105a93c4f8edf3e696f0dc085"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae5ea133105a93c4f8edf3e696f0dc085">fromFile</a> (std::string filename)</td></tr>
 <tr class="memdesc:ae5ea133105a93c4f8edf3e696f0dc085"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads boundary matrices from file.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -205,7 +205,7 @@ class ATEAMS::complexes::Complex&lt; RingLike &gt;</div><p>Template class for va
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00075">75</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00077">77</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a019cbd9f4f20c936dfb268d52b5d1e0a" name="a019cbd9f4f20c936dfb268d52b5d1e0a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a019cbd9f4f20c936dfb268d52b5d1e0a">&#9670;&#160;</a></span>RingType</h2>
@@ -223,7 +223,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Exposed coefficient ring type. See <a class="el" href="struct_a_t_e_a_m_s_1_1_ring.html" title="Ring">Ring</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00090">90</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00092">92</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -396,11 +396,21 @@ template&lt;typename RingLike&gt; </div>
 <p>Total number of cells. </p>
 
 <p>Implemented in <a class="el" href="class_a_t_e_a_m_s_1_1complexes_1_1_cubical.html#a808525013fd8f811fabce39491042118">Cubical&lt; RingLike &gt;</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_a_t_e_a_m_s_1_1complexes_1_1_complex_acd603591b043f1e197b8a66207e70b91_icgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_acd603591b043f1e197b8a66207e70b91_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_acd603591b043f1e197b8a66207e70b91_icgraph" id="aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_acd603591b043f1e197b8a66207e70b91_icgraph">
+<area shape="rect" title="Total number of cells." alt="" coords="107,5,152,31"/>
+<area shape="rect" href="class_a_t_e_a_m_s_1_1complexes_1_1_complex.html#aa160e37ad0ae31a68046d5dc76064cb6" title="Writes important complex data (for preprocessing loops) to file, #defineing each fact as a macro." alt="" coords="5,5,59,31"/>
+<area shape="poly" title=" " alt="" coords="88,19,59,21,59,16,93,17"/>
+</map>
+</div>
 
 </div>
 </div>
-<a id="a436c8ebfd74bdc792bc8050baba8ad8d" name="a436c8ebfd74bdc792bc8050baba8ad8d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a436c8ebfd74bdc792bc8050baba8ad8d">&#9670;&#160;</a></span>toFile()</h2>
+<a id="aa160e37ad0ae31a68046d5dc76064cb6" name="aa160e37ad0ae31a68046d5dc76064cb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa160e37ad0ae31a68046d5dc76064cb6">&#9670;&#160;</a></span>toFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -413,24 +423,47 @@ template&lt;typename RingLike&gt; </div>
         <tr>
           <td class="memname">void toFile </td>
           <td>(</td>
-          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>topdimension</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>stochdimension</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Writes boundary matrices to file. </p>
+<p>Writes important complex data (for preprocessing loops) to file, <span class="tt">#define</span>ing each fact as a macro. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">filename</td><td>Destination. </td></tr>
+    <tr><td class="paramname">topdimension</td><td>Top dimension of the complex. </td></tr>
+    <tr><td class="paramname">stochdimension</td><td>Dimension of cells randomly in/excluded. </td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00102">102</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_a_t_e_a_m_s_1_1complexes_1_1_complex_aa160e37ad0ae31a68046d5dc76064cb6_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_aa160e37ad0ae31a68046d5dc76064cb6_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_aa160e37ad0ae31a68046d5dc76064cb6_cgraph" id="aclass_a_t_e_a_m_s_1_1complexes_1_1_complex_aa160e37ad0ae31a68046d5dc76064cb6_cgraph">
+<area shape="rect" title="Writes important complex data (for preprocessing loops) to file, #defineing each fact as a macro." alt="" coords="5,5,59,31"/>
+<area shape="rect" href="class_a_t_e_a_m_s_1_1complexes_1_1_complex.html#acd603591b043f1e197b8a66207e70b91" title="Total number of cells." alt="" coords="107,5,152,31"/>
+<area shape="poly" title=" " alt="" coords="59,16,93,17,88,19,59,21"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -451,7 +484,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Number of cells in the complex. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00084">84</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00086">86</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -471,7 +504,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Boundary data. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00077">77</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00079">79</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -491,7 +524,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>The \(d\)th entry indicates the starting and ending indices of \(d\)-cells in the full/flat boundary matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00081">81</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00083">83</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -511,7 +544,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Cell counts; <span class="tt"><a class="el" href="#aebe12edf5366ea3267642d96be4a2324" title="Cell counts; Cells[d] is the number of -dimensional cells in the complex.">Cells</a>[d]</span> is the number of \(d\)-dimensional cells in the complex. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00080">80</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00082">82</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -531,7 +564,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Coboundary data. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00078">78</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00080">80</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -551,7 +584,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>The \(d\)th entry indicates the cumulative number of cells over all dimensions lower than d. </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00082">82</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00084">84</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>
@@ -571,7 +604,7 @@ template&lt;typename RingLike&gt; </div>
 
 <p>Does this complex have periodic boundary conditions? </p>
 
-<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00085">85</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_complex_8h_source.html#l00087">87</a> of file <a class="el" href="_complex_8h_source.html">Complex.h</a>.</p>
 
 </div>
 </div>

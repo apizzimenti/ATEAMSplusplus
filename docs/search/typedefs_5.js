@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['schurhelperbuffer_0',['SchurHelperBuffer',['../namespace_a_t_e_a_m_s_1_1arithmetic.html#ae7ab1f02561f18893f3221e0dba163d4',1,'ATEAMS::arithmetic']]],
+  ['schurhelperbuffer_0',['SchurHelperBuffer',['../namespace_a_t_e_a_m_s_1_1arithmetic.html#a73f353556493bc8026ce8e703705e6ea',1,'ATEAMS::arithmetic']]],
   ['sparsebases_1',['SparseBases',['../namespace_a_t_e_a_m_s.html#a29b9327d3d72713cca4e2f68a4163435',1,'ATEAMS']]],
   ['sparsebasis_2',['SparseBasis',['../namespace_a_t_e_a_m_s.html#a5286f8db898795313b42d17d4a1831ac',1,'ATEAMS']]],
   ['sparsematrices_3',['SparseMatrices',['../namespace_a_t_e_a_m_s.html#a2089ed26968a5b6636ac5a4bc2eef214',1,'ATEAMS']]],

@@ -176,12 +176,12 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a3dda99d3acfd636f587263a24b3d8f5d" id="r_a3dda99d3acfd636f587263a24b3d8f5d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3dda99d3acfd636f587263a24b3d8f5d">Chain</a> (ModelType *model, int steps)</td></tr>
-<tr class="memdesc:a3dda99d3acfd636f587263a24b3d8f5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses default <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
-<tr class="memitem:afdd85c5890e0b92ccc5d7fb2da7a6646" id="r_afdd85c5890e0b92ccc5d7fb2da7a6646"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afdd85c5890e0b92ccc5d7fb2da7a6646">Chain</a> (ModelType *model, int steps, bool parallel)</td></tr>
-<tr class="memdesc:afdd85c5890e0b92ccc5d7fb2da7a6646"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses default <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
-<tr class="memitem:a59a3a689e79bba002ca1f4f0f4d336f3" id="r_a59a3a689e79bba002ca1f4f0f4d336f3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59a3a689e79bba002ca1f4f0f4d336f3">Chain</a> (ModelType *model, int steps, <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">arithmetic::ComputeResources</a>&lt; typename ModelType::RingType &gt; resources)</td></tr>
-<tr class="memdesc:a59a3a689e79bba002ca1f4f0f4d336f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses user-provided <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
+<tr class="memitem:a3194576853968d6110e50ccf26b4a83d" id="r_a3194576853968d6110e50ccf26b4a83d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3194576853968d6110e50ccf26b4a83d">Chain</a> (ModelType *model, const int &amp;steps)</td></tr>
+<tr class="memdesc:a3194576853968d6110e50ccf26b4a83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses default <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
+<tr class="memitem:aad6688a7ae420b4766b7554c0eee5b47" id="r_aad6688a7ae420b4766b7554c0eee5b47"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aad6688a7ae420b4766b7554c0eee5b47">Chain</a> (ModelType *model, const int &amp;steps, bool parallel)</td></tr>
+<tr class="memdesc:aad6688a7ae420b4766b7554c0eee5b47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses default <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
+<tr class="memitem:aabb6f7552d8051ee2cc6523bc9b0d704" id="r_aabb6f7552d8051ee2cc6523bc9b0d704"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aabb6f7552d8051ee2cc6523bc9b0d704">Chain</a> (ModelType *model, const int &amp;steps, <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">arithmetic::ComputeResources</a>&lt; typename ModelType::RingType &gt; resources)</td></tr>
+<tr class="memdesc:aabb6f7552d8051ee2cc6523bc9b0d704"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor; uses user-provided <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
 <tr class="memitem:a8a3f02d7974740554249fa6a095b753a" id="r_a8a3f02d7974740554249fa6a095b753a"><td class="memItemLeft">std::generator&lt; <a class="el" href="#a8740963cfa2e5b218c4382c6eaa41af1">State</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8a3f02d7974740554249fa6a095b753a">simulate</a> ()</td></tr>
 <tr class="memdesc:a8a3f02d7974740554249fa6a095b753a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Model-generic iterator.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -191,8 +191,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:aa8a377c009c421897c7e9e683ab62f4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Pointer to) a Model.  <br /></td></tr>
 <tr class="memitem:a7ff70121da5a750c012693bdb2a2a540" id="r_a7ff70121da5a750c012693bdb2a2a540"><td class="memItemLeft"><a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html">arithmetic::ComputeResources</a>&lt; typename ModelType::RingType &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7ff70121da5a750c012693bdb2a2a540">resources</a></td></tr>
 <tr class="memdesc:a7ff70121da5a750c012693bdb2a2a540"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multithreaded computing resources <a class="el" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html" title="ComputeResources">ComputeResources</a>.  <br /></td></tr>
-<tr class="memitem:ab4ae7205573977222eadd0795db193e2" id="r_ab4ae7205573977222eadd0795db193e2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab4ae7205573977222eadd0795db193e2">steps</a></td></tr>
-<tr class="memdesc:ab4ae7205573977222eadd0795db193e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of iterations.  <br /></td></tr>
+<tr class="memitem:ada5c987e854a34d90b0438379925ffad" id="r_ada5c987e854a34d90b0438379925ffad"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#ada5c987e854a34d90b0438379925ffad">steps</a></td></tr>
+<tr class="memdesc:ada5c987e854a34d90b0438379925ffad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of iterations.  <br /></td></tr>
 <tr class="memitem:a876b486d3a5241a126bd5751c5f70f79" id="r_a876b486d3a5241a126bd5751c5f70f79"><td class="memItemLeft"><a class="el" href="#a8740963cfa2e5b218c4382c6eaa41af1">State</a>&#160;</td><td class="memItemRight"><a class="el" href="#a876b486d3a5241a126bd5751c5f70f79">state</a></td></tr>
 <tr class="memdesc:a876b486d3a5241a126bd5751c5f70f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="struct_a_t_e_a_m_s_1_1models_1_1_model_state.html" title="ModelState">ModelState</a>.  <br /></td></tr>
 </table>
@@ -212,7 +212,7 @@ class ATEAMS::statistics::Chain&lt; ModelType &gt;</div><p>Simulates the Markov 
 <div class="line"><span class="keyword">using </span>Complex = <a class="code hl_class" href="class_a_t_e_a_m_s_1_1complexes_1_1_cubical.html">complexes::Cubical&lt;Model::RingType&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Parameters = <a class="code hl_struct" href="struct_a_t_e_a_m_s_1_1models_1_1_model_parameters.html">models::ModelParameters</a>;</div>
-<div class="line"><span class="keyword">using </span><a class="code hl_function" href="#a3dda99d3acfd636f587263a24b3d8f5d">Chain</a> = <a class="code hl_class" href="class_a_t_e_a_m_s_1_1statistics_1_1_chain.html">statistics::Chain&lt;Model&gt;</a>;</div>
+<div class="line"><span class="keyword">using </span><a class="code hl_function" href="#a3194576853968d6110e50ccf26b4a83d">Chain</a> = <a class="code hl_class" href="class_a_t_e_a_m_s_1_1statistics_1_1_chain.html">statistics::Chain&lt;Model&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line">Complex plex({4,4,4,4});</div>
 <div class="line"> </div>
@@ -229,7 +229,7 @@ class ATEAMS::statistics::Chain&lt; ModelType &gt;</div><p>Simulates the Markov 
 <div class="ttc" id="aclass_a_t_e_a_m_s_1_1complexes_1_1_cubical_html"><div class="ttname"><a href="class_a_t_e_a_m_s_1_1complexes_1_1_cubical.html">ATEAMS::complexes::Cubical</a></div><div class="ttdoc">Cubical complex.</div><div class="ttdef"><b>Definition</b> <a href="_cubical_8h_source.html#l00039">Cubical.h:39</a></div></div>
 <div class="ttc" id="aclass_a_t_e_a_m_s_1_1models_1_1_bernoulli_html"><div class="ttname"><a href="class_a_t_e_a_m_s_1_1models_1_1_bernoulli.html">ATEAMS::models::Bernoulli</a></div><div class="ttdoc">Implements Bernoulli percolation.</div><div class="ttdef"><b>Definition</b> <a href="_bernoulli_8h_source.html#l00042">Bernoulli.h:42</a></div></div>
 <div class="ttc" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_html"><div class="ttname"><a href="class_a_t_e_a_m_s_1_1statistics_1_1_chain.html">ATEAMS::statistics::Chain</a></div><div class="ttdoc">Simulates the Markov chains specified by each Model.</div><div class="ttdef"><b>Definition</b> <a href="_chain_8h_source.html#l00059">Chain.h:59</a></div></div>
-<div class="ttc" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_html_a3dda99d3acfd636f587263a24b3d8f5d"><div class="ttname"><a href="#a3dda99d3acfd636f587263a24b3d8f5d">ATEAMS::statistics::Chain::Chain</a></div><div class="ttdeci">Chain(ModelType *model, int steps)</div><div class="ttdoc">Constructor; uses default ComputeResources.</div><div class="ttdef"><b>Definition</b> <a href="_chain_8h_source.html#l00078">Chain.h:78</a></div></div>
+<div class="ttc" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_html_a3194576853968d6110e50ccf26b4a83d"><div class="ttname"><a href="#a3194576853968d6110e50ccf26b4a83d">ATEAMS::statistics::Chain::Chain</a></div><div class="ttdeci">Chain(ModelType *model, const int &amp;steps)</div><div class="ttdoc">Constructor; uses default ComputeResources.</div><div class="ttdef"><b>Definition</b> <a href="_chain_8h_source.html#l00078">Chain.h:78</a></div></div>
 <div class="ttc" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_html_a8740963cfa2e5b218c4382c6eaa41af1"><div class="ttname"><a href="#a8740963cfa2e5b218c4382c6eaa41af1">ATEAMS::statistics::Chain::State</a></div><div class="ttdeci">typename ModelType::State State</div><div class="ttdoc">Exposed typename for the model state.</div><div class="ttdef"><b>Definition</b> <a href="_chain_8h_source.html#l00069">Chain.h:69</a></div></div>
 <div class="ttc" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_html_a876b486d3a5241a126bd5751c5f70f79"><div class="ttname"><a href="#a876b486d3a5241a126bd5751c5f70f79">ATEAMS::statistics::Chain::state</a></div><div class="ttdeci">State state</div><div class="ttdoc">A ModelState.</div><div class="ttdef"><b>Definition</b> <a href="_chain_8h_source.html#l00070">Chain.h:70</a></div></div>
 <div class="ttc" id="anamespace_a_t_e_a_m_s_html"><div class="ttname"><a href="namespace_a_t_e_a_m_s.html">ATEAMS</a></div><div class="ttdoc">Global namespace.</div><div class="ttdef"><b>Definition</b> <a href="arithmetic_8h_source.html#l00012">arithmetic.h:12</a></div></div>
@@ -258,8 +258,8 @@ template&lt;typename ModelType&gt; </div>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a3dda99d3acfd636f587263a24b3d8f5d" name="a3dda99d3acfd636f587263a24b3d8f5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3dda99d3acfd636f587263a24b3d8f5d">&#9670;&#160;</a></span>Chain() <span class="overload">[1/3]</span></h2>
+<a id="a3194576853968d6110e50ccf26b4a83d" name="a3194576853968d6110e50ccf26b4a83d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3194576853968d6110e50ccf26b4a83d">&#9670;&#160;</a></span>Chain() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -277,7 +277,7 @@ template&lt;typename ModelType&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>&#160;)</td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -300,24 +300,20 @@ template&lt;typename ModelType&gt; </div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_a3dda99d3acfd636f587263a24b3d8f5d_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3dda99d3acfd636f587263a24b3d8f5d_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3dda99d3acfd636f587263a24b3d8f5d_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3dda99d3acfd636f587263a24b3d8f5d_cgraph">
-<area shape="rect" title="Constructor; uses default ComputeResources." alt="" coords="5,100,61,126"/>
-<area shape="rect" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html#a89bd5f694c0a611e54da41e2a6b78064" title=" " alt="" coords="112,5,266,61"/>
-<area shape="poly" title=" " alt="" coords="57,98,107,71,120,67,116,70,110,76,61,102"/>
-<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_parallel_containers.html#af95f295aed8565f91b9be788dae30d79" title="Constructs data structures." alt="" coords="119,85,259,141"/>
-<area shape="poly" title=" " alt="" coords="60,111,105,111,101,115,62,116"/>
-<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html#a742ba502283725ced8418f52d6d54ce4" title="Constructs the lookup table." alt="" coords="109,165,269,206"/>
-<area shape="poly" title=" " alt="" coords="58,124,110,151,123,158,117,158,107,156,57,129"/>
-<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_finite_arithmetic.html#a89bd5f694c0a611e54da41e2a6b78064" title="Constructs tables." alt="" coords="317,5,457,61"/>
-<area shape="poly" title=" " alt="" coords="265,31,304,32,299,34,266,36"/>
+<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_a3194576853968d6110e50ccf26b4a83d_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3194576853968d6110e50ccf26b4a83d_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3194576853968d6110e50ccf26b4a83d_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a3194576853968d6110e50ccf26b4a83d_cgraph">
+<area shape="rect" title="Constructor; uses default ComputeResources." alt="" coords="5,20,61,46"/>
+<area shape="rect" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html#a89bd5f694c0a611e54da41e2a6b78064" title=" " alt="" coords="109,5,262,61"/>
+<area shape="poly" title=" " alt="" coords="61,31,95,32,90,34,61,36"/>
+<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_finite_arithmetic.html#a89bd5f694c0a611e54da41e2a6b78064" title="Constructs tables." alt="" coords="310,5,450,61"/>
+<area shape="poly" title=" " alt="" coords="263,31,297,33,292,33,263,36"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="afdd85c5890e0b92ccc5d7fb2da7a6646" name="afdd85c5890e0b92ccc5d7fb2da7a6646"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afdd85c5890e0b92ccc5d7fb2da7a6646">&#9670;&#160;</a></span>Chain() <span class="overload">[2/3]</span></h2>
+<a id="aad6688a7ae420b4766b7554c0eee5b47" name="aad6688a7ae420b4766b7554c0eee5b47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad6688a7ae420b4766b7554c0eee5b47">&#9670;&#160;</a></span>Chain() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,7 +331,7 @@ template&lt;typename ModelType&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>, </td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -360,26 +356,22 @@ template&lt;typename ModelType&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00103">103</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00102">102</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_afdd85c5890e0b92ccc5d7fb2da7a6646_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_afdd85c5890e0b92ccc5d7fb2da7a6646_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_afdd85c5890e0b92ccc5d7fb2da7a6646_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_afdd85c5890e0b92ccc5d7fb2da7a6646_cgraph">
-<area shape="rect" title="Constructor; uses default ComputeResources." alt="" coords="5,56,61,82"/>
-<area shape="rect" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html#a89bd5f694c0a611e54da41e2a6b78064" title=" " alt="" coords="112,5,266,61"/>
-<area shape="poly" title=" " alt="" coords="60,60,99,53,95,56,62,65"/>
-<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html#a742ba502283725ced8418f52d6d54ce4" title="Constructs the lookup table." alt="" coords="109,85,269,126"/>
-<area shape="poly" title=" " alt="" coords="61,73,96,82,91,84,61,78"/>
-<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_finite_arithmetic.html#a89bd5f694c0a611e54da41e2a6b78064" title="Constructs tables." alt="" coords="317,5,457,61"/>
-<area shape="poly" title=" " alt="" coords="265,31,304,33,299,34,266,36"/>
+<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_aad6688a7ae420b4766b7554c0eee5b47_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aad6688a7ae420b4766b7554c0eee5b47_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aad6688a7ae420b4766b7554c0eee5b47_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aad6688a7ae420b4766b7554c0eee5b47_cgraph">
+<area shape="rect" title="Constructor; uses default ComputeResources." alt="" coords="5,13,61,38"/>
+<area shape="rect" href="struct_a_t_e_a_m_s_1_1arithmetic_1_1_serial_containers.html#a742ba502283725ced8418f52d6d54ce4" title="Constructs the lookup table." alt="" coords="109,5,269,46"/>
+<area shape="poly" title=" " alt="" coords="61,23,96,25,91,27,61,28"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a59a3a689e79bba002ca1f4f0f4d336f3" name="a59a3a689e79bba002ca1f4f0f4d336f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a59a3a689e79bba002ca1f4f0f4d336f3">&#9670;&#160;</a></span>Chain() <span class="overload">[3/3]</span></h2>
+<a id="aabb6f7552d8051ee2cc6523bc9b0d704" name="aabb6f7552d8051ee2cc6523bc9b0d704"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabb6f7552d8051ee2cc6523bc9b0d704">&#9670;&#160;</a></span>Chain() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -397,7 +389,7 @@ template&lt;typename ModelType&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>, </td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -422,12 +414,12 @@ template&lt;typename ModelType&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00127">127</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00125">125</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_a59a3a689e79bba002ca1f4f0f4d336f3_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a59a3a689e79bba002ca1f4f0f4d336f3_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a59a3a689e79bba002ca1f4f0f4d336f3_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_a59a3a689e79bba002ca1f4f0f4d336f3_cgraph">
+<div class="center"><img src="class_a_t_e_a_m_s_1_1statistics_1_1_chain_aabb6f7552d8051ee2cc6523bc9b0d704_cgraph.png" border="0" usemap="#aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aabb6f7552d8051ee2cc6523bc9b0d704_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aabb6f7552d8051ee2cc6523bc9b0d704_cgraph" id="aclass_a_t_e_a_m_s_1_1statistics_1_1_chain_aabb6f7552d8051ee2cc6523bc9b0d704_cgraph">
 <area shape="rect" title="Constructor; uses user&#45;provided ComputeResources." alt="" coords="5,20,61,46"/>
 <area shape="rect" href="class_a_t_e_a_m_s_1_1arithmetic_1_1_compute_resources.html#a89bd5f694c0a611e54da41e2a6b78064" title=" " alt="" coords="109,5,262,61"/>
 <area shape="poly" title=" " alt="" coords="61,31,95,32,90,34,61,36"/>
@@ -474,7 +466,7 @@ template&lt;typename ModelType&gt; </div>
 <div class="ttc" id="astruct_a_t_e_a_m_s_1_1models_1_1_model_state_html"><div class="ttname"><a href="struct_a_t_e_a_m_s_1_1models_1_1_model_state.html">ATEAMS::models::ModelState</a></div><div class="ttdoc">Maintains state for this Model.</div><div class="ttdef"><b>Definition</b> <a href="_model_state_8h_source.html#l00042">ModelState.h:42</a></div></div>
 </div><!-- fragment --><dl class="section return"><dt>Returns</dt><dd>A <span class="tt">std::generator</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00156">156</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_chain_8h_source.html#l00153">153</a> of file <a class="el" href="_chain_8h_source.html">Chain.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -553,8 +545,8 @@ template&lt;typename ModelType&gt; </div>
 
 </div>
 </div>
-<a id="ab4ae7205573977222eadd0795db193e2" name="ab4ae7205573977222eadd0795db193e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab4ae7205573977222eadd0795db193e2">&#9670;&#160;</a></span>steps</h2>
+<a id="ada5c987e854a34d90b0438379925ffad" name="ada5c987e854a34d90b0438379925ffad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5c987e854a34d90b0438379925ffad">&#9670;&#160;</a></span>steps</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -562,7 +554,7 @@ template&lt;typename ModelType&gt; </div>
 template&lt;typename ModelType&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">int steps</td>
+          <td class="memname">const int steps</td>
         </tr>
       </table>
 </div><div class="memdoc">

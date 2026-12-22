@@ -1,0 +1,8 @@
+<map id="SparseRightMultiplication" name="SparseRightMultiplication">
+<area shape="rect" id="Node000001" title="Sparse (right) matrix multiplication ." alt="" coords="223,31,392,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="344,16,332,12,307,9,284,11,272,16,269,21,276,31,271,29,264,22,268,12,283,6,307,4,334,7,349,16"/>
+<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#af10a971560a5c3852b520a1d0c37b400" title=" " alt="" coords="5,5,175,31"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="205,32,175,31,175,25,210,31"/>
+<area shape="rect" id="Node000003" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#abaad309f0b21bb4c14d894aa16656ef8" title=" " alt="" coords="5,55,175,80"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="205,55,175,61,175,55,210,54"/>
+</map>

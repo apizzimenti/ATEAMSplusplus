@@ -1,4 +1,7 @@
 
+remote ?= megltower
+roptions = -rv --timeout=10 --ignore-existing --exclude-from=.config/.ignore
+
 #########
 ## ENV ##
 #########
@@ -14,6 +17,17 @@ endif
 ifeq ($(OS),Darwin)
 	NPROCS := $(shell sysctl -n hw.ncpu)
 endif
+
+.ONESHELL:
+
+
+push:
+	@. ./.config/.$(remote); \
+	rsync $(roptions) ./ $$REMOTEUSER@$$REMOTELOCATION:$$REMOTEROOT/ATEAMS++
+
+pull:
+	@. ./.config/.$(remote); \
+	rsync $(roptions) "$$REMOTEUSER@$$REMOTELOCATION:$$REMOTEROOT/ATEAMS++/performance/profiling/models/*/data/" ./performance/profiling/models/*/data/
 
 clean:
 	rm -rf build logs
@@ -46,15 +60,6 @@ install:
 	sudo cmake --install build
 
 .PHONY: clean build logs
-
-push: FORCE
-	@./push.sh -p
-	@./push.sh -m
-
-pull: FORCE
-	@./pull.sh -p
-	@./pull.sh -m
-
 
 samples: FORCE
 	screen -dmS profiling.timing.samples ./performance/performance.samples.sh

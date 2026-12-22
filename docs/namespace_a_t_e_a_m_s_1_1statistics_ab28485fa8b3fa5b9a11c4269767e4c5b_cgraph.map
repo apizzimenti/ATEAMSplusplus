@@ -1,7 +1,4 @@
 <map id="unsatisfied" name="unsatisfied">
-<area shape="rect" id="Node000001" title="Computes the indices of unsatisfied &#45;cells in the complex with respect to : that is,..." alt="" coords="5,37,90,62"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="17,37,11,28,15,19,27,12,48,10,69,13,82,21,77,22,67,18,47,15,29,17,19,22,17,28,22,36"/>
-<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a0030f1b3f6243a3f8094596eef404c5f" title="Sparse (right) matrix multiplication ." alt="" coords="138,29,315,70"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,47,124,49,119,50,90,52"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="192,27,190,19,196,10,208,5,226,3,246,5,259,14,254,13,244,10,226,8,210,10,199,14,196,20,197,30"/>
+<area shape="rect" id="Node000001" title="Computes the indices of unsatisfied &#45;cells in the complex with respect to : that is,..." alt="" coords="5,29,90,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="32,28,31,12,37,5,48,3,58,5,65,14,60,14,56,10,47,8,40,10,36,14,37,29"/>
 </map>

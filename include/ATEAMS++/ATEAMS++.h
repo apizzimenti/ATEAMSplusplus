@@ -48,6 +48,6 @@
 #include "ATEAMS++/statistics/statistics.h"
 #include "ATEAMS++/models/models.h"
 
-#define ATEAMS_VERSION "1.0.3"
+#define ATEAMS_VERSION "1.1.0"
 
 #endif

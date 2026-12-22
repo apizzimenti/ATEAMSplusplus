@@ -94,7 +94,10 @@ namespace ATEAMS::complexes {
 			/**
 			 * @brief Writes important complex data (for preprocessing loops) to
 			 * 	file, `#define`ing each fact as a macro.
+			 * 
 			 * @param filename Destination.
+			 * @param topdimension Top dimension of the complex.
+			 * @param stochdimension Dimension of cells randomly in/excluded.
 			 */
 			void toFile(
 				const std::string& filename,

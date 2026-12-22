@@ -1,17 +1,13 @@
 
 .DS_Store
 .vscode
-README.friendly.md
 
+.config
 build
 logs
+performance
+
 *.mtx
 *.config
 
-
-performance
-
-*megltower*
-*pangolin*
-push.sh
-pull.sh
+README.friendly.md

@@ -1,0 +1,17 @@
+<map id="SparseVectorDot" name="SparseVectorDot">
+<area shape="rect" id="Node000001" title="Sparse vector dot product &#160;for vectors over a Ring." alt="" coords="542,104,663,130"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="639,89,628,85,603,83,580,85,567,89,564,95,571,105,566,103,559,95,563,86,578,79,603,77,629,80,645,90"/>
+<area shape="rect" id="Node000002" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a77d2412468711465c9e66b3e0672e91d" title="Sparse (right) matrix multiplication , performed by computing dot products &#160;in parallel...." alt="" coords="274,55,494,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="528,100,493,94,447,84,447,78,495,89,533,100"/>
+<area shape="rect" id="Node000006" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a79e31d0a1e0c644f7ebf29a314ee7434" title="Sparse vector dot product &#160;for vectors over a Ring using cached arithmetic." alt="" coords="323,104,444,130"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="524,117,445,119,445,114,529,117"/>
+<area shape="rect" id="Node000007" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#adcd3abf2b148d86ea40b6e53dfad0c7b" title="Sparse vector dot product &#160;for vectors over a Ring using cached arithmetic. Template specialization f..." alt="" coords="304,153,464,179"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="533,133,495,145,447,155,446,150,493,140,528,134"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="420,40,409,36,384,33,361,35,348,40,346,45,352,55,347,54,340,46,345,36,359,30,384,28,411,31,426,40"/>
+<area shape="rect" id="Node000003" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#a1a2e8bd0afc1a3b30e68e7169500d52b" title="Sparse (right) matrix multiplication , performed by computing dot products &#160;in parallel...." alt="" coords="5,5,226,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,52,189,34,189,29,297,50"/>
+<area shape="rect" id="Node000004" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#af10a971560a5c3852b520a1d0c37b400" title=" " alt="" coords="31,55,200,80"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="256,68,201,70,200,65,261,67"/>
+<area shape="rect" id="Node000005" href="$namespace_a_t_e_a_m_s_1_1arithmetic.html#abaad309f0b21bb4c14d894aa16656ef8" title=" " alt="" coords="31,104,200,130"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="293,85,190,106,189,101,297,83"/>
+</map>

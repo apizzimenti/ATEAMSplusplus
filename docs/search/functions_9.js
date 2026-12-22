@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['model_0',['Model',['../class_a_t_e_a_m_s_1_1models_1_1_model.html#a582b2d7a7866b55b3269519bd5153e27',1,'ATEAMS::models::Model']]]
+  ['model_0',['Model',['../class_a_t_e_a_m_s_1_1models_1_1_model.html#a582b2d7a7866b55b3269519bd5153e27',1,'ATEAMS::models::Model']]],
+  ['multiply_1',['multiply',['../struct_a_t_e_a_m_s_1_1arithmetic_1_1_cached.html#a91849f2f6e4b1cdfab3ecdea104dbd24',1,'ATEAMS::arithmetic::Cached::multiply(const T &amp;a, const T &amp;b, const AbstractRing &amp;F) const override final'],['../struct_a_t_e_a_m_s_1_1arithmetic_1_1_cached.html#a60e749098e433c602400ac5e0e687dfa',1,'ATEAMS::arithmetic::Cached::multiply(const T &amp;a, const T &amp;b, const T &amp;precomp, const AbstractRing &amp;F) const override final'],['../struct_a_t_e_a_m_s_1_1arithmetic_1_1_boolean.html#a91849f2f6e4b1cdfab3ecdea104dbd24',1,'ATEAMS::arithmetic::Boolean::multiply(const T &amp;a, const T &amp;b, const AbstractRing &amp;F) const override final'],['../struct_a_t_e_a_m_s_1_1arithmetic_1_1_boolean.html#a60e749098e433c602400ac5e0e687dfa',1,'ATEAMS::arithmetic::Boolean::multiply(const T &amp;a, const T &amp;b, const T &amp;precomp, const AbstractRing &amp;F) const override final']]]
 ];

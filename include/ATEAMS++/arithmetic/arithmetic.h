@@ -295,8 +295,6 @@ namespace ATEAMS {
 		 * @param r Output vector.
 		 * @param R (Pointer to) a coefficient @ref Ring, like @ref Zp or @ref Q.
 		 * @param resources Compute resources.
-		 * 
-		 * @returns \f$ \vec y = A \vec x \f$.
 		 */
 		template <typename RingLike>
 		static inline void OpenMPSparseRightMultiplication(

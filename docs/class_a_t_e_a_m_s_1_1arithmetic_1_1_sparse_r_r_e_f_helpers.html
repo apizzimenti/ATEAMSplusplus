@@ -145,17 +145,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_a_t_e_a_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5e2449d28c195b65c7baaeb53fc09d76" id="r_a5e2449d28c195b65c7baaeb53fc09d76"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5e2449d28c195b65c7baaeb53fc09d76">SparseRREFHelpers</a> ()</td></tr>
-<tr class="memitem:ad89bb051746e54c9b7cf92c795d07e40" id="r_ad89bb051746e54c9b7cf92c795d07e40"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad89bb051746e54c9b7cf92c795d07e40">initializeSHB</a> (int threads, int columns)</td></tr>
+<tr class="memitem:a4b54877ea7ecff7a539aa432440e76c3" id="r_a4b54877ea7ecff7a539aa432440e76c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b54877ea7ecff7a539aa432440e76c3">initializeSHB</a> (const int &amp;threads, const int &amp;columns)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ad53bacb519e810d96eaae4e0ad4b17db" id="r_ad53bacb519e810d96eaae4e0ad4b17db"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad53bacb519e810d96eaae4e0ad4b17db">SHBIsInitialized</a> = false</td></tr>
-<tr class="memitem:ab662f2cd38a8bd691c534d8ebe62fa1a" id="r_ab662f2cd38a8bd691c534d8ebe62fa1a"><td class="memItemLeft"><a class="el" href="namespace_a_t_e_a_m_s_1_1arithmetic.html#ae7ab1f02561f18893f3221e0dba163d4">SchurHelperBuffer</a>&lt; RingLike &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab662f2cd38a8bd691c534d8ebe62fa1a">SHB</a></td></tr>
+<tr class="memitem:ab662f2cd38a8bd691c534d8ebe62fa1a" id="r_ab662f2cd38a8bd691c534d8ebe62fa1a"><td class="memItemLeft"><a class="el" href="namespace_a_t_e_a_m_s_1_1arithmetic.html#a73f353556493bc8026ce8e703705e6ea">SchurHelperBuffer</a>&lt; RingLike &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab662f2cd38a8bd691c534d8ebe62fa1a">SHB</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename RingLike&gt;<br />
 class ATEAMS::arithmetic::SparseRREFHelpers&lt; RingLike &gt;</div>
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00036">36</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00038">38</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5e2449d28c195b65c7baaeb53fc09d76" name="a5e2449d28c195b65c7baaeb53fc09d76"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5e2449d28c195b65c7baaeb53fc09d76">&#9670;&#160;</a></span>SparseRREFHelpers()</h2>
@@ -182,13 +182,13 @@ template&lt;typename RingLike&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00041">41</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00043">43</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ad89bb051746e54c9b7cf92c795d07e40" name="ad89bb051746e54c9b7cf92c795d07e40"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad89bb051746e54c9b7cf92c795d07e40">&#9670;&#160;</a></span>initializeSHB()</h2>
+<a id="a4b54877ea7ecff7a539aa432440e76c3" name="a4b54877ea7ecff7a539aa432440e76c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b54877ea7ecff7a539aa432440e76c3">&#9670;&#160;</a></span>initializeSHB()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -201,12 +201,12 @@ template&lt;typename RingLike&gt; </div>
         <tr>
           <td class="memname">void initializeSHB </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>threads</em></span>, </td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>threads</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -216,7 +216,7 @@ template&lt;typename RingLike&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00043">43</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00045">45</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>
@@ -230,12 +230,12 @@ template&lt;typename RingLike&gt; </div>
 template&lt;typename RingLike&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespace_a_t_e_a_m_s_1_1arithmetic.html#ae7ab1f02561f18893f3221e0dba163d4">SchurHelperBuffer</a>&lt;RingLike&gt; SHB</td>
+          <td class="memname"><a class="el" href="namespace_a_t_e_a_m_s_1_1arithmetic.html#a73f353556493bc8026ce8e703705e6ea">SchurHelperBuffer</a>&lt;RingLike&gt; SHB</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00039">39</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00041">41</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>
@@ -253,7 +253,7 @@ template&lt;typename RingLike&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00038">38</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resources_8h_source.html#l00040">40</a> of file <a class="el" href="resources_8h_source.html">resources.h</a>.</p>
 
 </div>
 </div>

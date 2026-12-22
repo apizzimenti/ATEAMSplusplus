@@ -13,8 +13,6 @@ namespace ATEAMS::arithmetic::helpers {
 	 * @tparam T Type of data stored in the vector.
 	 * 
 	 * @param v Vector of type `T`.
-	 * @param threshold If `v.size()` is larger than `threshold`, perform the
-	 * 	deduplication in parallel; optional, default is \f$10^4\f$.
 	 */
 	template <typename T>
 	static inline void deduplicate(std::vector<T>& v) {
@@ -76,28 +74,6 @@ namespace ATEAMS::arithmetic::helpers {
 	template <typename T>
 	static inline void diff(std::vector<T>& A, std::vector<T>& B, std::vector<T>& r) {
 		diff<T>(A, B, r, A.size());
-			// r.resize(A.size());
-
-			// // Check whether this should be done in parallel or not.
-			// constexpr int TTRATIO = TASK_THREAD_RATIO;
-			// bool parallel = A.size() + B.size() >= TASK_THREAD_RATIO*omp_get_max_threads();
-
-			// if (parallel) {
-			// 	auto end = std::set_difference(
-			// 		std::execution::par_unseq,
-			// 		A.begin(), A.end(),
-			// 		B.begin(), B.end(),
-			// 		r.begin()
-			// 	);
-
-			// 	r.erase(end, diff.end());
-			// } else {
-			// 	std::set_difference(
-			// 		A.begin(), A.end(),
-			// 		B.begin(), B.end(),
-			// 		std::inserter(r, r.begin())
-			// 	);
-			// }
 	}
 }
 
