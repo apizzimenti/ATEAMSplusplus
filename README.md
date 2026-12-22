@@ -7,9 +7,9 @@
 [![License:MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ATEAMS++ is a high-performance C++ library for simulating
-[generalized Potts, random-cluster, and percolation models](https://arxiv.org/abs/2507.13503) at scale. It depends directly on [SparseRREF](https://github.com/munuxi/SparseRREF) and PHAT [[1](https://www.sciencedirect.com/science/article/pii/S0747717116300098),[2](https://bitbucket.org/phat-code/phat/src/master/)] for fast linear algebra over finite fields and both [`BS::thread_pool`](https://github.com/bshoshany/thread-pool) and OpenMP for massive parallelism.
+[generalized Potts, random-cluster, and percolation models](https://arxiv.org/abs/2507.13503) at scale. It depends directly on [SparseRREF](https://github.com/munuxi/SparseRREF) and PHAT [[1](https://www.sciencedirect.com/science/article/pii/S0747717116300098),[2](https://bitbucket.org/phat-code/phat/src/master/)] for fast linear algebra over finite fields, and on [OpenMP](https://www.openmp.org) for massive parallelism.
 
-**ToC:** [**Prerequisites**](#Prerequisites) $`\longrightarrow`$ [**Installation**](#Installation) $`\longrightarrow`$ [**Demo**](#Usage) $`\longrightarrow`$ [**Contributing**](#Contributing)
+ToC: [Prerequisites](#Prerequisites) $`\longrightarrow`$ [Installation](#Installation) $`\longrightarrow`$ [Demo](#Usage) $`\longrightarrow`$ [Contributing](#Contributing)
 
 <a id="Prerequisites"></a>
 ## Prerequisites
@@ -66,29 +66,29 @@ The only real prerequisite is **a compiler that supports the C++23 standard.** G
 	```bash
 	$ git clone --recursive https://github.com/apizzimenti/ATEAMSplusplus.git
 	```
-	The `--recursive` flag ensures that SparseRREF is actually cloned, not just referenced.</details>
+	The `--recursive` flag ensures that SparseRREF is actually cloned, not just referenced; the cloned version of SparseRREF is specialized for ATEAMS++.</details>
 
 2. **Install dependencies.** ATEAMS++ requires
 
 	1. [OpenMP](https://github.com/openmp) (which comes prepackaged with GCC compilers),
 	2. [FLINT](https://flintlib.org/),
 	3. [TBB](https://github.com/uxlfoundation/onetbb), and
-	4. (optionally) [jemalloc](https://jemalloc.net/),
+	4. (optionally) [mimalloc](https://github.com/microsoft/mimalloc),
 
 	which are all available through most package managers. [Make sure your compiler complies with the C++23 standard](https://en.cppreference.com/cpp/compiler_support/23); GCC ≥ 15 is a good bet. <details>
 	To install the dependencies...
 	* **on macOS**,
 		```bash
-		$ brew install flint tbb jemalloc
+		$ brew install flint tbb mimalloc
 		```
 	* **on Linux (Ubuntu)**,
 		```bash
 		$ sudo apt update
-		$ sudo apt install libgmp-dev libmpfr-dev libflint-dev libtbb-dev libjemalloc-dev
+		$ sudo apt install libgmp-dev libmpfr-dev libflint-dev libtbb-dev libmimalloc-dev
 		```
 	* **on Windows** (using [vcpkg](https://vcpkg.io/en/)),
 		```bash
-		$ vcpkg install flint tbb jemalloc
+		$ vcpkg install flint tbb mimalloc
 		```
 	
 	</details>
@@ -110,23 +110,23 @@ The only real prerequisite is **a compiler that supports the C++23 standard.** G
 	```
 	should give something like
 	```bash
-	-I/usr/local/include -std=c++23 -fopenmp -Ofast -march=native -flto -funroll-loops -fprefetch-loop-arrays -fomit-frame-pointer -fno-rtti -L/usr/local/lib -lflint -L/opt/homebrew/lib -ltbb -ljemalloc
+	-I/usr/local/include -std=c++23 -fopenmp -Ofast -march=native -flto -funroll-loops -fprefetch-loop-arrays -fomit-frame-pointer -fno-rtti -L/usr/local/lib -lflint -L/opt/homebrew/lib -ltbb -lmimalloc
 	```
 
 > [!NOTE]
-> **jemalloc is _not_ required to use this software, but it is recommended:** after extensive testing on machines with 4 (macOS M2), 36 (Intel Xeon W-2295), and 192 (AMD Ryzen Threadripper PRO 7995WX) logical cores, **jemalloc provides the best multi-threaded performance** when compared to no alternate memory allocator, mimalloc, and tcmalloc. If you don't want to use it, set the `jemalloc` variable in the CMake config file (`CMakeLists.txt`) to `FALSE` and it will be excluded. If you want to use another memory allocator like [mimalloc](https://github.com/microsoft/mimalloc) or [tcmalloc](https://github.com/google/tcmalloc), install it in the same way as jemalloc:
+> **mimalloc is _not_ required to use this software, but it is recommended:** after extensive testing on machines with 4 (macOS M2), 36 (Intel Xeon W-2295), and 192 (AMD Ryzen Threadripper PRO 7995WX) logical cores, **mimalloc provides the best multi-threaded performance** when compared to no alternate memory allocator, jemalloc, and tcmalloc. If you don't want to use it, set the `mimalloc` variable in the CMake config file (`CMakeLists.txt`) to `FALSE` and it will be excluded. If you want to use another memory allocator like [jemalloc](https://jemalloc.net) or [tcmalloc](https://github.com/google/tcmalloc), install it in the same way as mimalloc:
 > * **on macOS**,
 > 	```bash
-> 	$ brew install gperftools mimalloc
+> 	$ brew install gperftools jemalloc
 > 	```
 > * **on Linux (Ubuntu)**,
 > 	```bash
 > 	$ sudo apt update
-> 	$ sudo apt install libgoogle-perftools-dev libmimalloc-dev
+> 	$ sudo apt install libgoogle-perftools-dev libjemalloc-dev
 > 	```
 > * **on Windows** (using [vcpkg](https://vcpkg.io/en/)),
 > 	```bash
-> 	$ vcpkg install gperftools mimalloc
+> 	$ vcpkg install gperftools jemalloc
 >	```
 > You can set any of the `jemalloc`, `tcmalloc`, or `mimalloc` tools to `TRUE` in the CMake config file (`CMakeLists.txt`), but the build will fail if you try to use more than one.
 
