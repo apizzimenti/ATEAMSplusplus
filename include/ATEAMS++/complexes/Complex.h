@@ -101,7 +101,6 @@ namespace ATEAMS::complexes {
 			 */
 			void toFile(
 				const std::string& filename,
-				const int& topdimension,
 				const int& sampledimension
 			) {
 				std::ofstream config(filename);
@@ -112,7 +111,7 @@ namespace ATEAMS::complexes {
 					config << "#include <array>\n\n";
 					config << "#define ATEAMS_LOOP_CONFIG\n\n";
 					config << "// Declare the top dimension and sample dimension of the Complex.\n";
-					config << std::format("#define TopDimension {}\n", topdimension);
+					config << std::format("#define TopDimension {}\n", this->Cells.size()-1);
 					config << std::format("#define SampleDimension {}\n\n", sampledimension);
 
 					// Write facts about the number of cells.
