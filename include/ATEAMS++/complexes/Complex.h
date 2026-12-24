@@ -96,7 +96,6 @@ namespace ATEAMS::complexes {
 			 * 	file, `#define`ing each fact as a macro.
 			 * 
 			 * @param filename Destination.
-			 * @param topdimension Top dimension of the complex.
 			 * @param sampledimension Dimension of subcomplexes randomly sampled.
 			 */
 			void toFile(
