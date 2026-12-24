@@ -21,7 +21,8 @@ vector<int> filtrate(
 	int start = complex->Breaks[DIMENSION][0];
 	int stop = complex->Breaks[DIMENSION][1];
 	int offset = (DIMENSION > 0) ? complex->Offsets[DIMENSION-1] : 0;
-
+	
+	#pragma omp for schedule(static)
 	for (int j=0; j < include.size(); j++) filtration[j+start] = include[j]+start;
 
 	return filtration;
@@ -57,7 +58,7 @@ int main(int argc, char* argv[]) {
 	// Generate a bunch of filtrations.
 	vector<vector<int>> filtrations(TRIALS);
 
-	#pragma omp parallel for shared(filtrations) firstprivate(includes)
+	// #pragma omp parallel for shared(filtrations) firstprivate(includes)
 	for (int t=0; t < TRIALS; t++) {
 		// Create reusable indices for filtrations.
 		vector<int> filtration(plex.size(), 0);

@@ -202,7 +202,7 @@ namespace ATEAMS::arithmetic {
 	template <typename RingLike>
 	using Arithmetic = SparseRREF::Arithmetic<typename RingLike::dtype,INDEX>;
 
-	#if defined(ATEAMS_CONFIG) && defined(ATEAMS_ARITHMETIC)
+	#if defined(ATEAMS_LOOP_CONFIG) && defined(ATEAMS_ARITHMETIC)
 		template <typename RingLike>
 		struct Hardcoded: public Arithmetic<RingLike> {
 			public:

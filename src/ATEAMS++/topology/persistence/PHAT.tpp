@@ -34,8 +34,8 @@ namespace ATEAMS::topology::persistence {
 
 		// TODO optimize, this takes way too long
 
-		#if defined(ATEAMSCONFIG)
-			const int 	d = StochDimension,
+		#if defined(ATEAMS_LOOP_CONFIG)
+			const int 	d = SampleDimension,
 						N = OffsetsByDimension[d+1];
 		#else
 			const int	N = filtration.size();

@@ -1,11 +1,11 @@
 #pragma once
 #include <array>
 
-#define ATEAMSCONFIG
+#define ATEAMS_LOOP_CONFIG
 
 // Declare the top dimension and stochastic dimension of the Complex.
 #define TopDimension 4
-#define StochDimension 2
+#define SampleDimension 2
 
 // Declare the total number of cells in the Complex.
 #define TotalCells 1296

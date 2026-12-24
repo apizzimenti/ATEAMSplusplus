@@ -97,12 +97,12 @@ namespace ATEAMS::complexes {
 			 * 
 			 * @param filename Destination.
 			 * @param topdimension Top dimension of the complex.
-			 * @param stochdimension Dimension of cells randomly in/excluded.
+			 * @param sampledimension Dimension of subcomplexes randomly sampled.
 			 */
 			void toFile(
 				const std::string& filename,
 				const int& topdimension,
-				const int& stochdimension
+				const int& sampledimension
 			) {
 				std::ofstream config(filename);
 
@@ -110,10 +110,10 @@ namespace ATEAMS::complexes {
 					// Write dimensionality facts.
 					config << "#pragma once\n";
 					config << "#include <array>\n\n";
-					config << "#define ATEAMSCONFIG\n\n";
-					config << "// Declare the top dimension and stochastic dimension of the Complex.\n";
+					config << "#define ATEAMS_LOOP_CONFIG\n\n";
+					config << "// Declare the top dimension and sample dimension of the Complex.\n";
 					config << std::format("#define TopDimension {}\n", topdimension);
-					config << std::format("#define StochDimension {}\n\n", stochdimension);
+					config << std::format("#define SampleDimension {}\n\n", sampledimension);
 
 					// Write facts about the number of cells.
 					config << "// Declare the total number of cells in the Complex.\n";

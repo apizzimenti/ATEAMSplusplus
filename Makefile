@@ -27,7 +27,8 @@ push:
 
 pull:
 	@. ./.config/.$(remote); \
-	rsync $(roptions) "$$REMOTEUSER@$$REMOTELOCATION:$$REMOTEROOT/ATEAMS++/performance/profiling/models/*/data/" ./performance/profiling/models/*/data/
+	rsync $(roptions) "$$REMOTEUSER@$$REMOTELOCATION:$$REMOTEROOT/ATEAMS++/performance/profiling/models/*/data/" ./performance/profiling/models/*/data/; \
+	rsync $(roptions) "$$REMOTEUSER@$$REMOTELOCATION:$$REMOTEROOT/ATEAMS++/performance/timing/persistence/data/" ./performance/timing/persistence/data/
 
 clean:
 	rm -rf build logs

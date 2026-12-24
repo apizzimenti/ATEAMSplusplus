@@ -33,7 +33,7 @@
 	 * @brief Sets a default reduction method reconizable by SparseRREF, just to
 	 * 	give it some namespace independence.
 	 */
-	#define DEFAULT_REDUCTION_METHOD 1
+	#define DEFAULT_REDUCTION_METHOD ATEAMS_DEFAULT_REDUCTION_METHOD
 #endif
 
 /**
@@ -48,6 +48,7 @@
 #include "ATEAMS++/statistics/statistics.h"
 #include "ATEAMS++/models/models.h"
 
+/** @brief ATEAMS */
 #define ATEAMS_VERSION "1.1.0"
 
 #endif
